@@ -54,6 +54,39 @@ id  site_id  units
 
 The inner query mentions `r.site_id` from the outer row — that is the correlation. (Deep dive: exercise 19.)
 
+### Anti-joins: NOT EXISTS, and the NOT IN trap
+
+A very common question has the shape "rows with NO matching partner": reports with no welding records, customers with no orders. Two spellings:
+
+```sql
+-- reports with no welding records
+SELECT COUNT(*) FROM daily_reports d
+WHERE NOT EXISTS (SELECT 1 FROM welding_records r WHERE r.report_id = d.id);
+
+SELECT COUNT(*) FROM daily_reports d
+WHERE d.id NOT IN (SELECT r.report_id FROM welding_records r);
+```
+```
+5
+5
+```
+
+Both say 5 (the last five reports have no welding rows yet). They agree here because `report_id` is never NULL. Watch what happens when a NULL sneaks into the subquery:
+
+```sql
+WITH x(v) AS (VALUES (1), (2), (NULL))
+SELECT COUNT(*) FROM workers WHERE id NOT IN (SELECT v FROM x);
+
+WITH x(v) AS (VALUES (1), (2), (NULL))
+SELECT COUNT(*) FROM workers w WHERE NOT EXISTS (SELECT 1 FROM x WHERE x.v = w.id);
+```
+```
+0
+6
+```
+
+The `NOT IN` version returns **zero rows** — not an error, just silently wrong. Reason: `id NOT IN (1, 2, NULL)` means `id <> 1 AND id <> 2 AND id <> NULL`, and the last comparison is unknown, which poisons the whole AND for every row (three-valued logic, Level 6). `NOT EXISTS` compares row-by-row and stays correct: 6 of the 8 workers are not in the list. Rule of thumb: for "rows with no partner", reach for `NOT EXISTS` first.
+
 ## 2. CTEs — name your steps with WITH
 
 A CTE (common table expression) is a named, one-query temp result. Same answer as a nested subquery, but readable top to bottom:
