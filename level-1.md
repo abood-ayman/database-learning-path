@@ -6,7 +6,7 @@ title: Level 1 - SQL basics
 
 **Builds on:** [Level 0 - Foundations](level-0.html)
 **Time:** about 5-7 hours total, split over days.
-**Next:** Level 2 - Many tables *(in build)*
+**Next:** [Level 2 - Many tables](level-2.html)
 
 ## Goal
 
@@ -294,7 +294,7 @@ You just did the full Level 1 loop: build, fill, read, fix, clean up. Keep the f
 
 <label class="task"><input type="checkbox" class="save-check" data-key="l1-done-5"> I finished the tracker project and the 9 practice files</label>
 
-**Next:** Level 2 - Many tables *(in build — the chain continues as levels publish)*
+**Next:** [Level 2 - Many tables](level-2.html)
 
 <link rel="stylesheet" href="site.css">
 <script src="learn.js"></script>
