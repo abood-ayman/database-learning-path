@@ -159,57 +159,57 @@ Auto-checked challenges for this level, with hints and a solved counter: [Level 
 
 ## Quiz
 
-<div class="mcq" data-key="l3q1" data-answer="c">
+<div class="mcq" data-key="l3q1" data-answer="b">
 <p class="mcq-q">1. WHERE vs HAVING:</p>
 <button class="mcq-opt" data-opt="a">They are interchangeable</button>
-<button class="mcq-opt" data-opt="b">WHERE filters groups, HAVING filters rows</button>
-<button class="mcq-opt" data-opt="c">WHERE filters rows before grouping; HAVING filters groups after</button>
+<button class="mcq-opt" data-opt="b">WHERE filters rows before grouping; HAVING filters groups after</button>
+<button class="mcq-opt" data-opt="c">WHERE filters groups, HAVING filters rows</button>
 <button class="mcq-opt" data-opt="d">HAVING is only for dates</button>
 <p class="mcq-why" hidden>That is also why WHERE COUNT(*) &gt; 5 fails: the count does not exist yet at WHERE time.</p>
 </div>
 
-<div class="mcq" data-key="l3q2" data-answer="b">
+<div class="mcq" data-key="l3q2" data-answer="a">
 <p class="mcq-q">2. To count, per site, only the reports with 15+ units:</p>
-<button class="mcq-opt" data-opt="a">COUNT(units &gt;= 15)</button>
-<button class="mcq-opt" data-opt="b">SUM(CASE WHEN units &gt;= 15 THEN 1 ELSE 0 END)</button>
+<button class="mcq-opt" data-opt="a">SUM(CASE WHEN units &gt;= 15 THEN 1 ELSE 0 END)</button>
+<button class="mcq-opt" data-opt="b">COUNT(units &gt;= 15)</button>
 <button class="mcq-opt" data-opt="c">WHERE units &gt;= 15 alone, no GROUP BY</button>
 <button class="mcq-opt" data-opt="d">HAVING units &gt;= 15</button>
 <p class="mcq-why" hidden>Conditional aggregation: the CASE turns each row into 1 or 0, and SUM adds them per group.</p>
 </div>
 
-<div class="mcq" data-key="l3q3" data-answer="a">
+<div class="mcq" data-key="l3q3" data-answer="c">
 <p class="mcq-q">3. A pivot (rows to columns) in standard SQL is built with...</p>
-<button class="mcq-opt" data-opt="a">SUM(CASE WHEN ...) - one CASE per new column</button>
-<button class="mcq-opt" data-opt="b">the PIVOT keyword, which every database has</button>
-<button class="mcq-opt" data-opt="c">UNION of columns</button>
+<button class="mcq-opt" data-opt="a">the PIVOT keyword, which every database has</button>
+<button class="mcq-opt" data-opt="b">UNION of columns</button>
+<button class="mcq-opt" data-opt="c">SUM(CASE WHEN ...) - one CASE per new column</button>
 <button class="mcq-opt" data-opt="d">ORDER BY sideways</button>
 <p class="mcq-why" hidden>SQL Server has a PIVOT operator, but the CASE way works everywhere - including SQLite and PostgreSQL.</p>
 </div>
 
-<div class="mcq" data-key="l3q4" data-answer="b">
+<div class="mcq" data-key="l3q4" data-answer="d">
 <p class="mcq-q">4. The overall average units per report is...</p>
 <button class="mcq-opt" data-opt="a">the average of the per-site averages</button>
-<button class="mcq-opt" data-opt="b">SUM(units) over all rows divided by the number of rows</button>
-<button class="mcq-opt" data-opt="c">the biggest site average</button>
-<button class="mcq-opt" data-opt="d">AVG(DISTINCT units)</button>
+<button class="mcq-opt" data-opt="b">the biggest site average</button>
+<button class="mcq-opt" data-opt="c">AVG(DISTINCT units)</button>
+<button class="mcq-opt" data-opt="d">SUM(units) over all rows divided by the number of rows</button>
 <p class="mcq-why" hidden>Groups have different sizes, so averaging averages weights them wrongly: 14.28 vs the true 14.72 in our data.</p>
 </div>
 
-<div class="mcq" data-key="l3q5" data-answer="c">
+<div class="mcq" data-key="l3q5" data-answer="b">
 <p class="mcq-q">5. COUNT(DISTINCT site_id) on daily_reports counts...</p>
 <button class="mcq-opt" data-opt="a">all reports</button>
-<button class="mcq-opt" data-opt="b">reports without a site</button>
-<button class="mcq-opt" data-opt="c">how many different sites appear in the reports</button>
+<button class="mcq-opt" data-opt="b">how many different sites appear in the reports</button>
+<button class="mcq-opt" data-opt="c">reports without a site</button>
 <button class="mcq-opt" data-opt="d">duplicate site rows</button>
 <p class="mcq-why" hidden>DISTINCT inside an aggregate collapses repeats first: here the answer is 4.</p>
 </div>
 
-<div class="mcq" data-key="l3q6" data-answer="a">
+<div class="mcq" data-key="l3q6" data-answer="d">
 <p class="mcq-q">6. "Only sites whose average units exceed 13" needs...</p>
-<button class="mcq-opt" data-opt="a">GROUP BY site with HAVING AVG(units) &gt; 13</button>
-<button class="mcq-opt" data-opt="b">WHERE AVG(units) &gt; 13</button>
-<button class="mcq-opt" data-opt="c">ORDER BY AVG(units)</button>
-<button class="mcq-opt" data-opt="d">LIMIT 13</button>
+<button class="mcq-opt" data-opt="a">WHERE AVG(units) &gt; 13</button>
+<button class="mcq-opt" data-opt="b">ORDER BY AVG(units)</button>
+<button class="mcq-opt" data-opt="c">LIMIT 13</button>
+<button class="mcq-opt" data-opt="d">GROUP BY site with HAVING AVG(units) &gt; 13</button>
 <p class="mcq-why" hidden>Aggregate conditions on groups live in HAVING. In our data that keeps Canal Yard and North Dock.</p>
 </div>
 
