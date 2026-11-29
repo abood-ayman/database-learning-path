@@ -109,9 +109,9 @@ EXPLAIN QUERY PLAN SELECT * FROM workers WHERE id = 3;
 ```
 
 ```
-detail
-------
-SEARCH workers USING INTEGER PRIMARY KEY (rowid=?)
+id  parent  notused  detail
+--  ------  -------  ------
+2   0       0       SEARCH workers USING INTEGER PRIMARY KEY (rowid=?)
 ```
 
 ## How to know you are done
