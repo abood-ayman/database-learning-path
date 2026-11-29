@@ -80,6 +80,7 @@
   <select id="challenge">
     <option value="">— free practice (no challenge) —</option>
   </select>
+  <button id="daily" type="button">Today's challenge</button> <span class="note" id="daily-note"></span>
   <p id="challenge-prompt"></p>
   <textarea id="sql" spellcheck="false">SELECT * FROM sites ORDER BY id;</textarea>
   <div style="margin-top:10px">
@@ -1411,6 +1412,7 @@
   }
 
   function resetDb() {
+    if (!ready) return Promise.resolve(null);
     return ready.then(function (b) { return (b && b.ok !== false && seedText) ? call({ op: 'reset', seed: seedText }) : null; });
   }
 
@@ -1613,6 +1615,18 @@
   }
 
   buildChallengeMenu();
+  (function () {
+    var btn = document.getElementById('daily');
+    if (!btn || !window.DBLP) return;
+    var ids = CHALLENGES.map(function (c) { return c.id; });
+    var id = DBLP.dailyId(ids);
+    var st = DBLP.streaks();
+    document.getElementById('daily-note').textContent = 'Same pick all day, chosen from the date on your device. Streak: ' + st.current + ' day' + (st.current === 1 ? '' : 's') + '.';
+    function go() { sel.value = id; sel.dispatchEvent(new Event('change')); }
+    btn.addEventListener('click', go);
+    if (location.hash === '#daily') go();
+  })();
+
   if (location.hash) {
     var hid = location.hash.slice(1);
     for (var hi = 0; hi < CHALLENGES.length; hi++) {
