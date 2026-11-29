@@ -1,0 +1,184 @@
+---
+title: Level 8b - T-SQL for SQL Server jobs
+---
+
+# Level 8b: T-SQL for SQL Server jobs
+
+**Honest label first.** Every query on this page is **T-SQL (SQL Server)**. The playground on this site runs **SQLite**, so **none of these blocks are runnable here, and I did not run them.** The syntax follows the official Microsoft Learn pages linked in each section. Practice them on a real SQL Server (see the last section). The site's data tables are reused so the examples read like the earlier levels.
+
+Why this page exists: the junior data/records job ads Abood collected name SQL Server. Everything in Levels 0-7 transfers; this page covers what is different or extra.
+
+## 1. Clustered vs nonclustered indexes
+
+Source: [Clustered and nonclustered indexes](https://learn.microsoft.com/en-us/sql/relational-databases/indexes/clustered-and-nonclustered-indexes-described).
+
+- A **clustered** index decides the physical order of the rows in the table, so a table can have only **one**. A primary key creates a clustered index by default in SQL Server.
+- A **nonclustered** index is a separate structure that points back to the rows. A table can have many.
+- SQLite (Level 7) has no clustered/nonclustered split in this sense. The Level 7 ideas still apply: index the columns you filter and join on, mind column order.
+
+```
+CREATE NONCLUSTERED INDEX idx_reports_site_date
+ON daily_reports (site_id, report_date);
+```
+
+## 2. Variables, temp tables, table variables
+
+Source: [CREATE TABLE](https://learn.microsoft.com/en-us/sql/t-sql/statements/create-table-transact-sql) (temporary tables section).
+
+```
+DECLARE @min_units INT = 15;
+
+SELECT id, site_id, units
+INTO #busy                      -- a temp table: name starts with #
+FROM daily_reports
+WHERE units >= @min_units;
+
+SELECT site_id, COUNT(*) AS busy_days FROM #busy GROUP BY site_id;
+
+DECLARE @recent TABLE (id INT, report_date DATE);   -- a table variable
+```
+
+`#name` temp tables live for your session. `@name` variables start with `@`. SQLite has no `DECLARE`.
+
+## 3. Everyday T-SQL differences
+
+```
+SELECT TOP 3 id, units FROM daily_reports ORDER BY units DESC;      -- SQLite: LIMIT 3
+
+SELECT ISNULL(notes, '(no note)') FROM daily_reports;                -- SQLite: IFNULL / COALESCE
+
+SELECT GETDATE();                                                    -- SQLite: datetime('now')
+
+SELECT DATEADD(day, 7, report_date) FROM daily_reports;              -- SQLite: date(report_date, '+7 days')
+
+SELECT s.name, STRING_AGG(w.name, ', ') AS workers                   -- SQLite: GROUP_CONCAT
+FROM sites s JOIN workers w ON w.site_id = s.id
+GROUP BY s.name;
+```
+
+Sources: [ISNULL](https://learn.microsoft.com/en-us/sql/t-sql/functions/isnull-transact-sql), [STRING_AGG](https://learn.microsoft.com/en-us/sql/t-sql/functions/string-agg-transact-sql). `COALESCE` is standard and works in both; prefer it when you want one spelling everywhere.
+
+## 4. CROSS APPLY
+
+Source: [FROM clause plus JOIN, APPLY, PIVOT](https://learn.microsoft.com/en-us/sql/t-sql/queries/from-transact-sql).
+
+`CROSS APPLY` runs a subquery once per row of the left table, and the subquery can use that row's values. A common use is "top N per group":
+
+```
+SELECT s.name, t.report_date, t.units
+FROM sites s
+CROSS APPLY (
+    SELECT TOP 2 report_date, units
+    FROM daily_reports r
+    WHERE r.site_id = s.id
+    ORDER BY units DESC
+) AS t;
+```
+
+In SQLite you do the same with `ROW_NUMBER()` (Level 5, challenge c5-2).
+
+## 5. Transactions and TRY...CATCH
+
+Sources: [BEGIN TRANSACTION](https://learn.microsoft.com/en-us/sql/t-sql/language-elements/begin-transaction-transact-sql), [TRY...CATCH](https://learn.microsoft.com/en-us/sql/t-sql/language-elements/try-catch-transact-sql).
+
+```
+BEGIN TRY
+    BEGIN TRAN;
+    UPDATE daily_reports SET units = units + 1 WHERE id = 1;
+    UPDATE daily_reports SET units = units - 1 WHERE id = 2;
+    COMMIT TRAN;
+END TRY
+BEGIN CATCH
+    IF @@TRANCOUNT > 0 ROLLBACK TRAN;
+    SELECT ERROR_MESSAGE() AS what_went_wrong;
+END CATCH;
+```
+
+Same idea as Level 6 transactions: all changes happen or none do. T-SQL adds the error handling around it.
+
+## 6. Stored procedures
+
+Source: [CREATE PROCEDURE](https://learn.microsoft.com/en-us/sql/t-sql/statements/create-procedure-transact-sql).
+
+A stored procedure is saved SQL with parameters that you run by name.
+
+```
+CREATE PROCEDURE dbo.site_total @site_id INT
+AS
+BEGIN
+    SELECT SUM(units) AS total FROM daily_reports WHERE site_id = @site_id;
+END;
+GO
+EXEC dbo.site_total @site_id = 1;
+```
+
+`GO` is a batch separator understood by SQL Server client tools, not a SQL statement. SQLite has no stored procedures.
+
+## 7. The NOLOCK caveat
+
+Source: [Table hints](https://learn.microsoft.com/en-us/sql/t-sql/queries/hints-transact-sql-table).
+
+`SELECT ... FROM daily_reports WITH (NOLOCK)` lets a query read rows other transactions have not committed yet (a "dirty read"). You may see it in old code and be told it makes queries faster. Treat it as a trade: you can read data that is later rolled back, or see rows twice or miss rows. Do not copy it by habit; know why it is there.
+
+## 8. Free ways to practice real T-SQL
+
+- **Microsoft Learn:** [Query and modify data with Transact-SQL](https://learn.microsoft.com/en-us/training/paths/get-started-querying-with-transact-sql/) has free browser exercises (a free Microsoft account is needed for the sandbox). It gives badges, not a certificate.
+- **SQL Server Developer edition** is the free-licensed edition for development and testing, per Microsoft's [pricing guidance](https://learn.microsoft.com/en-us/azure/azure-sql/virtual-machines/windows/pricing-guidance). Downloads: [microsoft.com/sql-server/sql-server-downloads](https://www.microsoft.com/en-us/sql-server/sql-server-downloads). Check that page for the current Express and Developer links and system requirements.
+- **Editor:** Azure Data Studio is **retired** (support ended February 28, 2026, per its own docs). Microsoft recommends **Visual Studio Code with the MSSQL extension**: [Run your first query](https://learn.microsoft.com/en-us/sql/tools/visual-studio-code-extensions/mssql/mssql-run-first-query).
+- Cost note: installing a local server needs a computer that can run it and some disk space. If that is a problem, the Learn sandbox is the zero-install route.
+
+## Quiz: write the T-SQL
+
+<div class="mcq" data-key="l8q7" data-answer="b">
+<p class="mcq-q">1. Which query returns the 3 biggest reports in SQL Server?</p>
+<button class="mcq-opt" data-opt="a">SELECT * FROM daily_reports ORDER BY units DESC LIMIT 3;</button>
+<button class="mcq-opt" data-opt="b">SELECT TOP 3 * FROM daily_reports ORDER BY units DESC;</button>
+<button class="mcq-opt" data-opt="c">SELECT FIRST 3 * FROM daily_reports ORDER BY units DESC;</button>
+<button class="mcq-opt" data-opt="d">SELECT * FROM daily_reports WHERE ROWNUM &lt;= 3;</button>
+<p class="mcq-why" hidden>TOP n goes right after SELECT in T-SQL. LIMIT is SQLite/MySQL/PostgreSQL.</p>
+</div>
+<div class="mcq" data-key="l8q8" data-answer="c">
+<p class="mcq-q">2. Show '(no note)' when notes is NULL, using the SQL Server-specific function:</p>
+<button class="mcq-opt" data-opt="a">SELECT IFNULL(notes, '(no note)') FROM daily_reports;</button>
+<button class="mcq-opt" data-opt="b">SELECT NVL(notes, '(no note)') FROM daily_reports;</button>
+<button class="mcq-opt" data-opt="c">SELECT ISNULL(notes, '(no note)') FROM daily_reports;</button>
+<button class="mcq-opt" data-opt="d">SELECT notes IS NULL '(no note)' FROM daily_reports;</button>
+<p class="mcq-why" hidden>ISNULL(a, b) is the SQL Server spelling. IFNULL is SQLite/MySQL, NVL is Oracle. COALESCE works in all of them.</p>
+</div>
+<div class="mcq" data-key="l8q9" data-answer="d">
+<p class="mcq-q">3. Join the worker names of each site into one text value in T-SQL:</p>
+<button class="mcq-opt" data-opt="a">GROUP_CONCAT(w.name)</button>
+<button class="mcq-opt" data-opt="b">CONCAT_ALL(w.name)</button>
+<button class="mcq-opt" data-opt="c">LISTAGG(w.name)</button>
+<button class="mcq-opt" data-opt="d">STRING_AGG(w.name, ', ')</button>
+<p class="mcq-why" hidden>STRING_AGG(expr, separator) is the T-SQL aggregate. GROUP_CONCAT is SQLite/MySQL; LISTAGG is Oracle.</p>
+</div>
+<div class="mcq" data-key="l8q10" data-answer="a">
+<p class="mcq-q">4. How many clustered indexes can one SQL Server table have?</p>
+<button class="mcq-opt" data-opt="a">One</button>
+<button class="mcq-opt" data-opt="b">As many as it has columns</button>
+<button class="mcq-opt" data-opt="c">None, only nonclustered exist</button>
+<button class="mcq-opt" data-opt="d">Two: one per key</button>
+<p class="mcq-why" hidden>The clustered index is the physical order of the rows, so there can be only one. Nonclustered indexes can be many.</p>
+</div>
+<div class="mcq" data-key="l8q11" data-answer="b">
+<p class="mcq-q">5. What does the temp table name #busy tell you?</p>
+<button class="mcq-opt" data-opt="a">It is a table variable declared with DECLARE</button>
+<button class="mcq-opt" data-opt="b">It is a temporary table that lives for your session</button>
+<button class="mcq-opt" data-opt="c">It is a comment</button>
+<button class="mcq-opt" data-opt="d">It is a permanent table in the dbo schema</button>
+<p class="mcq-why" hidden>A leading # makes a local temporary table. Table variables start with @.</p>
+</div>
+<div class="mcq" data-key="l8q12" data-answer="c">
+<p class="mcq-q">6. Which is the safest shape for a two-step money transfer in T-SQL?</p>
+<button class="mcq-opt" data-opt="a">Two UPDATEs with WITH (NOLOCK)</button>
+<button class="mcq-opt" data-opt="b">Two UPDATEs with no transaction</button>
+<button class="mcq-opt" data-opt="c">BEGIN TRY, BEGIN TRAN, two UPDATEs, COMMIT, END TRY, then BEGIN CATCH with ROLLBACK</button>
+<button class="mcq-opt" data-opt="d">One UPDATE per day</button>
+<p class="mcq-why" hidden>A transaction makes both updates succeed or neither; TRY...CATCH lets you roll back on error. NOLOCK is about reading, not safety.</p>
+</div>
+
+**Next:** back to [Level 8](level-8.html) or the [capstone](capstone.html).
+
+<link rel="stylesheet" href="site.css">
+<script src="learn.js"></script>
