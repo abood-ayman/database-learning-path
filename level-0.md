@@ -106,6 +106,10 @@ That is the whole shape of SQL already: **pick columns, name the table, filter r
 - **CS50 SQL, Lecture 0** — Harvard's free course; the first lectures cover exactly these ideas. <https://cs50.harvard.edu/sql/>
 - **sql-practice notes** (each query in them run in SQLite with real output): [`notes/sql_study_notes.md`](https://github.com/abood-ayman/sql-practice/blob/main/notes/sql_study_notes.md), [`notes/database_design_basics.md`](https://github.com/abood-ayman/sql-practice/blob/main/notes/database_design_basics.md)
 
+## Practice challenges
+
+Auto-checked challenges for this level, with hints and a solved counter: [Level 0 in the problem bank](bank.html#level=0). Or browse [all challenges](bank.html).
+
 ## Quiz
 
 Answers save on your device. Wrong answers let you retry.
