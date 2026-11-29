@@ -50,7 +50,43 @@
       quizzes: [], challenges: [] }
   ];
 
-  function save(k, v) { try { localStorage.setItem(PFX + k, String(v)); } catch (e) {} }
+  function today() {
+    var d = new Date();
+    return d.getFullYear() + '-' + ('0' + (d.getMonth() + 1)).slice(-2) + '-' + ('0' + d.getDate()).slice(-2);
+  }
+  function save(k, v) {
+    try {
+      localStorage.setItem(PFX + k, String(v));
+      if ((k.indexOf('chal:') === 0 && String(v) === '1') || (k.indexOf('quiz:') === 0 && String(v) === 'correct')) {
+        localStorage.setItem(PFX + 'day:' + today(), '1');
+      }
+    } catch (e) {}
+  }
+  function dayNum(iso) { var p = iso.split('-'); return Math.round(Date.UTC(+p[0], +p[1] - 1, +p[2]) / 864e5); }
+  function activeDays() {
+    var ds = [];
+    try {
+      for (var i = 0; i < localStorage.length; i++) {
+        var k = localStorage.key(i);
+        if (k.indexOf(PFX + 'day:') === 0) ds.push(k.slice((PFX + 'day:').length));
+      }
+    } catch (e) {}
+    return ds.filter(function (d) { return /^\d{4}-\d{2}-\d{2}$/.test(d); }).sort();
+  }
+  function streaks() {
+    var nums = activeDays().map(dayNum), set = {}, best = 0, cur = 0;
+    nums.forEach(function (n) { set[n] = 1; });
+    nums.forEach(function (n) {
+      if (set[n - 1]) return;
+      var len = 1; while (set[n + len]) len++;
+      if (len > best) best = len;
+    });
+    var t = dayNum(today());
+    var start = set[t] ? t : (set[t - 1] ? t - 1 : null);
+    if (start !== null) { cur = 1; while (set[start - cur]) cur++; }
+    return { current: cur, best: best, days: nums.length, doneToday: !!set[t] };
+  }
+  function dailyId(ids) { return ids.length ? ids[dayNum(today()) % ids.length] : null; }
   function load(k) { try { return localStorage.getItem(PFX + k); } catch (e) { return null; } }
   function isDone(k) { return load(k) === '1' || load(k) === 'correct'; }
 
@@ -61,6 +97,7 @@
       L.quizzes.forEach(function (k) { ks.push('quiz:' + k); });
       L.challenges.forEach(function (k) { ks.push('chal:' + k); ks.push('rev:' + k); });
     });
+    activeDays().forEach(function (d) { ks.push('day:' + d); });
     return ks;
   }
 
@@ -148,6 +185,89 @@
     root.innerHTML = html;
   }
 
+  function counts() {
+    var c = 0, ct = 0, q = 0;
+    LEVELS.forEach(function (L) {
+      L.challenges.forEach(function (k) { ct++; if (isDone('chal:' + k)) c++; });
+      L.quizzes.forEach(function (k) { if (isDone('quiz:' + k)) q++; });
+    });
+    return { chal: c, chalTotal: ct, quiz: q };
+  }
+  function badges() {
+    var c = counts(), st = streaks(), out = [];
+    function b(name, how, got) { out.push({ name: name, how: how, got: got }); }
+    b('First solve', 'Pass any challenge', c.chal >= 1);
+    b('10 challenges', 'Pass 10 challenges', c.chal >= 10);
+    b('25 challenges', 'Pass 25 challenges', c.chal >= 25);
+    b('50 challenges', 'Pass 50 challenges', c.chal >= 50);
+    b('Whole bank', 'Pass every challenge (' + c.chalTotal + ')', c.chalTotal > 0 && c.chal === c.chalTotal);
+    b('Quiz starter', 'Answer 10 quiz questions correctly', c.quiz >= 10);
+    b('3-day streak', 'Solve something on 3 days in a row', st.best >= 3);
+    b('7-day streak', 'Solve something on 7 days in a row', st.best >= 7);
+    LEVELS.forEach(function (L) {
+      var s = levelStats(L);
+      if (L.url && s.total > 0) b('Level ' + L.n + ' complete', 'All quizzes and challenges of Level ' + L.n, s.done === s.total);
+    });
+    return out;
+  }
+  function esc2(t) { return String(t).replace(/[&<>"]/g, function (c) { return { '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]; }); }
+  function renderExtras() {
+    var st = streaks(), bs = badges();
+    var sEl = document.getElementById('progress-streak');
+    if (sEl) {
+      sEl.innerHTML = '<strong>Streak:</strong> ' + st.current + ' day' + (st.current === 1 ? '' : 's') +
+        ' (best ' + st.best + ', ' + st.days + ' active day' + (st.days === 1 ? '' : 's') + ' in total). ' +
+        (st.doneToday ? 'You solved something today.' : 'Solve a challenge or quiz question today to keep it going.') +
+        ' <span class="note">A day counts when you pass a challenge or answer a quiz question correctly. Days come from the clock on this device.</span>';
+    }
+    var bEl = document.getElementById('progress-badges');
+    if (bEl) {
+      bEl.innerHTML = bs.map(function (x) {
+        return '<span class="badge-chip" title="' + esc2(x.how) + '" style="display:inline-block;margin:3px;padding:4px 10px;border-radius:999px;border:1px solid ' +
+          (x.got ? '#2a7d46;background:#ddf4e4' : '#d0d7de;background:#f6f8fa;color:#6e7781') + '">' + (x.got ? '\u2605 ' : '\u2606 ') + esc2(x.name) + '</span>';
+      }).join('') + '<p class="note">Badges are markers on this device, computed from your own saved progress. They are not certificates or credentials.</p>';
+    }
+    var cEl = document.getElementById('progress-card-btn');
+    if (cEl) cEl.addEventListener('click', function () { printCard(st, bs); });
+  }
+  function printCard(st, bs) {
+    var c = counts(), name = (document.getElementById('card-name') || {}).value || '';
+    var rows = LEVELS.filter(function (L) { return L.url; }).map(function (L) {
+      var s = levelStats(L);
+      return '<tr><td>Level ' + L.n + ' - ' + esc2(L.title) + '</td><td>' + s.done + ' / ' + s.total + '</td></tr>';
+    }).join('');
+    var got = bs.filter(function (x) { return x.got; }).map(function (x) { return esc2(x.name); }).join(', ') || 'none yet';
+    var el = document.getElementById('print-card');
+    if (!el) { el = document.createElement('div'); el.id = 'print-card'; document.body.appendChild(el);
+      var stl = document.createElement('style');
+      stl.textContent = '#print-card{display:none}@media print{body>*:not(#print-card){display:none!important}#print-card{display:block;font-family:sans-serif;padding:24px;border:2px solid #333}#print-card table{border-collapse:collapse}#print-card td{border:1px solid #999;padding:4px 10px}}';
+      document.head.appendChild(stl); }
+    el.innerHTML = '<h1>Database Learning Path - progress card</h1>' +
+      (name ? '<p><strong>' + esc2(name) + '</strong></p>' : '') +
+      '<p>Printed ' + today() + '</p><table>' + rows + '</table>' +
+      '<p>Challenges passed: ' + c.chal + ' / ' + c.chalTotal + '. Quiz questions correct: ' + c.quiz + '.</p>' +
+      '<p>Streak: ' + st.current + ' (best ' + st.best + '). Badges: ' + got + '.</p>' +
+      '<p><em>This is a progress card made on this device from the learner\'s own saved progress. It is not a certificate or a credential and nobody has verified it.</em></p>';
+    window.print();
+  }
+  function levelBanner() {
+    var path = (location.pathname || '').toLowerCase();
+    for (var i = 0; i < LEVELS.length; i++) {
+      var L = LEVELS[i];
+      if (!L.url || path.indexOf(L.url) === -1) continue;
+      var s = levelStats(L);
+      if (!(s.total > 0 && s.done === s.total)) return;
+      var nxt = LEVELS[i + 1], h = document.querySelector('h1');
+      if (!h) return;
+      var d = document.createElement('div');
+      d.style.cssText = 'border:2px solid #2a7d46;background:#ddf4e4;border-radius:8px;padding:10px 14px;margin:10px 0';
+      d.innerHTML = '\u2605 <strong>Level ' + L.n + ' complete.</strong> Every quiz question and challenge on this level is passed (checked by the site, saved on this device). ' +
+        (nxt && nxt.url ? '<a href="' + nxt.url + '">Next: Level ' + nxt.n + ' - ' + esc2(nxt.title) + '</a> \u00b7 ' : '') + '<a href="progress.html">my progress</a>';
+      h.parentNode.insertBefore(d, h.nextSibling);
+      return;
+    }
+  }
+
   /* ---- export / import ---- */
   function wireExportImport() {
     var ex = document.getElementById('progress-export');
@@ -203,7 +323,8 @@
     var a = document.createElement('a');
     a.id = 'dblp-chal-badge';
     a.href = 'bank.html';
-    a.textContent = '\u2714 ' + done + ' / ' + total + ' challenges';
+    var sk = streaks().current;
+    a.textContent = '\u2714 ' + done + ' / ' + total + ' challenges' + (sk > 0 ? ' \u00b7 ' + sk + '-day streak' : '');
     a.className = 'dblp-pill';
     var st = document.createElement('style');
     st.textContent = '.dblp-pill{position:fixed;right:12px;bottom:12px;z-index:999;background:#0d1117;color:#fff;' +
@@ -243,7 +364,9 @@
     wireExportImport();
     resumeBanner();
     challengeBadge();
+    renderExtras();
+    levelBanner();
   });
 
-  window.DBLP = { save: save, load: load, isDone: isDone, LEVELS: LEVELS, levelStats: levelStats };
+  window.DBLP = { save: save, load: load, isDone: isDone, LEVELS: LEVELS, levelStats: levelStats, streaks: streaks, dailyId: dailyId, badges: badges };
 })();
