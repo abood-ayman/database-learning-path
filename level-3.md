@@ -6,7 +6,7 @@ title: Level 3 - Reports
 
 **Builds on:** [Level 2 - Many tables](level-2.html)
 **Time:** about 5-7 hours total, split over days.
-**Next:** Level 4 - Design *(in build)*
+**Next:** [Level 4 - Design](level-4.html)
 
 ## Goal
 
@@ -231,7 +231,7 @@ Turn your tracker (Level 2 version) into a report:
 
 <label class="task"><input type="checkbox" class="save-check" data-key="l3-done-5"> I finished the monthly report project and the 13 practice files</label>
 
-**Next:** Level 4 - Design *(in build — publishes next)*
+**Next:** [Level 4 - Design](level-4.html)
 
 <link rel="stylesheet" href="site.css">
 <script src="learn.js"></script>
