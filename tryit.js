@@ -97,6 +97,7 @@
     el.innerHTML = html;
   }
 
+  var setups = []; /* earlier runnable, data-changing blocks on this page, in order */
   function enhance(block) {
     var codeEl = block.querySelector('code');
     if (!codeEl) return;
@@ -117,6 +118,8 @@
       block.parentNode.insertBefore(note, block.nextSibling);
       return;
     }
+    var mySetupIndex = setups.length; /* setup blocks that come before this one */
+    if (/^(CREATE|INSERT|UPDATE|DELETE|DROP|ALTER)$/.test(firstWord)) setups.push(original);
     var staticOut = block.nextElementSibling;
     if (!(staticOut && staticOut.matches && staticOut.matches('div.language-plaintext.highlighter-rouge'))) staticOut = null;
     var bar = document.createElement('div');
@@ -138,7 +141,26 @@
       if (!code.trim()) { out.innerHTML = '<p class="note">Type a query first.</p>'; return; }
       out.innerHTML = '<p class="note">Running...</p>';
       if (staticOut) staticOut.style.display = 'none';
-      run(code).then(function (r) { render(out, r, code); });
+      run(code).then(function (r) {
+        render(out, r, code);
+        if (r.error && /no such (table|column)/i.test(r.error) && mySetupIndex > 0) {
+          var b = document.createElement('p');
+          b.innerHTML = '<span class="note">This example may depend on tables made by earlier examples on this page.</span> <button type="button" class="ti-setup">Run the earlier setup, then this</button>';
+          out.appendChild(b);
+          b.querySelector('button').addEventListener('click', function () {
+            out.innerHTML = '<p class="note">Running setup, then your query...</p>';
+            ready.then(function (bt) {
+              if (!bt.ok) { out.innerHTML = '<p class="err">The SQL engine could not load.</p>'; return; }
+              return call({ op: 'reset', seed: seedText }).then(function () {
+                return run(setups.slice(0, mySetupIndex).join('\n'));
+              }).then(function (s) {
+                if (s.error) { out.innerHTML = '<p class="err">Setup failed: ' + esc(s.error) + '</p>'; return; }
+                return run(code).then(function (r2) { render(out, r2, code); });
+              });
+            });
+          });
+        }
+      });
     });
     bar.querySelector('.ti-reset').addEventListener('click', function () {
       if (!ready) boot();
