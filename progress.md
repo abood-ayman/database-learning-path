@@ -18,9 +18,14 @@ Everything on this page is saved **on your own device** (in this browser). No ac
 
 ## What counts toward progress
 
-- **Checklist items** on each level page (the "Done when" boxes)
+The percentages count **only auto-checked work** — proof, not promises:
+
 - **Quiz answers** answered correctly
 - **Playground challenges** passed
+
+The **"Done when" checkboxes** on level pages are yours to mark honestly; they are tracked and shown separately as "self-marked" but never raise a percentage.
+
+This is also why there are no leaderboards or syncing between devices: progress lives only on your device (export/import below), with no account and no server. That is a deliberate choice, not a missing feature.
 
 <link rel="stylesheet" href="site.css">
 <script src="learn.js"></script>
