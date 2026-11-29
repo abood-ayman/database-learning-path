@@ -1579,7 +1579,7 @@
 
   revealBtn.addEventListener('click', function () {
     var ch = currentChallenge();
-    if (ch) document.getElementById('solution-sql').textContent = ch.solution;
+    if (ch) { document.getElementById('solution-sql').textContent = ch.solution; document.getElementById('solution-why').textContent = ch.explain || ''; }
     solutionBox.hidden = false;
     revealBtn.hidden = true;
     if (ch && window.DBLP) DBLP.save('rev:' + ch.id, '1');
@@ -1647,4 +1647,4 @@
 })();
 </script>
 </body>
-    </html>
+          </html>
