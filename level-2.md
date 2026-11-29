@@ -304,3 +304,4 @@ The third query is the interview favorite: "show everything, even what has no ma
 
 <link rel="stylesheet" href="site.css">
 <script src="learn.js"></script>
+<script src="tryit.js"></script>
