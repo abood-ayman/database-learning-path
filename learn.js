@@ -204,10 +204,13 @@
     a.id = 'dblp-chal-badge';
     a.href = 'bank.html';
     a.textContent = '\u2714 ' + done + ' / ' + total + ' challenges';
-    a.setAttribute('style',
-      'position:fixed;right:12px;bottom:12px;z-index:999;background:#0d1117;color:#fff;' +
-      'padding:6px 12px;border-radius:999px;font-size:13px;text-decoration:none;' +
-      'box-shadow:0 1px 4px rgba(0,0,0,.25);opacity:.92');
+    a.className = 'dblp-pill';
+    var st = document.createElement('style');
+    st.textContent = '.dblp-pill{position:fixed;right:12px;bottom:12px;z-index:999;background:#0d1117;color:#fff;' +
+      'padding:6px 12px;border-radius:999px;font-size:13px;text-decoration:none;box-shadow:0 1px 4px rgba(0,0,0,.25);opacity:.92}' +
+      'body{padding-bottom:56px}' +
+      '@media (max-width:600px){.dblp-pill{right:6px;bottom:6px;padding:3px 8px;font-size:11px;opacity:.8}}';
+    document.head.appendChild(st);
     document.body.appendChild(a);
   }
 
