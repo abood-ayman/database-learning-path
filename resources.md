@@ -15,7 +15,7 @@ Every resource this path uses. All links checked on **November 29, 2026**. All f
 - **Mahara-Tech — Database Fundamentals** · <https://maharatech.gov.eg/course/view.php?id=740>
   Listed on Egypt's Mahara-Tech platform. Cost, language and certificate are as the course page states; I re-confirmed only that this page exists (title), so check it before relying on a certificate.
 - **Mahara-Tech — Database Developer** · <https://maharatech.gov.eg/course/view.php?id=2276>
-  A wider developer track. Abood studies this one himself. Check the course page for cost, language and certificate.
+  A wider developer track. Check the course page for cost, language and certificate.
 - **Mahara-Tech — Microsoft SQL Developer** · <https://maharatech.gov.eg/course/view.php?id=2306>
   SQL Server (T-SQL) focus, Level 8 material. Check the course page for cost, language and certificate.
 - **Microsoft Learn — Query and modify data with Transact-SQL** · <https://learn.microsoft.com/en-us/training/paths/get-started-querying-with-transact-sql/>
