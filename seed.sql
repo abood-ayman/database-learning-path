@@ -107,3 +107,30 @@ INSERT INTO welding_records (id, report_id, weld_count, passed) VALUES
   (18, 18, 27, 0),
   (19, 19, 25, 1),
   (20, 20, 34, 1);
+
+-- Messy supplier feed used in Level 6 (real-world data cleaning). Made up on purpose:
+-- inconsistent site spellings, missing values, one duplicated row, four date formats.
+CREATE TABLE supplier_feed (
+  shipment_id INTEGER PRIMARY KEY,
+  site        TEXT,
+  qty         INTEGER,
+  delivered_on TEXT,
+  supplier    TEXT
+);
+INSERT INTO supplier_feed VALUES
+  (1001, 'canal yard',     12,   '9/10/2025',   'Delta Mills'),
+  (1002, 'NORTH DOCK',     20,   '2025-10-10',  'Delta Mills'),
+  (1003, 'South Terminal', NULL, 'Oct 12 2025', 'Harbor Foods'),
+  (1004, 'west depot',     8,    '13/10/2025',  'Harbor Foods'),
+  (1005, 'Canal Yard',     15,   '2025-10-15',  'Delta Mills'),
+  (1006, 'Canal Yard',     15,   '2025-10-15',  'Delta Mills'),
+  (1007, 'North Dock',     NULL, '18/10/2025',  'Sunrise Grains'),
+  (1008, 'SOUTH TERMINAL', 25,   '19/10/2025',  'Sunrise Grains'),
+  (1009, 'West Depot',     11,   '2025/10/21',  'Delta Mills'),
+  (1010, 'Canal Yard',     9,    NULL,          'Harbor Foods'),
+  (1011, 'North Dock',     14,   '2025-10-24',  'Sunrise Grains'),
+  (1012, 'South Terminal', 19,   '25/10/2025',  'Delta Mills'),
+  (1013, 'west  depot',    7,    '2025-10-27',  'Harbor Foods'),
+  (1014, 'Canal Yard',     18,   '28/10/2025',  'Sunrise Grains'),
+  (1015, 'NORTH DOCK',     22,   '2025-10-30',  'Delta Mills'),
+  (1016, 'South Terminal', 13,   '31/10/2025',  'Sunrise Grains');
