@@ -282,3 +282,4 @@ Challenges **c7-1** to **c7-3** in the [playground](playground.html) check you a
 
 <link rel="stylesheet" href="site.css">
 <script src="learn.js"></script>
+<script src="tryit.js"></script>
