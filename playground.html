@@ -304,6 +304,35 @@
           [0, '2025-10-06 08:02:00', '2025-10-06 08:44:00', 3],
           [1, '2025-10-06 11:10:00', '2025-10-06 11:25:00', 2]
         ]
+      } },
+    { id: 'c8-1', level: 8, title: 'L8-1: Monthly rollup',
+      prompt: 'Total units per calendar month from daily_reports, one row per month (columns month, total_units). Use strftime for the month key.',
+      starter: "SELECT strftime('%Y-%m', report_date) AS month, SUM(units) AS total_units FROM daily_reports GROUP BY month ORDER BY month;",
+      ordered: false,
+      expected: { cols: 2, rows: [['2025-10', 368]] } },
+    { id: 'c8-2', level: 8, title: 'L8-2: Labeled best days',
+      prompt: 'Each site\'s best day as one sentence: "Canal Yard moved 23 units on 2025-10-09". One row per site, ordered by site name. (Hint: ROW_NUMBER + string join.)',
+      starter: "WITH best AS (SELECT s.name, r.report_date, r.units, ROW_NUMBER() OVER (PARTITION BY s.name ORDER BY r.units DESC, r.id) rn FROM daily_reports r JOIN sites s ON s.id = r.site_id) SELECT name || ' moved ' || units || ' units on ' || report_date AS sentence FROM best WHERE rn = 1 ORDER BY name;",
+      ordered: true,
+      expected: {
+        cols: 1,
+        rows: [
+          ['Canal Yard moved 23 units on 2025-10-09'],
+          ['North Dock moved 17 units on 2025-10-09'],
+          ['South Terminal moved 15 units on 2025-10-06'],
+          ['West Depot moved 13 units on 2025-10-09']
+        ]
+      } },
+    { id: 'c8-3', level: 8, title: 'L8-3: Summary with average',
+      prompt: 'Per-site summary: name, total units, average units rounded to 1 decimal. Ordered by total, biggest first.',
+      starter: 'SELECT s.name, SUM(r.units) AS total, ROUND(AVG(r.units), 1) AS avg_units FROM daily_reports r JOIN sites s ON s.id = r.site_id GROUP BY s.name ORDER BY total DESC;',
+      ordered: true,
+      expected: {
+        cols: 3,
+        rows: [
+          ['Canal Yard', 143, 20.4], ['North Dock', 111, 13.9],
+          ['South Terminal', 68, 11.3], ['West Depot', 46, 11.5]
+        ]
       } }
   ];
 
