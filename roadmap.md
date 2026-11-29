@@ -24,7 +24,7 @@ This is the whole path on one page. Each level: goal, resources (all free), prac
 
 **Goal:** read and change data in one table: SELECT, WHERE, ORDER BY, LIMIT, DISTINCT, NULLs, string and date functions, INSERT/UPDATE/DELETE — with the safety habits.
 
-**Resources:** [SQLBolt](https://sqlbolt.com/) lessons 1-12 (free, interactive) · CS50 SQL Lecture 1 · [Mahara-Tech Database Fundamentals](https://maharatech.gov.eg/course/view.php?id=740) (free, Arabic, completion certificate)
+**Resources:** [SQLBolt](https://sqlbolt.com/) lessons 1-12 (free, interactive) · CS50 SQL Lecture 1 · [Mahara-Tech Database Fundamentals](https://maharatech.gov.eg/course/view.php?id=740) (listed on Mahara-Tech; check the course page for cost, language and certificate - not verified here)
 
 **Practice:** sql-practice exercises 00, 04, 07, 16, 39, 40, 41, 46, 56.
 
@@ -82,7 +82,7 @@ This is the whole path on one page. Each level: goal, resources (all free), prac
 
 **Goal:** move between SQLite, SQL Server (T-SQL) and PostgreSQL; interview gotchas; honest CV and LinkedIn wording; the capstone.
 
-**Resources:** [Microsoft Learn: Query and modify data with Transact-SQL](https://learn.microsoft.com/en-us/training/paths/get-started-querying-with-transact-sql/) (free; gives badges, **not** a certificate) · [Mahara-Tech Microsoft SQL Developer](https://maharatech.gov.eg/course/view.php?id=2306) (free, Arabic, completion certificate) · `notes/sql_server_vs_sqlite.md` · `notes/sql_quiz_gotchas.md`
+**Resources:** [Microsoft Learn: Query and modify data with Transact-SQL](https://learn.microsoft.com/en-us/training/paths/get-started-querying-with-transact-sql/) (free; gives badges, **not** a certificate) · [Mahara-Tech Microsoft SQL Developer](https://maharatech.gov.eg/course/view.php?id=2306) (listed on Mahara-Tech; check the course page for cost, language and certificate - not verified here) · `notes/sql_server_vs_sqlite.md` · `notes/sql_quiz_gotchas.md`
 
 **Checkpoint:** the **capstone**: design, build and document a complete small database project — schema with constraints, made-up seed data, 20 answered questions with real output, an optimization pass, and a README with the ERD. Published as its own repo.
 
