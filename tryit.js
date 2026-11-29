@@ -84,7 +84,7 @@
 
   function render(el, r, code) {
     if (r.stopped) { el.innerHTML = '<p class="err">Stopped: it ran longer than 8 seconds. The practice data was reset.</p>'; return; }
-    if (r.error) { el.innerHTML = '<p class="err">' + esc(r.error) + '</p>' + hint(code); return; }
+    if (r.error) { el.innerHTML = '<p class="err">' + esc(r.error) + '</p>' + hint(code) + (/already exists/.test(r.error) ? '<p class="note">An earlier box on this page already created that. Press <strong>Reset data</strong> and run again.</p>' : ''); return; }
     if (!r.results.length) { el.innerHTML = '<p class="note">Done. No result rows (this statement changes data; use Reset data to start over).</p>'; return; }
     var html = '';
     r.results.forEach(function (res) {
@@ -101,6 +101,24 @@
     var codeEl = block.querySelector('code');
     if (!codeEl) return;
     var original = codeEl.textContent.replace(/\n$/, '');
+    var firstWord = (original.replace(/--[^\n]*/g, '').trim().match(/^[A-Za-z]+/) || [''])[0].toUpperCase();
+    if (['SELECT', 'WITH', 'INSERT', 'UPDATE', 'DELETE', 'CREATE', 'DROP', 'EXPLAIN', 'BEGIN', 'PRAGMA', 'REPLACE', 'VALUES', 'ALTER', 'ROLLBACK', 'COMMIT'].indexOf(firstWord) === -1) {
+      var frag = document.createElement('p');
+      frag.className = 'note';
+      frag.textContent = 'A fragment, not a full query, so it is not runnable on its own.';
+      block.parentNode.insertBefore(frag, block.nextSibling);
+      return;
+    }
+    /* Dialect-specific blocks are shown but not runnable (the engine is SQLite). */
+    if (/\bTOP\s*\(?\s*\d+|GETDATE\s*\(|ISNULL\s*\(|DATEADD\s*\(|DATEDIFF\s*\(|DECLARE\s+@|@@\w|\bIDENTITY\s*\(|\bGO\b\s*$|::\w|\bILIKE\b|\bSERIAL\b|\bSQL Server\b|T-SQL|PostgreSQL|MySQL|\bSTRING_AGG\b|\bGROUP_CONCAT\b.*SEPARATOR|\bAUTO_INCREMENT\b|\[[A-Za-z_ ]+\]/im.test(original)) {
+      var note = document.createElement('p');
+      note.className = 'note';
+      note.textContent = 'Not runnable here: this block uses another database dialect (the playground runs SQLite).';
+      block.parentNode.insertBefore(note, block.nextSibling);
+      return;
+    }
+    var staticOut = block.nextElementSibling;
+    if (!(staticOut && staticOut.matches && staticOut.matches('div.language-plaintext.highlighter-rouge'))) staticOut = null;
     var bar = document.createElement('div');
     bar.className = 'tryit';
     bar.innerHTML = '<button type="button" class="ti-run">&#9654; Run this</button> ' +
@@ -119,6 +137,7 @@
       var code = area.hidden ? original : area.value;
       if (!code.trim()) { out.innerHTML = '<p class="note">Type a query first.</p>'; return; }
       out.innerHTML = '<p class="note">Running...</p>';
+      if (staticOut) staticOut.style.display = 'none';
       run(code).then(function (r) { render(out, r, code); });
     });
     bar.querySelector('.ti-reset').addEventListener('click', function () {
