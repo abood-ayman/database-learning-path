@@ -138,7 +138,7 @@
   /* ---- challenges: expected outputs verified in SQLite on Nov 29, 2026 ---- */
   var CHALLENGES = [
     { id: 'c0-1', colnames: ["id", "name", "city", "opened_date"], level: 0, title: 'L0-1: All the sites',
-      prompt: 'Show every column of every row in sites, ordered by id.',
+      prompt: 'Show every column of every row in sites, ordered by id. The query is in Level 0, section Run your first queries.',
       hint: 'Think about which keyword means \'every column\', and which clause puts rows in order.',
       hint2: 'You need two clauses only: SELECT ... FROM and ORDER BY.',
       hint3: 'SELECT * FROM sites ORDER BY id;',
@@ -1265,9 +1265,10 @@
     return String(s).replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;');
   }
 
-  function renderResults(results, rowCounts) {
+  function renderResults(results, rowCounts, code) {
     if (!results.length && !rowCounts.length) {
-      out.innerHTML = '<p class="note">Done. No result rows.</p>';
+      var bare = String(code || '').replace(/\/\*[\s\S]*?\*\//g, '').replace(/--[^\n]*/g, '').trim() === '';
+      out.innerHTML = bare ? '<p class="note">No query yet. Type one, or open Hint 1.</p>' : '<p class="note">Done. No result rows.</p>';
       return;
     }
     var html = '';
@@ -1474,7 +1475,7 @@
   function showRun(r, code) {
     if (r.stopped) { out.innerHTML = stopMsg(r.stopped); return; }
     if (r.error) { out.innerHTML = '<p class="err">' + esc(r.error) + '</p>' + dialectHint(code, r.error); return; }
-    renderResults(r.results, []);
+    renderResults(r.results, [], code);
   }
 
   document.getElementById('run').addEventListener('click', function () {
@@ -1507,7 +1508,7 @@
         statusEl.innerHTML = ' <span class="status-bad">✗ SQL error - read the message, it names the problem.</span>';
         return;
       }
-      renderResults(r.results, []);
+      renderResults(r.results, [], code);
       var okP, firstOk = false;
       if (ch.script) {
         okP = runSql(ch.validate.sql).then(function (v) {
@@ -1744,4 +1745,4 @@
 })();
 </script>
 </body>
-         </html>
+        </html>
