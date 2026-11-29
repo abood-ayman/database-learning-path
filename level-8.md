@@ -187,3 +187,4 @@ Challenges **c8-1** to **c8-3** in the [playground](playground.html) check the S
 
 <link rel="stylesheet" href="site.css">
 <script src="learn.js"></script>
+<script src="tryit.js"></script>
