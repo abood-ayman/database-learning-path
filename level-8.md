@@ -165,11 +165,11 @@ Challenges **c8-1** to **c8-3** in the [playground](playground.html) check the S
 <button class="mcq-opt" data-opt="d">ROWNUM &lt;= 10</button>
 <p class="mcq-why" hidden>TOP goes right after SELECT in T-SQL: SELECT TOP 10 ... FROM. The standard spelling (OFFSET/FETCH) also works in recent versions.</p>
 </div>
-<div class="mcq" data-key="l8q2" data-answer="a">
+<div class="mcq" data-key="l8q2" data-answer="c">
 <p class="mcq-q">2. MySQL's upsert spelling is...</p>
-<button class="mcq-opt" data-opt="a">INSERT ... ON DUPLICATE KEY UPDATE</button>
-<button class="mcq-opt" data-opt="b">INSERT ... ON CONFLICT DO UPDATE</button>
-<button class="mcq-opt" data-opt="c">MERGE INTO</button>
+<button class="mcq-opt" data-opt="a">INSERT ... ON CONFLICT DO UPDATE</button>
+<button class="mcq-opt" data-opt="b">MERGE INTO</button>
+<button class="mcq-opt" data-opt="c">INSERT ... ON DUPLICATE KEY UPDATE</button>
 <button class="mcq-opt" data-opt="d">REPLACE OR MERGE</button>
 <p class="mcq-why" hidden>MySQL predates the standard MERGE and the Postgres-style ON CONFLICT; ON DUPLICATE KEY UPDATE is its own spelling.</p>
 </div>
@@ -181,26 +181,26 @@ Challenges **c8-1** to **c8-3** in the [playground](playground.html) check the S
 <button class="mcq-opt" data-opt="d">None of them check types</button>
 <p class="mcq-why" hidden>PostgreSQL enforces declared types strictly. SQLite uses type affinity and will store text in an INTEGER column when conversion fails.</p>
 </div>
-<div class="mcq" data-key="l8q4" data-answer="d">
+<div class="mcq" data-key="l8q4" data-answer="b">
 <p class="mcq-q">4. When you meet a new SQL database at a job, the realistic plan is...</p>
 <button class="mcq-opt" data-opt="a">Relearn SQL from zero; dialects share nothing</button>
-<button class="mcq-opt" data-opt="b">Refuse to use anything but the one you know</button>
-<button class="mcq-opt" data-opt="c">Memorize every dialect table in advance</button>
-<button class="mcq-opt" data-opt="d">Keep your standard SQL, and look up its spellings for dates, limits, upserts and plans</button>
+<button class="mcq-opt" data-opt="b">Keep your standard SQL, and look up its spellings for dates, limits, upserts and plans</button>
+<button class="mcq-opt" data-opt="c">Refuse to use anything but the one you know</button>
+<button class="mcq-opt" data-opt="d">Memorize every dialect table in advance</button>
 <p class="mcq-why" hidden>SELECT/JOIN/GROUP BY/window functions are standard. What changes per product is date functions, pagination, upsert and plan output, and those are quick lookups.</p>
 </div>
-<div class="mcq" data-key="l8q5" data-answer="a">
+<div class="mcq" data-key="l8q5" data-answer="c">
 <p class="mcq-q">5. In interviews, "this query is slow" is best answered by...</p>
-<button class="mcq-opt" data-opt="a">Walking a checklist: read the plan, index the filtered columns, remove functions from indexed columns, paginate by keyset</button>
-<button class="mcq-opt" data-opt="b">Adding indexes to every column</button>
-<button class="mcq-opt" data-opt="c">Rewriting the query in another dialect</button>
+<button class="mcq-opt" data-opt="a">Adding indexes to every column</button>
+<button class="mcq-opt" data-opt="b">Rewriting the query in another dialect</button>
+<button class="mcq-opt" data-opt="c">Walking a checklist: read the plan, index the filtered columns, remove functions from indexed columns, paginate by keyset</button>
 <button class="mcq-opt" data-opt="d">Buying a bigger server</button>
 <p class="mcq-why" hidden>Slow queries are diagnosed, not guessed. The plan tells you the truth about what the database will do, and each checklist item targets one common cause.</p>
 </div>
-<div class="mcq" data-key="l8q6" data-answer="b">
+<div class="mcq" data-key="l8q6" data-answer="a">
 <p class="mcq-q">6. The honest way to present this program's portfolio is...</p>
-<button class="mcq-opt" data-opt="a">Claim you built everything unaided</button>
-<button class="mcq-opt" data-opt="b">Say it was built with your AI assistant, and prove the skill is yours by solving problems live</button>
+<button class="mcq-opt" data-opt="a">Say it was built with your AI assistant, and prove the skill is yours by solving problems live</button>
+<button class="mcq-opt" data-opt="b">Claim you built everything unaided</button>
 <button class="mcq-opt" data-opt="c">Hide the repositories until you are senior</button>
 <button class="mcq-opt" data-opt="d">Only mention paid certificates</button>
 <p class="mcq-why" hidden>Pretending you built it alone collapses in the first live test. Stating the collaboration and then demonstrating the skill is both honest and convincing.</p>
