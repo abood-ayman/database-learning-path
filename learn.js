@@ -354,7 +354,7 @@
       el.innerHTML = 'Welcome back. Continue: <a href="' + target.url + '">Level ' + target.n +
         ' - ' + target.title + '</a> · <a href="progress.html">my progress</a>';
     } else {
-      el.innerHTML = 'All published levels complete. The next level publishes soon · <a href="progress.html">my progress</a>';
+      el.innerHTML = 'Every level is complete. Keep sharp with <a href="playground.html#interview">interview mode</a> or the <a href="story.html">story lab</a> · <a href="progress.html">my progress</a>';
     }
   }
 
