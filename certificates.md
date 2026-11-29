@@ -26,3 +26,6 @@ For entry-level data and records roles, visible proof of work weighs more than c
 3. The **capstone** (Level 8) — a complete designed database, documented, in its own repo.
 
 A certificate says you watched. A repo shows you can do it.
+
+<link rel="stylesheet" href="site.css">
+<script src="learn.js"></script>
