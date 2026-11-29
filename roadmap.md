@@ -1,0 +1,95 @@
+---
+title: Roadmap
+---
+
+# The full roadmap
+
+This is the whole path on one page. Each level: goal, resources (all free), practice (from the [sql-practice](https://github.com/abood-ayman/sql-practice) repo, each file run in SQLite with real output), and the checkpoint that lets you move on.
+
+> Progress rule: tick a level only when its quiz and project are honestly done. Copy this page into your own notes and keep your checkboxes there.
+
+---
+
+## Level 0 — Foundations ✅ published
+
+**Goal:** understand what a database is before touching SQL: data, tables, rows, columns, primary keys, relationships, and why Excel alone stops being enough.
+
+**Resources:** CS50 SQL Lecture 0 (free, Harvard) · the notes in sql-practice (`notes/sql_study_notes.md`, `notes/database_design_basics.md`)
+
+**Practice:** open the [playground](playground.html), run your first three SELECTs.
+
+**Checkpoint:** quiz + explain one real Excel sheet as database tables. → [Level 0 page](level-0.html)
+
+## Level 1 — SQL basics ✅ published
+
+**Goal:** read and change data in one table: SELECT, WHERE, ORDER BY, LIMIT, DISTINCT, NULLs, string and date functions, INSERT/UPDATE/DELETE — with the safety habits.
+
+**Resources:** [SQLBolt](https://sqlbolt.com/) lessons 1-12 (free, interactive) · CS50 SQL Lecture 1 · [Mahara-Tech Database Fundamentals](https://maharatech.gov.eg/course/view.php?id=740) (free, Arabic, completion certificate)
+
+**Practice:** sql-practice exercises 00, 04, 07, 16, 39, 40, 41, 46, 56.
+
+**Checkpoint:** quiz + the one-table tracker project. → [Level 1 page](level-1.html)
+
+## Level 2 — Many tables 🚧 in build
+
+**Goal:** relationships in practice: INNER/LEFT JOIN, set operations (UNION/INTERSECT/EXCEPT), many-to-many with junction tables, and the fan-out trap.
+
+**Practice:** sql-practice exercises 01, 08, 13, 24, 27, 36, 43, 45, 48 + `notes/joins_cheat_sheet.md`.
+
+**Checkpoint:** a two-table report with a JOIN that keeps empty rows, and one query proving you avoided fan-out double counting.
+
+## Level 3 — Reports 🚧 in build
+
+**Goal:** GROUP BY and HAVING, conditional aggregation with CASE and FILTER, pivots, monthly reports, new-vs-returning, cohorts, weighted averages.
+
+**Practice:** sql-practice exercises 05, 09, 21, 28, 32, 33, 34, 37, 47, 53, 60, 67, 69 + `notes/clause_order_notes.md`.
+
+**Checkpoint:** a monthly report built from raw daily rows, with subtotals and a totals check.
+
+## Level 4 — Design 🚧 in build
+
+**Goal:** design a clean database: primary and foreign keys, normalization 1NF-3NF, ERDs, constraints, triggers, views.
+
+**Practice:** sql-practice exercises 03, 10, 25, 49, 64, 68 + `notes/database_design_basics.md`; case study: `records_db/`.
+
+**Checkpoint:** design a small real-world database with an ERD, then build it with constraints that reject bad data.
+
+## Level 5 — Intermediate SQL 🚧 in build
+
+**Goal:** subqueries and correlated subqueries, CTEs including recursive ones, window functions and frames, top-N per group, pagination.
+
+**Practice:** sql-practice exercises 02, 06, 11, 15, 17, 19, 20, 22, 23, 26, 30, 35, 38, 44, 50, 51, 52, 58, 59, 61, 62.
+
+**Checkpoint:** solve the same question three ways (join, subquery, window) and explain when each wins.
+
+## Level 6 — Real-world data 🚧 in build
+
+**Goal:** data quality checks, duplicates, upserts, transactions and savepoints, safe archiving, JSON in SQL, types and collations, proving a copy is right.
+
+**Practice:** sql-practice exercises 14, 18, 29, 31, 42, 54, 57, 63, 65, 66, 72 + `notes/null_handling.md`, `notes/transactions_acid.md`.
+
+**Checkpoint:** a dirty-table exercise: find all planted mistakes with queries, then fix them inside one transaction.
+
+## Level 7 — Speed and advanced patterns 🚧 in build
+
+**Goal:** indexes, EXPLAIN QUERY PLAN, an optimization checklist, keyset pagination, and time patterns: gaps, streaks, overlaps, sessions.
+
+**Practice:** sql-practice exercises 12, 55, 62, 70, 71 + `notes/indexes_explain.md`, `notes/query_optimization_checklist.md`.
+
+**Checkpoint:** take a slow query, show the plan, add the right index, show the faster plan.
+
+## Level 8 — Dialects and job-ready 🚧 in build
+
+**Goal:** move between SQLite, SQL Server (T-SQL) and PostgreSQL; interview gotchas; honest CV and LinkedIn wording; the capstone.
+
+**Resources:** [Microsoft Learn: Query and modify data with Transact-SQL](https://learn.microsoft.com/en-us/training/paths/get-started-querying-with-transact-sql/) (free; gives badges, **not** a certificate) · [Mahara-Tech Microsoft SQL Developer](https://maharatech.gov.eg/course/view.php?id=2306) (free, Arabic, completion certificate) · `notes/sql_server_vs_sqlite.md` · `notes/sql_quiz_gotchas.md`
+
+**Checkpoint:** the **capstone**: design, build and document a complete small database project — schema with constraints, made-up seed data, 20 answered questions with real output, an optimization pass, and a README with the ERD. Published as its own repo.
+
+---
+
+## After the path
+
+- Keep the chain alive: one new sql-practice exercise at a time, each linked to the ones before it.
+- CS50 SQL's seven weeks map roughly onto Levels 0-5 — finishing it earns CS50's own free certificate. Details: [certificates](certificates.html).
+- The capstone plus the sql-practice log is the honest portfolio for entry-level data/records roles.
