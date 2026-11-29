@@ -1,0 +1,205 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Problem bank - Database Learning Path</title>
+<style>
+  :root { --border:#d0d7de; --ok:#2da44e; }
+  * { box-sizing: border-box; }
+  body { font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Helvetica, Arial, sans-serif;
+         margin: 0; color: #1f2328; background: #f6f8fa; }
+  header { background: #0d1117; color: #fff; padding: 12px 20px; display: flex;
+           justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 8px; }
+  header a { color: #79c0ff; text-decoration: none; }
+  main { max-width: 980px; margin: 20px auto; padding: 0 16px 40px; }
+  .panel { background: #fff; border: 1px solid var(--border); border-radius: 8px;
+           padding: 14px 16px; margin: 14px 0; }
+  .big-count { font-size: 28px; font-weight: 700; }
+  .filters { display: flex; flex-wrap: wrap; gap: 10px; align-items: center; }
+  select { padding: 8px; border: 1px solid var(--border); border-radius: 6px; max-width: 100%; }
+  .row { background: #fff; border: 1px solid var(--border); border-radius: 8px;
+         padding: 12px 16px; margin: 10px 0; display: flex; flex-wrap: wrap; gap: 8px;
+         align-items: baseline; }
+  .row.solved { border-color: var(--ok); }
+  .check { color: var(--ok); font-weight: 700; min-width: 20px; }
+  .row-title { font-weight: 600; }
+  .meta { display: flex; flex-wrap: wrap; gap: 6px; align-items: center; }
+  .chip { font-size: 12px; border: 1px solid var(--border); border-radius: 999px;
+          padding: 1px 9px; background: #f6f8fa; color: #57606a; }
+  .dots { color: #b08800; letter-spacing: 2px; font-size: 13px; }
+  .prompt { flex-basis: 100%; color: #444c56; font-size: 14px; margin-top: 2px; }
+  .try { margin-left: auto; }
+  .try a { color: #1f6feb; text-decoration: none; font-weight: 600; white-space: nowrap; }
+  .note { color: #57606a; font-size: 13px; }
+  @media (max-width: 480px) {
+    .try { margin-left: 0; flex-basis: 100%; }
+  }
+</style>
+</head>
+<body>
+<header>
+  <div><strong>Problem bank</strong> · <span class="note" style="color:#8b949e">all practice challenges in one place</span></div>
+  <nav>
+    <a href="index.html">Home</a> ·
+    <a href="playground.html">Playground</a> ·
+    <a href="progress.html">My progress</a>
+  </nav>
+</header>
+<main>
+  <div class="panel">
+    <div class="big-count" id="counter">… / … solved</div>
+    <p class="note">Solved means your answer passed the automatic check in the playground. It is saved on this device only - no account, nothing sent anywhere. Export it any time from <a href="progress.html">My progress</a>.</p>
+  </div>
+  <div class="panel filters">
+    <label>Level
+      <select id="f-level"><option value="">all</option></select>
+    </label>
+    <label>Topic
+      <select id="f-topic"><option value="">all</option></select>
+    </label>
+    <label>Difficulty
+      <select id="f-diff">
+        <option value="">all</option>
+        <option value="1">starter</option>
+        <option value="2">core</option>
+        <option value="3">stretch</option>
+      </select>
+    </label>
+    <label><input type="checkbox" id="f-hide"> hide solved</label>
+    <span class="note" id="showing"></span>
+  </div>
+  <div id="list"></div>
+</main>
+<script src="learn.js"></script>
+<script>
+(function () {
+  'use strict';
+  /* Metadata mirror of the playground challenge registry. If the playground
+     gains challenges, add them here too. */
+  var BANK = [
+    { id: 'c0-1', level: 0, title: 'All the sites',              diff: 1, topics: ['select', 'order-by'],
+      prompt: 'Show every column of every row in sites, ordered by id.' },
+    { id: 'c0-2', level: 0, title: 'Only Suez',                  diff: 1, topics: ['select', 'where'],
+      prompt: 'Show just the name and city of the sites in Suez.' },
+    { id: 'c0-3', level: 0, title: 'Count the reports',          diff: 1, topics: ['aggregate'],
+      prompt: 'How many rows are in daily_reports? One number.' },
+    { id: 'c1-1', level: 1, title: 'Who works at site 1?',       diff: 1, topics: ['where', 'order-by'],
+      prompt: 'Name and role of workers whose site_id is 1, A to Z.' },
+    { id: 'c1-2', level: 1, title: 'The roles',                  diff: 1, topics: ['distinct', 'order-by'],
+      prompt: 'List each different role once, sorted A to Z.' },
+    { id: 'c1-3', level: 1, title: 'Busy days at site 2',        diff: 1, topics: ['where', 'order-by'],
+      prompt: 'Reports for site 2 with 15+ units, busiest first.' },
+    { id: 'c1-4', level: 1, title: 'No empty notes',             diff: 2, topics: ['nulls'],
+      prompt: "Show '(no note)' wherever the note is empty (COALESCE)." },
+    { id: 'c1-5', level: 1, title: 'Add a site',                 diff: 2, topics: ['insert'],
+      prompt: 'INSERT a new site; the checker counts the sites.' },
+    { id: 'c2-1', level: 2, title: 'Welders and their sites',    diff: 2, topics: ['join'],
+      prompt: "Each welder's name and their site's name (JOIN), A to Z." },
+    { id: 'c2-2', level: 2, title: 'Reports with no weld check', diff: 2, topics: ['anti-join'],
+      prompt: 'Daily reports that have NO welding record, ordered by id.' },
+    { id: 'c2-3', level: 2, title: 'Who takes SQL Basics?',      diff: 2, topics: ['join', 'many-to-many'],
+      prompt: 'Students enrolled in SQL Basics, via the junction table.' },
+    { id: 'c3-1', level: 3, title: 'Units per site',             diff: 2, topics: ['group-by', 'aggregate'],
+      prompt: 'Total units per site, most units first.' },
+    { id: 'c3-2', level: 3, title: 'Busy days per site',         diff: 2, topics: ['group-by', 'aggregate'],
+      prompt: 'Per site: reports with 15+ units beside the total count.' },
+    { id: 'c3-3', level: 3, title: 'HAVING filter',              diff: 2, topics: ['group-by', 'having'],
+      prompt: 'Only sites whose average units per report is over 13.' },
+    { id: 'c4-1', level: 4, title: 'Build a guarded table',      diff: 2, topics: ['ddl', 'constraints'],
+      prompt: 'CREATE TABLE with PK, UNIQUE and CHECK; insert a valid row.' },
+    { id: 'c4-2', level: 4, title: 'Make a view',                diff: 2, topics: ['view', 'group-by'],
+      prompt: 'A VIEW of each site name with its total units.' },
+    { id: 'c4-3', level: 4, title: 'Fire a trigger',             diff: 3, topics: ['trigger', 'ddl'],
+      prompt: 'Audit table + trigger that logs every UPDATE of units.' },
+    { id: 'c5-1', level: 5, title: 'Top 3 reports',              diff: 2, topics: ['order-by', 'top-n'],
+      prompt: 'The 3 biggest reports overall, biggest first.' },
+    { id: 'c5-2', level: 5, title: 'Best day per site',          diff: 3, topics: ['window', 'top-n'],
+      prompt: "Each site's single best day (ROW_NUMBER + PARTITION BY)." },
+    { id: 'c5-3', level: 5, title: 'Running total',              diff: 3, topics: ['window', 'running-total'],
+      prompt: "Site 1's first 5 reports with a running total (SUM OVER)." },
+    { id: 'c6-1', level: 6, title: 'Count the unknowns',         diff: 1, topics: ['nulls'],
+      prompt: 'How many supplier_feed rows have qty IS NULL?' },
+    { id: 'c6-2', level: 6, title: 'Find the duplicate',         diff: 2, topics: ['group-by', 'duplicates'],
+      prompt: 'The shipment that appears twice (GROUP BY + HAVING).' },
+    { id: 'c6-3', level: 6, title: 'Clean totals in one query',  diff: 3, topics: ['cte', 'cleaning'],
+      prompt: 'Dedupe + normalize site names, then total per site, one query.' },
+    { id: 'c7-1', level: 7, title: 'Add the right index',        diff: 2, topics: ['index', 'ddl'],
+      prompt: 'Index readings(machine_id, ts) so the filter becomes a SEARCH.' },
+    { id: 'c7-2', level: 7, title: 'Longest streak',             diff: 3, topics: ['window', 'gaps-and-islands'],
+      prompt: "Site 1's longest consecutive-day reporting streak." },
+    { id: 'c7-3', level: 7, title: 'Sessionize',                 diff: 3, topics: ['window', 'sessionization'],
+      prompt: "Split mariam's logins into 30-minute-gap sessions." },
+    { id: 'c8-1', level: 8, title: 'Monthly rollup',             diff: 2, topics: ['dates', 'group-by'],
+      prompt: 'Total units per calendar month (strftime).' },
+    { id: 'c8-2', level: 8, title: 'Labeled best days',          diff: 3, topics: ['window', 'strings'],
+      prompt: "Each site's best day as one sentence." },
+    { id: 'c8-3', level: 8, title: 'Summary with average',       diff: 2, topics: ['group-by', 'aggregate'],
+      prompt: 'Per site: name, total units, average rounded to 1 decimal.' }
+  ];
+
+  var DIFF_LABEL = { 1: 'starter', 2: 'core', 3: 'stretch' };
+  var list = document.getElementById('list');
+  var fLevel = document.getElementById('f-level');
+  var fTopic = document.getElementById('f-topic');
+  var fDiff = document.getElementById('f-diff');
+  var fHide = document.getElementById('f-hide');
+
+  function isSolved(id) { return window.DBLP && DBLP.isDone('chal:' + id); }
+
+  function buildFilters() {
+    var levels = {};
+    BANK.forEach(function (c) { levels[c.level] = true; });
+    Object.keys(levels).sort(function (a, b) { return a - b; }).forEach(function (n) {
+      var o = document.createElement('option');
+      o.value = n;
+      var name = (window.DBLP && DBLP.LEVELS[n]) ? DBLP.LEVELS[n].title : '';
+      o.textContent = 'L' + n + (name ? ' - ' + name : '');
+      fLevel.appendChild(o);
+    });
+    var topics = {};
+    BANK.forEach(function (c) { c.topics.forEach(function (t) { topics[t] = true; }); });
+    Object.keys(topics).sort().forEach(function (t) {
+      var o = document.createElement('option');
+      o.value = t; o.textContent = t;
+      fTopic.appendChild(o);
+    });
+  }
+
+  function render() {
+    var lv = fLevel.value, tp = fTopic.value, df = fDiff.value, hide = fHide.checked;
+    var solvedTotal = BANK.filter(function (c) { return isSolved(c.id); }).length;
+    document.getElementById('counter').textContent = solvedTotal + ' / ' + BANK.length + ' solved';
+    list.innerHTML = '';
+    var shown = 0;
+    BANK.forEach(function (c) {
+      var solved = isSolved(c.id);
+      if (lv && String(c.level) !== lv) return;
+      if (tp && c.topics.indexOf(tp) === -1) return;
+      if (df && String(c.diff) !== df) return;
+      if (hide && solved) return;
+      shown++;
+      var row = document.createElement('div');
+      row.className = 'row' + (solved ? ' solved' : '');
+      var chips = c.topics.map(function (t) { return '<span class="chip">' + t + '</span>'; }).join('');
+      var dots = '<span class="dots" title="' + DIFF_LABEL[c.diff] + '">' +
+        (c.diff >= 1 ? '●' : '○') + (c.diff >= 2 ? '●' : '○') + (c.diff >= 3 ? '●' : '○') + '</span>';
+      row.innerHTML =
+        '<span class="check">' + (solved ? '✔' : '') + '</span>' +
+        '<span class="row-title">' + c.id + ' · ' + c.title + '</span>' +
+        '<span class="meta"><span class="chip">L' + c.level + '</span>' + dots + chips + '</span>' +
+        '<span class="prompt">' + c.prompt + '</span>' +
+        '<span class="try"><a href="playground.html#' + c.id + '">' + (solved ? 'redo' : 'try it') + ' &rarr;</a></span>';
+      list.appendChild(row);
+    });
+    document.getElementById('showing').textContent = shown === BANK.length ? '' : 'showing ' + shown + ' of ' + BANK.length;
+  }
+
+  buildFilters();
+  [fLevel, fTopic, fDiff].forEach(function (el) { el.addEventListener('change', render); });
+  fHide.addEventListener('change', render);
+  render();
+})();
+</script>
+</body>
+</html>
