@@ -173,6 +173,23 @@ units  rnk  drnk
 
 (Deep dive: exercises 15, 23, 50.)
 
+<figure class="diagram">
+<svg viewBox="0 0 560 215" role="img" aria-label="GROUP BY collapses rows into one per group, a window function keeps every row and adds a column" style="max-width:100%;height:auto;font-family:sans-serif;font-size:13px">
+<text x="10" y="18" font-weight="bold">GROUP BY: rows collapse</text>
+<rect x="10" y="26" width="200" height="22" fill="#f6f8fa" stroke="#888"/><text x="16" y="42">North | 12</text>
+<rect x="10" y="52" width="200" height="22" fill="#f6f8fa" stroke="#888"/><text x="16" y="68">North | 9</text>
+<rect x="10" y="78" width="200" height="22" fill="#f6f8fa" stroke="#888"/><text x="16" y="94">Canal | 7</text>
+<text x="225" y="68" font-size="22">&#8594;</text>
+<rect x="270" y="26" width="140" height="22" fill="#ddf4e4" stroke="#2a7d46"/><text x="276" y="42">North | SUM 21</text>
+<rect x="270" y="52" width="140" height="22" fill="#ddf4e4" stroke="#2a7d46"/><text x="276" y="68">Canal | SUM 7</text>
+<text x="10" y="135" font-weight="bold">Window function: every row stays, a new column is added</text>
+<rect x="10" y="143" width="400" height="22" fill="#e8f0fe" stroke="#2563eb"/><text x="16" y="159">North | 12 | SUM(units) OVER (PARTITION BY site) = 21</text>
+<rect x="10" y="169" width="400" height="22" fill="#e8f0fe" stroke="#2563eb"/><text x="16" y="185">North | 9  | SUM(units) OVER (PARTITION BY site) = 21</text>
+<text x="10" y="205">(the Canal row would stay too, with its own SUM of 7)</text>
+</svg>
+<figcaption>Window functions keep the rows. Illustrative numbers, not the site data.</figcaption>
+</figure>
+
 ## 4. Running totals and row-to-row change
 
 ```sql
