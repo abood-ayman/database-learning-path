@@ -144,6 +144,10 @@ The `WHEN OLD.units <> NEW.units` guard means a no-op update (setting units to t
 7. [`notes/database_design_basics.md`](https://github.com/abood-ayman/sql-practice/blob/main/notes/database_design_basics.md) — keys and 1NF-3NF with a before/after.
 8. Case study: [`records_db/`](https://github.com/abood-ayman/sql-practice/tree/main/records_db) — a full small designed database with its ERD.
 
+## Practice challenges
+
+Auto-checked challenges for this level, with hints and a solved counter: [Level 4 in the problem bank](bank.html#level=4). Or browse [all challenges](bank.html).
+
 ## Quiz
 
 <div class="mcq" data-key="l4q1" data-answer="b">
