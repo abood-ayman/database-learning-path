@@ -134,3 +134,52 @@ INSERT INTO supplier_feed VALUES
   (1014, 'Canal Yard',     18,   '28/10/2025',  'Sunrise Grains'),
   (1015, 'NORTH DOCK',     22,   '2025-10-30',  'Delta Mills'),
   (1016, 'South Terminal', 13,   '31/10/2025',  'Sunrise Grains');
+
+-- Level 7 data: sensor readings (20,000 generated rows, deterministic), staff logins, maintenance windows.
+CREATE TABLE readings (
+  id         INTEGER PRIMARY KEY,
+  machine_id INTEGER NOT NULL,
+  ts         TEXT NOT NULL,   -- ISO datetime
+  temp       REAL NOT NULL,
+  rpm        INTEGER NOT NULL
+);
+INSERT INTO readings (machine_id, ts, temp, rpm)
+WITH RECURSIVE g(i) AS (SELECT 1 UNION ALL SELECT i+1 FROM g WHERE i < 20000)
+SELECT
+  1 + (i % 8),
+  strftime('%Y-%m-%d %H:%M:%S', '2025-10-01 00:00:00', '+' || (i * 37) || ' seconds'),
+  55.0 + (i % 40) + ((i * 7) % 10) / 10.0,
+  1200 + (i % 400)
+FROM g;
+
+CREATE TABLE logins (
+  id INTEGER PRIMARY KEY,
+  user_name TEXT NOT NULL,
+  login_ts  TEXT NOT NULL
+);
+INSERT INTO logins (user_name, login_ts) VALUES
+  ('mariam', '2025-10-06 08:02:00'),
+  ('mariam', '2025-10-06 08:19:00'),
+  ('mariam', '2025-10-06 08:44:00'),
+  ('mariam', '2025-10-06 11:10:00'),
+  ('mariam', '2025-10-06 11:25:00'),
+  ('omar',   '2025-10-06 09:00:00'),
+  ('omar',   '2025-10-06 09:10:00'),
+  ('omar',   '2025-10-06 14:00:00'),
+  ('salma',  '2025-10-07 08:30:00'),
+  ('salma',  '2025-10-07 08:50:00'),
+  ('salma',  '2025-10-07 08:59:00'),
+  ('salma',  '2025-10-07 09:40:00');
+
+CREATE TABLE maintenance_windows (
+  id INTEGER PRIMARY KEY,
+  site_id  INTEGER NOT NULL REFERENCES sites(id),
+  start_ts TEXT NOT NULL,
+  end_ts   TEXT NOT NULL,
+  job      TEXT NOT NULL
+);
+INSERT INTO maintenance_windows (site_id, start_ts, end_ts, job) VALUES
+  (1, '2025-10-06 08:00:00', '2025-10-06 10:00:00', 'pump service'),
+  (1, '2025-10-06 09:30:00', '2025-10-06 11:00:00', 'belt inspection'),
+  (1, '2025-10-08 08:00:00', '2025-10-08 09:00:00', 'sensor swap'),
+  (2, '2025-10-07 12:00:00', '2025-10-07 13:00:00', 'gate paint');
