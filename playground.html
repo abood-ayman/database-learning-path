@@ -284,6 +284,26 @@
         rows: [
           ['South Terminal', 57], ['North Dock', 56], ['Canal Yard', 54], ['West Depot', 26]
         ]
+      } },
+    { id: 'c7-1', level: 7, title: 'L7-1: Add the right index',
+      prompt: 'Create an index named idx_readings_machine_ts on readings(machine_id, ts) so the machine+date filter becomes a SEARCH.',
+      starter: 'CREATE INDEX idx_readings_machine_ts ON readings(machine_id, ts);',
+      validate: { sql: "SELECT COUNT(*) FROM sqlite_master WHERE type='index' AND name='idx_readings_machine_ts';", cols: 1, rows: [[1]] } },
+    { id: 'c7-2', level: 7, title: 'L7-2: Longest streak',
+      prompt: 'Site 1\'s longest consecutive-day reporting streak: show streak_start, streak_end, days. (Hint: the date-minus-row_number trick.)',
+      starter: 'WITH d AS (SELECT site_id, report_date, date(report_date, \'-\' || (ROW_NUMBER() OVER (PARTITION BY site_id ORDER BY report_date)) || \' days\') AS grp FROM daily_reports WHERE site_id = 1) SELECT MIN(report_date) AS streak_start, MAX(report_date) AS streak_end, COUNT(*) AS days FROM d GROUP BY grp ORDER BY days DESC LIMIT 1;',
+      ordered: false,
+      expected: { cols: 3, rows: [['2025-10-06', '2025-10-10', 5]] } },
+    { id: 'c7-3', level: 7, title: 'L7-3: Sessionize',
+      prompt: 'Split mariam\'s logins into sessions with the 30-minute gap rule: show session_no, started, ended, logins, ordered by session_no.',
+      starter: 'WITH gaps AS (SELECT user_name, login_ts, CASE WHEN strftime(\'%s\', login_ts) - strftime(\'%s\', LAG(login_ts) OVER (PARTITION BY user_name ORDER BY login_ts)) > 1800 THEN 1 ELSE 0 END AS new_session FROM logins WHERE user_name = \'mariam\'), numbered AS (SELECT login_ts, SUM(new_session) OVER (ORDER BY login_ts) AS session_no FROM gaps) SELECT session_no, MIN(login_ts) AS started, MAX(login_ts) AS ended, COUNT(*) AS logins FROM numbered GROUP BY session_no ORDER BY session_no;',
+      ordered: true,
+      expected: {
+        cols: 4,
+        rows: [
+          [0, '2025-10-06 08:02:00', '2025-10-06 08:44:00', 3],
+          [1, '2025-10-06 11:10:00', '2025-10-06 11:25:00', 2]
+        ]
       } }
   ];
 
