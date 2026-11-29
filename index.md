@@ -20,8 +20,8 @@ Nine levels. Each one builds on the one before and ends with a quiz and a small 
 | 1 | [SQL basics](level-1.html) | SELECT, WHERE, ORDER BY, INSERT/UPDATE/DELETE | building and querying your own table |
 | 2 | [Many tables](level-2.html) | JOINs, set operations, many-to-many | a two-table tracker report |
 | 3 | [Reports](level-3.html) | GROUP BY, pivots, monthly reports, cohorts | a monthly report from raw rows |
-| 4 | Design | keys, normalization 1NF-3NF, ERDs, constraints | designing a real small database *(in build)* |
-| 5 | Intermediate SQL | subqueries, CTEs, window functions | rewriting joins as windows and back *(in build)* |
+| 4 | [Design](level-4.html) | keys, normalization 1NF-3NF, ERDs, constraints | designing a real small database |
+| 5 | [Intermediate SQL](level-5.html) | subqueries, CTEs, window functions | top-N per group, running totals |
 | 6 | Real-world data | data quality, duplicates, upserts, transactions | finding the planted mistakes in a dirty table *(in build)* |
 | 7 | Speed and advanced patterns | indexes, EXPLAIN, time patterns | making a slow query fast, with proof *(in build)* |
 | 8 | Dialects and job-ready | SQL Server, PostgreSQL, interviews, portfolio | the capstone project *(in build)* |
