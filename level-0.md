@@ -114,37 +114,37 @@ Auto-checked challenges for this level, with hints and a solved counter: [Level 
 
 Answers save on your device. Wrong answers let you retry.
 
-<div class="mcq" data-key="l0q1" data-answer="b">
+<div class="mcq" data-key="l0q1" data-answer="c">
 <p class="mcq-q">1. In a table, a row is...</p>
 <button class="mcq-opt" data-opt="a">one fact about every thing, like "city"</button>
-<button class="mcq-opt" data-opt="b">one thing, like one site or one report</button>
-<button class="mcq-opt" data-opt="c">the name of the table</button>
+<button class="mcq-opt" data-opt="b">the name of the table</button>
+<button class="mcq-opt" data-opt="c">one thing, like one site or one report</button>
 <button class="mcq-opt" data-opt="d">a type of number</button>
 <p class="mcq-why" hidden>A row is one thing (one site). A column is one fact about every row (every site's city).</p>
 </div>
 
-<div class="mcq" data-key="l0q2" data-answer="c">
+<div class="mcq" data-key="l0q2" data-answer="b">
 <p class="mcq-q">2. Why does daily_reports store site_id instead of the site's name?</p>
 <button class="mcq-opt" data-opt="a">Because numbers are faster to type</button>
-<button class="mcq-opt" data-opt="b">Because names cannot be stored in a database</button>
-<button class="mcq-opt" data-opt="c">So the name lives in one place, and the database can reject a report for a site that does not exist</button>
+<button class="mcq-opt" data-opt="b">So the name lives in one place, and the database can reject a report for a site that does not exist</button>
+<button class="mcq-opt" data-opt="c">Because names cannot be stored in a database</button>
 <button class="mcq-opt" data-opt="d">No reason, both are the same</button>
 <p class="mcq-why" hidden>That is the foreign key idea: facts live once, connections replace copy-paste.</p>
 </div>
 
-<div class="mcq" data-key="l0q3" data-answer="a">
+<div class="mcq" data-key="l0q3" data-answer="d">
 <p class="mcq-q">3. A primary key must be...</p>
-<button class="mcq-opt" data-opt="a">unique for every row and never empty</button>
-<button class="mcq-opt" data-opt="b">a number bigger than 100</button>
-<button class="mcq-opt" data-opt="c">the first column alphabetically</button>
-<button class="mcq-opt" data-opt="d">the same for rows in the same city</button>
+<button class="mcq-opt" data-opt="a">a number bigger than 100</button>
+<button class="mcq-opt" data-opt="b">the first column alphabetically</button>
+<button class="mcq-opt" data-opt="c">the same for rows in the same city</button>
+<button class="mcq-opt" data-opt="d">unique for every row and never empty</button>
 <p class="mcq-why" hidden>Unique + never empty is what lets it name exactly one row.</p>
 </div>
 
-<div class="mcq" data-key="l0q4" data-answer="b">
+<div class="mcq" data-key="l0q4" data-answer="a">
 <p class="mcq-q">4. In welding_records, report_id is...</p>
-<button class="mcq-opt" data-opt="a">the weld check's own unique name</button>
-<button class="mcq-opt" data-opt="b">a foreign key pointing at daily_reports.id</button>
+<button class="mcq-opt" data-opt="a">a foreign key pointing at daily_reports.id</button>
+<button class="mcq-opt" data-opt="b">the weld check's own unique name</button>
 <button class="mcq-opt" data-opt="c">the number of welds</button>
 <button class="mcq-opt" data-opt="d">a date</button>
 <p class="mcq-why" hidden>It links each weld check to the daily report it was recorded on.</p>
@@ -157,6 +157,15 @@ Answers save on your device. Wrong answers let you retry.
 <button class="mcq-opt" data-opt="c">charts</button>
 <button class="mcq-opt" data-opt="d">rules that reject bad data, like a report pointing to a missing site</button>
 <p class="mcq-why" hidden>Types, foreign keys, CHECK rules and uniqueness are enforced by the database itself, whoever edits the data.</p>
+</div>
+
+<div class="mcq" data-key="l0q6" data-answer="a">
+<p class="mcq-q">6. What does a column's type (such as INTEGER or TEXT) do?</p>
+<button class="mcq-opt" data-opt="a">It says what kind of value the column holds, which helps stop nonsense such as text in a units column</button>
+<button class="mcq-opt" data-opt="b">It decides the order of the rows</button>
+<button class="mcq-opt" data-opt="c">It links the table to another table</button>
+<button class="mcq-opt" data-opt="d">It makes the column the primary key</button>
+<p class="mcq-why" hidden>A type describes the kind of value a column holds. Ordering is ORDER BY, links are foreign keys, and keys are a separate rule.</p>
 </div>
 
 ## Level task (30 minutes)
