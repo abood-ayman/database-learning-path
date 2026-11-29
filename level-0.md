@@ -12,6 +12,8 @@ title: Level 0 - Foundations
 
 Before writing any SQL, understand what a database actually is. After this level you can explain, in your own words: data, table, row, column, type, primary key, foreign key, relationship, DBMS — and why a spreadsheet alone eventually breaks.
 
+**Your first 10 minutes:** read "The ideas, in plain words" below (3 min), open [challenge c0-1](playground.html#c0-1) and run your first query (4 min), then answer quiz questions 1 and 2 at the bottom (3 min). Stop there if you like. That counts as a session.
+
 ## The ideas, in plain words
 
 **Data** is facts we keep: a site's name, a date, a number of units.
