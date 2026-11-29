@@ -1,11 +1,12 @@
 ---
-layout: default
 title: Level 6 - Real-World Data
 ---
 
 # Level 6: Real-World Data
 
-**Time:** 2-3 weeks &nbsp;·&nbsp; **Prerequisite:** [Level 5](level-5.html) &nbsp;·&nbsp; <span class="lvl-status" data-level="6">not started</span>
+**Builds on:** [Level 5 - Intermediate SQL](level-5.html)
+**Time:** about 5-7 hours total, split over days.
+**Next:** [Level 7 - Performance](level-7.html)
 
 Everything so far used clean, made-up data. Real data is never like that: missing values, the same place spelled six ways, rows copied twice, dates in four formats. This level teaches you to find those problems and fix them in SQL, in small steps you can verify. This is what most database work actually looks like.
 
@@ -298,57 +299,59 @@ Every column arrives as TEXT (that is normal — types come from *your* cleaning
 
 Open the [playground](playground.html) and work the raw `supplier_feed` table until you can:
 
-<div class="checklist" data-checklist="l6">
-  <label><input type="checkbox" id="l6-done-1"> Find every NULL quantity and NULL date in <code>supplier_feed</code> with IS NULL</label>
-  <label><input type="checkbox" id="l6-done-2"> Find the duplicated shipment with GROUP BY + HAVING</label>
-  <label><input type="checkbox" id="l6-done-3"> Normalize the nine site spellings into the four official names with TRIM + CASE</label>
-  <label><input type="checkbox" id="l6-done-4"> Convert all four date formats to ISO (run the staged UPDATEs on your own copy)</label>
-  <label><input type="checkbox" id="l6-done-5"> Produce the per-site totals after deduping, and say exactly what changed vs. the raw feed</label>
-</div>
+<label class="task"><input type="checkbox" class="save-check" data-key="l6-done-1"> Find every NULL quantity and NULL date in <code>supplier_feed</code> with IS NULL</label>
+
+<label class="task"><input type="checkbox" class="save-check" data-key="l6-done-2"> Find the duplicated shipment with GROUP BY + HAVING</label>
+
+<label class="task"><input type="checkbox" class="save-check" data-key="l6-done-3"> Normalize the nine site spellings into the four official names with TRIM + CASE</label>
+
+<label class="task"><input type="checkbox" class="save-check" data-key="l6-done-4"> Convert all four date formats to ISO (run the staged UPDATEs on your own copy)</label>
+
+<label class="task"><input type="checkbox" class="save-check" data-key="l6-done-5"> Produce the per-site totals after deduping, and say exactly what changed vs. the raw feed</label>
 
 Challenges **c6-1** to **c6-3** in the playground check you automatically (cleaning in one query, without building the clean table first).
 
-<div class="quiz" data-quiz="l6q1" data-answer="1">
-  <p class="q">1. Why does COUNT(qty) return 14 on the 16-row supplier_feed?</p>
-  <label><input type="radio" name="l6q1" value="0"> Two rows have quantity 0, and COUNT skips zeros</label>
-  <label><input type="radio" name="l6q1" value="1"> COUNT of a column skips NULL values; two quantities are NULL</label>
-  <label><input type="radio" name="l6q1" value="2"> COUNT stops counting when it hits a duplicate</label>
-  <label><input type="radio" name="l6q1" value="3"> TEXT columns cannot be counted</label>
+<div class="mcq" data-key="l6q1" data-answer="b">
+<p class="mcq-q">1. Why does COUNT(qty) return 14 on the 16-row supplier_feed?</p>
+<button class="mcq-opt" data-opt="a">Two rows have quantity 0, and COUNT skips zeros</button>
+<button class="mcq-opt" data-opt="b">COUNT of a column skips NULL values; two quantities are NULL</button>
+<button class="mcq-opt" data-opt="c">COUNT stops counting when it hits a duplicate</button>
+<button class="mcq-opt" data-opt="d">TEXT columns cannot be counted</button>
 </div>
-<div class="quiz" data-quiz="l6q2" data-answer="2">
-  <p class="q">2. qty = NULL returns...</p>
-  <label><input type="radio" name="l6q2" value="0"> true for the two missing rows</label>
-  <label><input type="radio" name="l6q2" value="1"> false for the two missing rows</label>
-  <label><input type="radio" name="l6q2" value="2"> never true for any row - NULL only matches with IS NULL</label>
-  <label><input type="radio" name="l6q2" value="3"> an error</label>
+<div class="mcq" data-key="l6q2" data-answer="c">
+<p class="mcq-q">2. qty = NULL returns...</p>
+<button class="mcq-opt" data-opt="a">true for the two missing rows</button>
+<button class="mcq-opt" data-opt="b">false for the two missing rows</button>
+<button class="mcq-opt" data-opt="c">never true for any row - NULL only matches with IS NULL</button>
+<button class="mcq-opt" data-opt="d">an error</button>
 </div>
-<div class="quiz" data-quiz="l6q3" data-answer="0">
-  <p class="q">3. Why clean data in staged UPDATEs instead of one giant query?</p>
-  <label><input type="radio" name="l6q3" value="0"> You can verify each stage before trusting it, and stages never undo each other</label>
-  <label><input type="radio" name="l6q3" value="1"> SQL does not allow more than one transformation per query</label>
-  <label><input type="radio" name="l6q3" value="2"> UPDATE is always faster than SELECT</label>
-  <label><input type="radio" name="l6q3" value="3"> Staging is only a style preference with no practical effect</label>
+<div class="mcq" data-key="l6q3" data-answer="a">
+<p class="mcq-q">3. Why clean data in staged UPDATEs instead of one giant query?</p>
+<button class="mcq-opt" data-opt="a">You can verify each stage before trusting it, and stages never undo each other</button>
+<button class="mcq-opt" data-opt="b">SQL does not allow more than one transformation per query</button>
+<button class="mcq-opt" data-opt="c">UPDATE is always faster than SELECT</button>
+<button class="mcq-opt" data-opt="d">Staging is only a style preference with no practical effect</button>
 </div>
-<div class="quiz" data-quiz="l6q4" data-answer="1">
-  <p class="q">4. Before deleting duplicate rows you should first...</p>
-  <label><input type="radio" name="l6q4" value="0"> Delete one row and see if anything breaks</label>
-  <label><input type="radio" name="l6q4" value="1"> Count them with GROUP BY + HAVING COUNT(*) > 1 and decide which columns define "the same thing"</label>
-  <label><input type="radio" name="l6q4" value="2"> Export the table to CSV</label>
-  <label><input type="radio" name="l6q4" value="3"> Add an index on every column</label>
+<div class="mcq" data-key="l6q4" data-answer="b">
+<p class="mcq-q">4. Before deleting duplicate rows you should first...</p>
+<button class="mcq-opt" data-opt="a">Delete one row and see if anything breaks</button>
+<button class="mcq-opt" data-opt="b">Count them with GROUP BY + HAVING COUNT(*) > 1 and decide which columns define "the same thing"</button>
+<button class="mcq-opt" data-opt="c">Export the table to CSV</button>
+<button class="mcq-opt" data-opt="d">Add an index on every column</button>
 </div>
-<div class="quiz" data-quiz="l6q5" data-answer="3">
-  <p class="q">5. COALESCE(qty, 0) in a SUM has the same result as SUM(qty) alone because...</p>
-  <label><input type="radio" name="l6q5" value="0"> COALESCE makes the query faster</label>
-  <label><input type="radio" name="l6q5" value="1"> SUM ignores zeros</label>
-  <label><input type="radio" name="l6q5" value="2"> NULLs are already zeros internally</label>
-  <label><input type="radio" name="l6q5" value="3"> SUM skips NULLs anyway, and adding 0 changes nothing - but for AVG the two versions differ</label>
+<div class="mcq" data-key="l6q5" data-answer="d">
+<p class="mcq-q">5. COALESCE(qty, 0) in a SUM has the same result as SUM(qty) alone because...</p>
+<button class="mcq-opt" data-opt="a">COALESCE makes the query faster</button>
+<button class="mcq-opt" data-opt="b">SUM ignores zeros</button>
+<button class="mcq-opt" data-opt="c">NULLs are already zeros internally</button>
+<button class="mcq-opt" data-opt="d">SUM skips NULLs anyway, and adding 0 changes nothing - but for AVG the two versions differ</button>
 </div>
-<div class="quiz" data-quiz="l6q6" data-answer="0">
-  <p class="q">6. After importing a CSV into sqlite3, every column is TEXT. This is...</p>
-  <label><input type="radio" name="l6q6" value="0"> Normal - types come from your cleaning steps, not from the file</label>
-  <label><input type="radio" name="l6q6" value="1"> A bug in .import</label>
-  <label><input type="radio" name="l6q6" value="2"> A sign the file is corrupted</label>
-  <label><input type="radio" name="l6q6" value="3"> Only true for small files</label>
+<div class="mcq" data-key="l6q6" data-answer="a">
+<p class="mcq-q">6. After importing a CSV into sqlite3, every column is TEXT. This is...</p>
+<button class="mcq-opt" data-opt="a">Normal - types come from your cleaning steps, not from the file</button>
+<button class="mcq-opt" data-opt="b">A bug in .import</button>
+<button class="mcq-opt" data-opt="c">A sign the file is corrupted</button>
+<button class="mcq-opt" data-opt="d">Only true for small files</button>
 </div>
 
 ---
@@ -362,10 +365,5 @@ Challenges **c6-1** to **c6-3** in the playground check you automatically (clean
 
 **Next:** [Level 7 - Performance](level-7.html)
 
+<link rel="stylesheet" href="site.css">
 <script src="learn.js"></script>
-<script>
-  renderLevelStatus(6);
-  initChecklist('l6');
-  initQuizzes(['l6q1', 'l6q2', 'l6q3', 'l6q4', 'l6q5', 'l6q6']);
-  document.querySelectorAll('pre code').forEach(addCopyButton);
-</script>
