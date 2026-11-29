@@ -12,6 +12,8 @@ Built by **Abdullah (Abood) Ayman**, Management Information Systems student at S
 
 [بالعربي: صفحة البداية](ar.html) - a short Arabic start page (the lessons themselves are in English).
 
+Short on time? Try the [2-3 minute micro-lessons](micro.html), or test yourself in [interview mode](playground.html#interview).
+
 ## The chain
 
 Nine levels. Each one builds on the one before and ends with a quiz and a small project. You do not move on by watching — you move on by doing.
