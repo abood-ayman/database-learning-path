@@ -37,6 +37,7 @@
   .err { color: var(--bad); font-family: ui-monospace, monospace; white-space: pre-wrap; }
   #challenge-prompt { font-weight: 600; }
   .done-mark { color: var(--ok); font-weight: 700; }
+  [hidden] { display: none !important; }
   code { background: #eff1f3; padding: 1px 5px; border-radius: 4px; }
 </style>
 </head>
@@ -128,7 +129,7 @@
   var CHALLENGES = [
     { id: 'c0-1', colnames: ["id", "name", "city", "opened_date"], level: 0, title: 'L0-1: All the sites',
       prompt: 'Show every column of every row in sites, ordered by id.',
-      hint: 'SELECT * means every column; ORDER BY id sorts the rows.',
+      hint: 'Think about which keyword means \'every column\', and which clause puts rows in order.',
       hint2: 'You need two clauses only: SELECT ... FROM and ORDER BY.',
       hint3: 'SELECT * FROM sites ORDER BY id;',
       explain: 'SELECT * FROM sites ORDER BY id reads all four sites in id order. * is fine for exploring; real reports name their columns.',
@@ -145,7 +146,7 @@
       } },
     { id: 'c0-2', colnames: ["name", "city"], level: 0, title: 'L0-2: Only Suez',
       prompt: 'Show just the name and city of the sites in Suez (two columns, in any order).',
-      hint: 'Filter with WHERE city = \'Suez\' - text values need single quotes.',
+      hint: 'You only want some rows and only two columns. Which clause keeps rows that match a condition?',
       hint2: 'The column list goes after SELECT; the filter is WHERE city = \'Suez\'.',
       hint3: 'SELECT name, city FROM sites WHERE city = \'Suez\';',
       explain: 'SELECT name, city FROM sites WHERE city = \'Suez\' - WHERE keeps only matching rows, and the column list picks what you see.',
@@ -160,7 +161,7 @@
       } },
     { id: 'c0-3', colnames: ["COUNT(*)"], level: 0, title: 'L0-3: Count the reports',
       prompt: 'How many rows are in daily_reports? (One number.)',
-      hint: 'COUNT(*) counts rows.',
+      hint: 'You want one number, not a list. Is there a function that counts rows?',
       hint2: 'One aggregate over the whole table.',
       hint3: 'SELECT COUNT(*) FROM daily_reports;',
       explain: 'COUNT(*) counts every row in daily_reports: 25. COUNT(column) would skip NULLs (Level 6).',
@@ -169,7 +170,7 @@
       expected: { cols: 1, rows: [[25]] } },
     { id: 'c1-1', colnames: ["name", "role"], level: 1, title: 'L1-1: Who works at site 1?',
       prompt: 'Show the name and role of workers whose site_id is 1, ordered by name A to Z.',
-      hint: 'Two clauses: WHERE for the filter, ORDER BY for the sort.',
+      hint: 'Two jobs: keep only one site\'s workers, then sort the names. Which clauses do those?',
       hint2: 'WHERE site_id = 1 keeps the site; ORDER BY name sorts.',
       hint3: 'SELECT name, role FROM workers WHERE site_id = 1 ORDER BY name;',
       explain: 'WHERE site_id = 1 keeps Canal Yard workers; ORDER BY name sorts them alphabetically.',
@@ -185,7 +186,7 @@
       } },
     { id: 'c1-2', colnames: ["role"], level: 1, title: 'L1-2: The roles',
       prompt: 'List each different role once, sorted A to Z.',
-      hint: 'SELECT DISTINCT role removes duplicate roles.',
+      hint: 'You want each role once, even though several people share a role. What removes repeats?',
       hint2: 'DISTINCT goes right after SELECT.',
       hint3: 'SELECT DISTINCT role FROM workers ORDER BY role;',
       explain: 'DISTINCT collapses the repeated roles into one row each: clerk, inspector, welder.',
@@ -194,7 +195,7 @@
       expected: { cols: 1, rows: [['clerk'], ['inspector'], ['welder']] } },
     { id: 'c1-3', colnames: ["report_date", "units"], level: 1, title: 'L1-3: Busy days at site 2',
       prompt: 'Show report_date and units for site 2 reports with 15 units or more, busiest first.',
-      hint: 'Combine conditions with AND; DESC sorts biggest first.',
+      hint: 'Two conditions must both be true, and the biggest numbers come first.',
       hint2: 'Both conditions in one WHERE with AND, then ORDER BY units DESC.',
       hint3: 'SELECT report_date, units FROM daily_reports WHERE units >= 15 AND site_id = 2 ORDER BY units DESC;',
       explain: 'WHERE units >= 15 AND site_id = 2 keeps North Dock\'s big reports; ORDER BY units DESC lists the biggest first.',
@@ -209,7 +210,7 @@
       } },
     { id: 'c1-4', colnames: ["report_date", "note"], level: 1, title: 'L1-4: No empty notes',
       prompt: "Show report_date and note for reports with id 1 to 6, ordered by id, but show '(no note)' wherever notes is empty. (Hint: COALESCE.)",
-      hint: 'COALESCE(notes, \'(no note)\') shows a stand-in when notes is NULL.',
+      hint: 'Some notes are empty (NULL). Is there a function that swaps in a stand-in value?',
       hint2: 'Wrap the notes column: COALESCE(notes, \'(no note)\') and give it an alias.',
       hint3: 'SELECT report_date, COALESCE(notes, \'(no note)\') AS note FROM daily_reports WHERE id BETWEEN 1 AND 6 ORDER BY id;',
       explain: 'COALESCE returns the first non-NULL value, so empty notes print as (no note) instead of NULL.',
@@ -224,7 +225,7 @@
       } },
     { id: 'c1-5', colnames: ["COUNT(*)"], level: 1, title: 'L1-5: Add a site',
       prompt: "INSERT a new site: id 5, any name you like, city 'Cairo', any opened_date. The checker counts the sites.",
-      hint: 'INSERT INTO sites (id, name, city, opened_date) VALUES (...); the checker then counts 5 sites.',
+      hint: 'You are adding a row, not reading one. Which statement adds rows?',
       hint2: 'One INSERT with the four columns in table order.',
       hint3: 'INSERT INTO sites (id, name, city, opened_date) VALUES (5, \'My New Site\', \'Cairo\', \'2025-11-01\');',
       explain: 'INSERT adds a row with exactly the listed columns. The checker counts sites before/after: 4 becomes 5.',
@@ -233,7 +234,7 @@
       validate: { sql: 'SELECT COUNT(*) FROM sites;', cols: 1, rows: [[5]] } },
     { id: 'c2-1', colnames: ["name", "site"], level: 2, title: 'L2-1: Welders and their sites',
       prompt: 'Show each welder\'s name and their site\'s name (use a JOIN), ordered by the welder\'s name A to Z.',
-      hint: 'JOIN sites ON s.id = w.site_id, then WHERE w.role = \'welder\'.',
+      hint: 'The worker\'s site name lives in another table. How do you bring two tables together, and which workers do you keep?',
       hint2: 'FROM workers w JOIN sites s ON s.id = w.site_id, then filter role.',
       hint3: 'SELECT w.name, s.name AS site FROM workers w JOIN sites s ON s.id = w.site_id WHERE w.role = \'welder\' ORDER BY w.name;',
       explain: 'The JOIN connects each worker to their site by matching ids; WHERE then keeps only welders.',
@@ -248,7 +249,7 @@
       } },
     { id: 'c2-2', colnames: ["id", "report_date"], level: 2, title: 'L2-2: Reports with no weld check',
       prompt: 'List the id and report_date of daily reports that have NO welding record (anti-join), ordered by id.',
-      hint: 'LEFT JOIN welding_records, then WHERE w.id IS NULL keeps reports with no match.',
+      hint: 'You want reports that have nothing on the other side. Which join keeps unmatched rows, and how do you spot the missing match?',
       hint2: 'LEFT JOIN the records, then keep rows where the record id IS NULL.',
       hint3: 'SELECT r.id, r.report_date FROM daily_reports r LEFT JOIN welding_records w ON w.report_id = r.id WHERE w.id IS NULL ORDER BY r.id;',
       explain: 'LEFT JOIN keeps every report; unmatched ones get NULL welding columns, and WHERE w.id IS NULL selects exactly those.',
@@ -263,7 +264,7 @@
       } },
     { id: 'c2-3', colnames: ["name"], level: 2, title: 'L2-3: Who takes SQL Basics?',
       prompt: 'Run the setup, then write the final SELECT: names of students enrolled in SQL Basics, ordered A to Z, using the junction table.',
-      hint: 'Three tables, a junction table enrolls with a two-column PRIMARY KEY, then a two-JOIN query.',
+      hint: 'Students and courses are linked through a third table. Which tables must you join to get from a student name to a course title?',
       hint2: 'enrolls needs PRIMARY KEY (student_id, course_id); then join both ways through it.',
       hint3: 'Filter the joined result with WHERE c.title = \'SQL Basics\' and ORDER BY s.name.',
       explain: 'students and courses connect only through enrolls; the query joins enrolls -> students and enrolls -> courses and filters the course title.',
@@ -272,7 +273,7 @@
       expected: { cols: 1, rows: [['Ali'], ['Nour']] } },
     { id: 'c3-1', colnames: ["name", "units"], level: 3, title: 'L3-1: Units per site',
       prompt: 'Total units per site (site name + total), most units first.',
-      hint: 'GROUP BY s.name with SUM(r.units).',
+      hint: 'You want one row per site with a total. Which clause makes groups, and which function adds numbers up?',
       hint2: 'FROM sites JOIN daily_reports, GROUP BY s.name, SUM(r.units).',
       hint3: 'SELECT s.name, SUM(r.units) AS units FROM sites s JOIN daily_reports r ON r.site_id = s.id GROUP BY s.name ORDER BY units DESC;',
       explain: 'GROUP BY buckets rows per site; SUM(units) totals each bucket. Biggest first needs ORDER BY units DESC.',
@@ -286,7 +287,7 @@
       } },
     { id: 'c3-2', colnames: ["name", "busy_days", "days"], level: 3, title: 'L3-2: Busy days per site',
       prompt: 'Per site: how many reports had 15 units or more, beside the total report count. Three columns, ordered by site name.',
-      hint: 'SUM(CASE WHEN r.units >= 15 THEN 1 ELSE 0 END) counts busy days inside each group.',
+      hint: 'Two numbers per site: how many busy days, and how many days in total. One of them needs a yes/no check inside the count.',
       hint2: 'Two aggregates side by side: SUM(CASE...) and COUNT(*).',
       hint3: 'SELECT s.name, SUM(CASE WHEN r.units >= 15 THEN 1 ELSE 0 END) AS busy_days, COUNT(*) AS days FROM sites s JOIN daily_reports r ON r.site_id = s.id GROUP BY s.name ORDER BY s.name;',
       explain: 'CASE turns each row into 1 or 0; SUM of that per site is the busy-day count, next to COUNT(*) for total days.',
@@ -300,7 +301,7 @@
       } },
     { id: 'c3-3', colnames: ["name"], level: 3, title: 'L3-3: HAVING filter',
       prompt: 'List only the sites whose AVERAGE units per report is over 13, ordered by name. (Hint: HAVING.)',
-      hint: 'HAVING filters groups; WHERE cannot use AVG.',
+      hint: 'You are filtering on an average, which only exists after grouping. Which clause filters groups instead of rows?',
       hint2: 'Same join and group; the filter on AVG goes in HAVING.',
       hint3: 'SELECT s.name FROM sites s JOIN daily_reports r ON r.site_id = s.id GROUP BY s.name HAVING AVG(r.units) > 13 ORDER BY s.name;',
       explain: 'HAVING AVG(r.units) > 13 runs after grouping and keeps only the two high-average sites.',
@@ -309,7 +310,7 @@
       expected: { cols: 1, rows: [['Canal Yard'], ['North Dock']] } },
     { id: 'c4-1', colnames: ["COUNT(*)"], level: 4, title: 'L4-1: Build a guarded table',
       prompt: 'Create table my_courses (id INTEGER PRIMARY KEY, title TEXT NOT NULL UNIQUE, hours INTEGER CHECK (hours > 0)) and insert one valid row. The checker counts valid rows.',
-      hint: 'One CREATE TABLE with PRIMARY KEY, UNIQUE and CHECK, then one INSERT.',
+      hint: 'Rules about the data (unique, not empty, positive) go inside the table definition itself.',
       hint2: 'Constraints go inside the column list: id INTEGER PRIMARY KEY, title TEXT NOT NULL UNIQUE, hours INTEGER CHECK (hours > 0).',
       hint3: 'CREATE TABLE my_courses (...); then INSERT INTO my_courses VALUES (1, \'My Course\', 10);',
       explain: 'The constraints live in the CREATE TABLE: id PRIMARY KEY, title NOT NULL UNIQUE, hours CHECK (hours > 0). Bad rows now fail on their own.',
@@ -318,7 +319,7 @@
       validate: { sql: 'SELECT COUNT(*) FROM my_courses;', cols: 1, rows: [[1]] } },
     { id: 'c4-2', colnames: ["COUNT(*)"], level: 4, title: 'L4-2: Make a view',
       prompt: 'Create a VIEW my_site_totals that shows each site name with its total units (from sites + daily_reports). The checker reads 4 rows from it.',
-      hint: 'CREATE VIEW my_site_totals AS SELECT ... GROUP BY s.name.',
+      hint: 'A view is a saved query with a name. First write the query you would run to get site totals.',
       hint2: 'CREATE VIEW name AS, then the grouped join query.',
       hint3: 'CREATE VIEW my_site_totals AS SELECT s.name, SUM(r.units) AS units FROM sites s JOIN daily_reports r ON r.site_id = s.id GROUP BY s.name;',
       explain: 'A view stores the query, not the data; reading it re-runs the join and GROUP BY, so the checker sees 4 fresh rows.',
@@ -327,7 +328,7 @@
       validate: { sql: 'SELECT COUNT(*) FROM my_site_totals;', cols: 1, rows: [[4]] } },
     { id: 'c4-3', colnames: ["COUNT(*)"], level: 4, title: 'L4-3: Fire a trigger',
       prompt: 'Create an audit table my_audit (id INTEGER PRIMARY KEY, report_id INTEGER, old_units INTEGER, new_units INTEGER) and a trigger that logs every UPDATE of units on daily_reports into it. Then UPDATE report 1 to a new units value. The checker counts the audit rows.',
-      hint: 'Audit table first, then CREATE TRIGGER ... AFTER UPDATE OF units ... BEGIN INSERT ... END; then one UPDATE.',
+      hint: 'Three steps in order: a table to hold the log, a rule that fires on UPDATE, then one UPDATE to test it.',
       hint2: 'Three statements: CREATE TABLE my_audit, CREATE TRIGGER with WHEN OLD.units <> NEW.units, then the UPDATE.',
       hint3: 'Trigger body: INSERT INTO my_audit (report_id, old_units, new_units) VALUES (OLD.id, OLD.units, NEW.units);',
       explain: 'The trigger fires on every units change and writes old and new values to my_audit; the UPDATE proves it by producing 1 row.',
@@ -336,7 +337,7 @@
       validate: { sql: 'SELECT COUNT(*) FROM my_audit;', cols: 1, rows: [[1]] } },
     { id: 'c5-1', colnames: ["name", "report_date", "units"], level: 5, title: 'L5-1: Top 3 reports',
       prompt: 'Show site name, report_date and units for the 3 biggest reports overall, biggest first.',
-      hint: 'ORDER BY units DESC LIMIT 3, with a join to sites for the name.',
+      hint: 'Sort by the biggest first and keep only the top few. Which clause limits the number of rows?',
       hint2: 'Join for the name, sort by units DESC, LIMIT 3.',
       hint3: 'SELECT s.name, r.report_date, r.units FROM daily_reports r JOIN sites s ON s.id = r.site_id ORDER BY r.units DESC LIMIT 3;',
       explain: 'Sorting all reports by units descending and taking 3 gives the biggest reports; the join adds the site name.',
@@ -350,7 +351,7 @@
       } },
     { id: 'c5-2', colnames: ["name", "report_date", "units"], level: 5, title: 'L5-2: Best day per site',
       prompt: 'Each site\'s single best day: site name, report_date, units. One row per site, ordered by site name. (Hint: ROW_NUMBER with PARTITION BY.)',
-      hint: 'ROW_NUMBER() OVER (PARTITION BY site ORDER BY units DESC), keep rn = 1.',
+      hint: 'You need one winner per site. Which kind of function numbers rows separately inside each group?',
       hint2: 'ROW_NUMBER() OVER (PARTITION BY s.name ORDER BY r.units DESC, r.id) in a CTE, then WHERE rn = 1.',
       hint3: 'WITH ranked AS (... ROW_NUMBER() ... AS rn ...) SELECT name, report_date, units FROM ranked WHERE rn = 1 ORDER BY name;',
       explain: 'Partitioning restarts the numbering per site, so rn = 1 is each site\'s best day; ties broken by id.',
@@ -365,7 +366,7 @@
       } },
     { id: 'c5-3', colnames: ["report_date", "units", "running_total"], level: 5, title: 'L5-3: Running total',
       prompt: 'For site 1\'s first 5 reports (by date): report_date, units, and the running total of units. (Hint: SUM OVER.)',
-      hint: 'SUM(units) OVER (ORDER BY report_date, id) for site 1, first 5 rows.',
+      hint: 'A total that grows row by row. Which kind of function can add up \'so far\' in a chosen order?',
       hint2: 'WHERE site_id = 1, window SUM over date order, LIMIT 5.',
       hint3: 'SELECT report_date, units, SUM(units) OVER (ORDER BY report_date, id) AS running_total FROM daily_reports WHERE site_id = 1 ORDER BY report_date, id LIMIT 5;',
       explain: 'The default frame is start-of-partition to current row, which is exactly a running total: 12, 27, 36, 52, 66.',
@@ -380,7 +381,7 @@
       } },
     { id: 'c6-1', colnames: ["unknown_qty"], level: 6, title: 'L6-1: Count the unknowns',
       prompt: 'How many rows in supplier_feed have an unknown quantity (qty IS NULL)?',
-      hint: 'WHERE qty IS NULL, then COUNT(*).',
+      hint: 'An unknown value is NULL. How do you test for NULL (it is not an equals sign), and what do you then count?',
       hint2: 'IS NULL in the WHERE of a COUNT(*).',
       hint3: 'SELECT COUNT(*) AS unknown_qty FROM supplier_feed WHERE qty IS NULL;',
       explain: 'IS NULL is the only test that matches unknown values; there are 2.',
@@ -389,7 +390,7 @@
       expected: { cols: 1, rows: [[2]] } },
     { id: 'c6-2', colnames: ["site", "qty", "delivered_on", "copies"], level: 6, title: 'L6-2: Find the duplicate',
       prompt: 'Find the shipment that appears twice: group supplier_feed by site, qty and delivered_on, and show only groups with more than one copy (columns site, qty, delivered_on, copies).',
-      hint: 'GROUP BY site, qty, delivered_on and keep groups with HAVING COUNT(*) > 1.',
+      hint: 'A duplicate is a group that shows up more than once. How do you count rows per group and keep only the big groups?',
       hint2: 'GROUP BY the three columns that should be unique; HAVING COUNT(*) > 1.',
       hint3: 'SELECT site, qty, delivered_on, COUNT(*) AS copies FROM supplier_feed GROUP BY site, qty, delivered_on HAVING COUNT(*) > 1;',
       explain: 'Grouping on the columns that should be unique turns duplicates into groups of 2+: Canal Yard 15 on 2025-10-15.',
@@ -401,7 +402,7 @@
       } },
     { id: 'c6-3', colnames: ["site", "total_qty"], level: 6, title: 'L6-3: Clean totals in one query',
       prompt: 'Total known quantity per site after removing duplicate rows and normalizing site names, biggest total first. Do it in one query: dedupe with DISTINCT in a CTE, normalize names with TRIM + REPLACE + CASE.',
-      hint: 'A CTE with SELECT DISTINCT to dedupe, CASE to normalize names, then GROUP BY.',
+      hint: 'Clean in stages: remove repeats first, fix the site names next, then add up per site.',
       hint2: 'CTE: SELECT DISTINCT site, qty, delivered_on. Outer: CASE-normalized site, SUM(qty), GROUP BY 1.',
       hint3: 'Wrap the CASE in UPPER(REPLACE(TRIM(site), \'  \', \' \')) LIKE \'%CANAL%\' style tests, then ORDER BY total_qty DESC.',
       explain: 'DISTINCT removes the double-sent row before summing; the CASE maps all nine spellings to four sites; totals: 57, 56, 54, 26.',
@@ -415,7 +416,7 @@
       } },
     { id: 'c7-1', colnames: ["COUNT(*)"], level: 7, title: 'L7-1: Add the right index',
       prompt: 'Create an index named idx_readings_machine_ts on readings(machine_id, ts) so the machine+date filter becomes a SEARCH.',
-      hint: 'CREATE INDEX idx_readings_machine_ts ON readings(machine_id, ts) - column order matters.',
+      hint: 'An index is built on columns. Think about which column your filter uses first.',
       hint2: 'Column order in the index must match the filter: machine_id first, then ts.',
       hint3: 'CREATE INDEX idx_readings_machine_ts ON readings(machine_id, ts);',
       explain: 'The index is sorted by machine_id, then ts inside each machine, so the machine+date filter becomes a SEARCH.',
@@ -424,7 +425,7 @@
       validate: { sql: "SELECT COUNT(*) FROM sqlite_master WHERE type='index' AND name='idx_readings_machine_ts';", cols: 1, rows: [[1]] } },
     { id: 'c7-2', colnames: ["streak_start", "streak_end", "days"], level: 7, title: 'L7-2: Longest streak',
       prompt: 'Site 1\'s longest consecutive-day reporting streak: show streak_start, streak_end, days. (Hint: the date-minus-row_number trick.)',
-      hint: 'date(report_date, \'-\' || ROW_NUMBER() || \' days\') stays constant inside one streak.',
+      hint: 'Consecutive dates minus a counting number give a constant value inside one streak. Which function gives the counting number?',
       hint2: 'In a CTE, add date(report_date, \'-\' || ROW_NUMBER() OVER (PARTITION BY site_id ORDER BY report_date) || \' days\') AS grp.',
       hint3: 'GROUP BY site_id and grp; the answer is MIN/MAX/COUNT of the biggest group for site 1, ordered by days DESC LIMIT 1.',
       explain: 'Consecutive dates and row numbers both advance by 1, so their difference is constant per island; the biggest group is Oct 6-10, 5 days.',
@@ -433,7 +434,7 @@
       expected: { cols: 3, rows: [['2025-10-06', '2025-10-10', 5]] } },
     { id: 'c7-3', colnames: ["session_no", "started", "ended", "logins"], level: 7, title: 'L7-3: Sessionize',
       prompt: 'Split mariam\'s logins into sessions with the 30-minute gap rule: show session_no, started, ended, logins, ordered by session_no.',
-      hint: 'LAG for the gap, CASE for new-session flags, running SUM for session numbers.',
+      hint: 'You need to compare each login with the one before it. Which function looks at the previous row?',
       hint2: 'CTE 1: LAG gap in seconds with strftime(\'%s\',...), CASE >1800. CTE 2: running SUM of the flag.',
       hint3: 'Then GROUP BY session_no with MIN(login_ts), MAX(login_ts), COUNT(*).',
       explain: 'LAG compares each login to the previous one; gaps over 1800 seconds flag a new session; the running SUM numbers them: 2 sessions (3 and 2 logins).',
@@ -448,7 +449,7 @@
       } },
     { id: 'c8-1', colnames: ["month", "total_units"], level: 8, title: 'L8-1: Monthly rollup',
       prompt: 'Total units per calendar month from daily_reports, one row per month (columns month, total_units). Use strftime for the month key.',
-      hint: 'strftime(\'%Y-%m\', report_date) makes the month key; GROUP BY it.',
+      hint: 'You need the year and month out of a date to group by. Which date function formats a date as text?',
       hint2: 'strftime(\'%Y-%m\', report_date) AS month, SUM(units), GROUP BY month.',
       hint3: 'SELECT strftime(\'%Y-%m\', report_date) AS month, SUM(units) AS total_units FROM daily_reports GROUP BY month ORDER BY month;',
       explain: 'All 25 reports are in 2025-10, totaling 368 units.',
@@ -457,7 +458,7 @@
       expected: { cols: 2, rows: [['2025-10', 368]] } },
     { id: 'c8-2', colnames: ["sentence"], level: 8, title: 'L8-2: Labeled best days',
       prompt: 'Each site\'s best day as one sentence: "Canal Yard moved 23 units on 2025-10-09". One row per site, ordered by site name. (Hint: ROW_NUMBER + string join.)',
-      hint: 'ROW_NUMBER for each site\'s best day, then || to build the sentence.',
+      hint: 'First find each site\'s best day, then glue the pieces into one sentence. Which operator joins text in SQLite?',
       hint2: 'ROW_NUMBER CTE for the best day, then name || \' moved \' || units || \' units on \' || report_date.',
       hint3: 'Filter WHERE rn = 1 and ORDER BY name.',
       explain: 'The window picks the top row per site; string joining turns name, units and date into one readable sentence per site.',
@@ -474,7 +475,7 @@
       } },
     { id: 'c8-3', colnames: ["name", "total", "avg_units"], level: 8, title: 'L8-3: Summary with average',
       prompt: 'Per-site summary: name, total units, average units rounded to 1 decimal. Ordered by total, biggest first.',
-      hint: 'SUM and ROUND(AVG(...), 1) per site, ORDER BY total DESC.',
+      hint: 'Per site, two numbers: a total and an average with one decimal. Which function rounds?',
       hint2: 'GROUP BY s.name with SUM(r.units) and ROUND(AVG(r.units), 1).',
       hint3: 'SELECT s.name, SUM(r.units) AS total, ROUND(AVG(r.units), 1) AS avg_units FROM daily_reports r JOIN sites s ON s.id = r.site_id GROUP BY s.name ORDER BY total DESC;',
       explain: 'GROUP BY site with two aggregates: totals 143/111/68/46, averages 20.4/13.9/11.3/11.5.',
@@ -488,6 +489,17 @@
         ]
       } }
   ];
+  /* The editor must start empty: the solution is only ever shown by "Show the answer". */
+  CHALLENGES.forEach(function (ch) {
+    if (!ch.solution) ch.solution = ch.starter;
+    if (ch.id === 'c2-3') {
+      var ls = ch.solution.split('\n');
+      ch.starter = ls.slice(0, -1).join('\n') + '\n-- Now write the final SELECT here, then press "Check my answer".\n';
+    } else {
+      ch.starter = '-- Write your SQL here, then press "Check my answer".\n';
+    }
+  });
+
 
   var db = null;
   var out = document.getElementById('out');
@@ -684,6 +696,7 @@
   document.getElementById('run').addEventListener('click', function () {
     var code = sqlEl.value;
     if (!code.trim()) { out.innerHTML = '<p class="note">Type a query first, then press Run.</p>'; return; }
+    out.innerHTML = '<p class="note">Running...</p>';
     runSql(code).then(function (r) { showRun(r, code); });
   });
 
@@ -699,6 +712,7 @@
     if (!ch) { statusEl.innerHTML = ' <span class="note">Pick a challenge first.</span>'; return; }
     var code = sqlEl.value;
     if (!code.trim()) { statusEl.innerHTML = ' <span class="status-bad">Type a query first.</span>'; return; }
+    out.innerHTML = '<p class="note">Running...</p>';
     runSql(code).then(function (r) {
       if (r.stopped) { out.innerHTML = stopMsg(r.stopped); statusEl.innerHTML = ''; return; }
       if (r.error) {
@@ -717,7 +731,9 @@
         okP = Promise.resolve(!!last && last.columns.length === ch.expected.cols && rowsMatch(ch.expected.rows, last.values, ch.ordered));
       }
       okP.then(function (ok) {
-        if (ok) {
+        if (ok && window.DBLP && DBLP.load('rev:' + ch.id) === '1' && !DBLP.isDone('chal:' + ch.id)) {
+          statusEl.innerHTML = ' <span class="status-ok">✓ Correct, but you looked at the answer first, so it does not count as solved. Try the next challenge.</span>';
+        } else if (ok) {
           if (window.DBLP) DBLP.save('chal:' + ch.id, '1');
           statusEl.innerHTML = ' <span class="status-ok">✓ Correct - saved.</span>';
           hideChallengeHelp();
@@ -765,7 +781,7 @@
     moreHintBtn.hidden = !(ch.hint2 || ch.hint3);
     moreHintBtn.textContent = 'Show another hint (1 of 3)';
     document.getElementById('expected-box').innerHTML = expectedTable(ch);
-    document.getElementById('solution-sql').textContent = ch.starter;
+    document.getElementById('solution-sql').textContent = ch.solution;
     document.getElementById('solution-why').textContent = ch.explain || '';
     solutionBox.hidden = true;
     revealBtn.hidden = false;
@@ -806,6 +822,8 @@
   revealBtn.addEventListener('click', function () {
     solutionBox.hidden = false;
     revealBtn.hidden = true;
+    var ch = currentChallenge();
+    if (ch && window.DBLP) DBLP.save('rev:' + ch.id, '1');
   });
 
   document.getElementById('reset').addEventListener('click', function () {
