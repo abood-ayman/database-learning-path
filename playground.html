@@ -261,6 +261,29 @@
           ['2025-10-01', 12, 12], ['2025-10-02', 15, 27], ['2025-10-03', 9, 36],
           ['2025-10-06', 16, 52], ['2025-10-07', 14, 66]
         ]
+      } },
+    { id: 'c6-1', level: 6, title: 'L6-1: Count the unknowns',
+      prompt: 'How many rows in supplier_feed have an unknown quantity (qty IS NULL)?',
+      starter: 'SELECT COUNT(*) AS unknown_qty FROM supplier_feed WHERE qty IS NULL;',
+      ordered: false,
+      expected: { cols: 1, rows: [[2]] } },
+    { id: 'c6-2', level: 6, title: 'L6-2: Find the duplicate',
+      prompt: 'Find the shipment that appears twice: group supplier_feed by site, qty and delivered_on, and show only groups with more than one copy (columns site, qty, delivered_on, copies).',
+      starter: 'SELECT site, qty, delivered_on, COUNT(*) AS copies FROM supplier_feed GROUP BY site, qty, delivered_on HAVING COUNT(*) > 1;',
+      ordered: false,
+      expected: {
+        cols: 4,
+        rows: [['Canal Yard', 15, '2025-10-15', 2]]
+      } },
+    { id: 'c6-3', level: 6, title: 'L6-3: Clean totals in one query',
+      prompt: 'Total known quantity per site after removing duplicate rows and normalizing site names, biggest total first. Do it in one query: dedupe with DISTINCT in a CTE, normalize names with TRIM + REPLACE + CASE.',
+      starter: 'WITH dedup AS (SELECT DISTINCT site, qty, delivered_on FROM supplier_feed) SELECT CASE WHEN UPPER(REPLACE(TRIM(site), \'  \', \' \')) LIKE \'%CANAL%\' THEN \'Canal Yard\' WHEN UPPER(REPLACE(TRIM(site), \'  \', \' \')) LIKE \'%NORTH%\' THEN \'North Dock\' WHEN UPPER(REPLACE(TRIM(site), \'  \', \' \')) LIKE \'%SOUTH%\' THEN \'South Terminal\' WHEN UPPER(REPLACE(TRIM(site), \'  \', \' \')) LIKE \'%WEST%\' THEN \'West Depot\' END AS site, SUM(qty) AS total_qty FROM dedup GROUP BY 1 ORDER BY total_qty DESC;',
+      ordered: true,
+      expected: {
+        cols: 2,
+        rows: [
+          ['South Terminal', 57], ['North Dock', 56], ['Canal Yard', 54], ['West Depot', 26]
+        ]
       } }
   ];
 
