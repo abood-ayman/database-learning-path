@@ -230,6 +230,8 @@
   }
 
   buildFilters();
+  var hm = /^#level=(\d+)$/.exec(location.hash);
+  if (hm) fLevel.value = hm[1];
   [fLevel, fTopic, fDiff].forEach(function (el) { el.addEventListener('change', render); });
   fHide.addEventListener('change', render);
   render();
