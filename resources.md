@@ -35,3 +35,6 @@ Every resource this path uses. All links checked on **November 29, 2026**. All f
 ## How these were chosen
 
 Abood prefers established free providers over ad-hoc teaching, and cares whether a course gives a certificate. This list keeps to official or widely used sources, all free, and labels certificates and badges exactly as they are.
+
+<link rel="stylesheet" href="site.css">
+<script src="learn.js"></script>
