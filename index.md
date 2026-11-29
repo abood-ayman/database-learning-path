@@ -6,7 +6,7 @@ title: Home
 
 A complete, free program that takes you from **"what is a database?"** to **advanced SQL and real database work** — in one connected chain, with nothing skipped.
 
-Built by **Abdullah (Abood) Ayman**, Management Information Systems student at Suez Institute, **with his AI assistant (Rafeeq)**. Abood studies the material; the assistant structures it, writes the drills with him, and checks every claim. Every SQL example on this site was **actually run in SQLite** before publishing, and all practice data is **made up**.
+Built by **Abdullah (Abood) Ayman**, Management Information Systems student at Suez Institute, **with Rafeeq, his AI assistant**. Abood studies the material; the assistant structures it, writes the drills with him, and checks every claim. Every SQL example on this site was **actually run in SQLite** before publishing, and all practice data is **made up**.
 
 <div id="resume-banner"></div>
 
