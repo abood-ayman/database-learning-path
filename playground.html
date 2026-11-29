@@ -43,7 +43,7 @@
 <body>
 <header>
   <div><strong>SQL Playground</strong> · Database Learning Path</div>
-  <div><a href="index.html">Home</a> · <a href="roadmap.html">Roadmap</a> · <a href="progress.html">My progress</a></div>
+  <div><a href="index.html">Home</a> · <a href="bank.html">Problem bank</a> · <a href="roadmap.html">Roadmap</a> · <a href="progress.html">My progress</a></div>
 </header>
 <main>
 
@@ -717,6 +717,16 @@
   }).then(function (SQLLib) {
     window.SQL = SQLLib;
     buildChallengeMenu();
+    if (location.hash) {
+      var hid = location.hash.slice(1);
+      for (var hi = 0; hi < CHALLENGES.length; hi++) {
+        if (CHALLENGES[hi].id === hid) {
+          sel.value = hid;
+          sel.dispatchEvent(new Event('change'));
+          break;
+        }
+      }
+    }
     loadSeed(true);
   }).catch(function (e) {
     out.innerHTML = '<p class="err">Could not load the SQL engine (needs internet the first time): ' + esc(e) + '</p>';
