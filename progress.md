@@ -27,5 +27,7 @@ The **"Done when" checkboxes** on level pages are yours to mark honestly; they a
 
 This is also why there are no leaderboards or syncing between devices: progress lives only on your device (export/import below), with no account and no server. That is a deliberate choice, not a missing feature.
 
+See every challenge and your solved count in the [problem bank](bank.html).
+
 <link rel="stylesheet" href="site.css">
 <script src="learn.js"></script>
