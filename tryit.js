@@ -8,6 +8,18 @@
   function workerMain() {
     var SQLLib = null, db = null;
     var BASES = ['https://cdn.jsdelivr.net/npm/sql.js@1.13.0/dist/', 'https://unpkg.com/sql.js@1.13.0/dist/'];
+    /* the copy hosted on this site: join the base64 parts, decode, hand the bytes to the engine */
+    function tryLocal(base) {
+      if (!base) return Promise.reject(new Error('no local copy'));
+      try { importScripts(base + 'sql-wasm.js'); } catch (e) { return Promise.reject(e); }
+      return Promise.all([1, 2, 3, 4].map(function (n) {
+        return fetch(base + 'sql-wasm.wasm.b64.part' + n + '.txt').then(function (r) { if (!r.ok) throw new Error('part ' + n); return r.text(); });
+      })).then(function (parts) {
+        var bin = atob(parts.join('').replace(/\s/g, '')), u = new Uint8Array(bin.length);
+        for (var i = 0; i < bin.length; i++) u[i] = bin.charCodeAt(i);
+        return initSqlJs({ wasmBinary: u });
+      }).then(function (L) { SQLLib = L; });
+    }
     function tryBase(i) {
       if (i >= BASES.length) return Promise.reject(new Error('could not download the SQL engine'));
       var base = BASES[i];
@@ -18,7 +30,7 @@
     onmessage = function (e) {
       var m = e.data;
       if (m.op === 'boot') {
-        tryBase(0).then(function () { postMessage({ id: m.id, ok: true }); },
+        tryLocal(m.local).catch(function () { return tryBase(0); }).then(function () { postMessage({ id: m.id, ok: true }); },
           function (err) { postMessage({ id: m.id, ok: false, error: String(err) }); });
       } else if (m.op === 'reset') {
         try { if (db) db.close(); db = new SQLLib.Database(); db.exec(m.seed); postMessage({ id: m.id, ok: true }); }
@@ -44,7 +56,7 @@
     ready = new Promise(function (resolve) {
       startWorker();
       var t = setTimeout(function () { resolve({ ok: false, error: 'timed out after 40 seconds' }); }, 40000);
-      call({ op: 'boot' }).then(function (m) {
+      call({ op: 'boot', local: new URL('engine/', location.href).href }).then(function (m) {
         if (!m.ok) { clearTimeout(t); return resolve(m); }
         var p = seedText !== null ? Promise.resolve(seedText) :
           fetch('seed.sql').then(function (r) { if (!r.ok) throw new Error('seed.sql missing'); return r.text(); });
