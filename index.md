@@ -10,6 +10,8 @@ Built by **Abdullah (Abood) Ayman**, Management Information Systems student at S
 
 <div id="resume-banner"></div>
 
+[بالعربي: صفحة البداية](ar.html) - a short Arabic start page (the lessons themselves are in English).
+
 ## The chain
 
 Nine levels. Each one builds on the one before and ends with a quiz and a small project. You do not move on by watching — you move on by doing.
