@@ -23,7 +23,7 @@ Nine levels. Each one builds on the one before and ends with a quiz and a small 
 | 4 | [Design](level-4.html) | keys, normalization 1NF-3NF, ERDs, constraints | designing a real small database |
 | 5 | [Intermediate SQL](level-5.html) | subqueries, CTEs, window functions | top-N per group, running totals |
 | 6 | [Real-world data](level-6.html) | NULLs, duplicates, staged cleaning, transactions, upserts, CSV import | turning a messy feed into trustworthy totals |
-| 7 | Speed and advanced patterns | indexes, EXPLAIN, time patterns | making a slow query fast, with proof *(in build)* |
+| 7 | [Performance](level-7.html) | EXPLAIN QUERY PLAN, indexes, keyset pagination, streaks/sessions/overlaps | turning a SCAN into a SEARCH |
 | 8 | Dialects and job-ready | SQL Server, PostgreSQL, interviews, portfolio | the capstone project *(in build)* |
 
 Levels marked *in build* are being written now and published in order — the chain grows level by level, and each new level is checked the same way before it goes live.
