@@ -1,0 +1,280 @@
+---
+layout: default
+title: Level 7 - Performance
+---
+
+# Level 7: Performance and Advanced Patterns
+
+**Time:** 2-3 weeks &nbsp;·&nbsp; **Prerequisite:** [Level 6](level-6.html) &nbsp;·&nbsp; <span class="lvl-status" data-level="7">not started</span>
+
+A query that is correct can still be slow. This level teaches you to see *why*: how SQLite (and every other database) actually finds your rows, how indexes change that, and the advanced time patterns interviews love: streaks, sessions, and overlaps.
+
+> **Practice data:** the [playground](playground.html) now has a `readings` table with **20,000 sensor rows** (8 machines, timestamps every ~37 seconds, made up), a small `logins` table (12 staff logins), and `maintenance_windows` (4 scheduled jobs). Small enough to run in your browser, big enough that indexes visibly change the plan.
+
+---
+
+## Read the plan before you tune
+
+`EXPLAIN QUERY PLAN` shows *how* SQLite will execute your query. Put it in front of any SELECT:
+
+```sql
+EXPLAIN QUERY PLAN
+SELECT COUNT(*) FROM readings
+WHERE machine_id = 3
+  AND ts BETWEEN '2025-10-03 00:00:00' AND '2025-10-04 00:00:00';
+```
+```
+SCAN readings
+```
+
+One word matters here: **SCAN**. SQLite will read all 20,000 rows and check each one. The query returns 292.
+
+Now add an index on exactly the columns in the WHERE clause, in the same order:
+
+```sql
+CREATE INDEX idx_readings_machine_ts ON readings(machine_id, ts);
+
+EXPLAIN QUERY PLAN
+SELECT COUNT(*) FROM readings
+WHERE machine_id = 3
+  AND ts BETWEEN '2025-10-03 00:00:00' AND '2025-10-04 00:00:00';
+```
+```
+SEARCH readings USING COVERING INDEX idx_readings_machine_ts (machine_id=? AND ts>? AND ts<?)
+```
+
+**SEARCH** instead of SCAN: SQLite jumps straight to machine 3's slice of the index and walks only the matching entries. **COVERING** is a bonus: the index itself contains every column the query needs (machine_id and ts), so the table is never touched at all.
+
+Honest note on timing: at 20,000 rows the difference is about half a millisecond vs. a hundredth of a millisecond on my machine (measured with sqlite3's `.timer on`). You will not feel that. Indexes matter at 200,000 or 20,000,000 rows, where SCAN reads everything and SEARCH still reads almost nothing. Learn to read the *plan* — it tells you the truth at any size, and it costs nothing to run.
+
+---
+
+## The leftmost prefix rule
+
+A composite index `(machine_id, ts)` is sorted by machine_id first, then ts inside each machine. So:
+
+- `WHERE machine_id = 3 AND ts > ...` — uses the index fully (SEARCH, as above).
+- `WHERE machine_id = 3` — uses the leftmost column (SEARCH).
+- `WHERE ts BETWEEN ...` alone — **cannot** search by the second column. The plan says:
+
+```
+SCAN readings USING COVERING INDEX idx_readings_machine_ts
+```
+
+It scans the index instead of the table (slightly cheaper, the index is smaller), but it is still a scan. If you often filter by ts alone, that query needs its own index on `(ts)`.
+
+## Two ways to defeat your own index
+
+```sql
+-- 1. wrapping the column in a function
+EXPLAIN QUERY PLAN SELECT COUNT(*) FROM readings WHERE date(ts) = '2025-10-03';
+```
+```
+SCAN readings USING COVERING INDEX idx_readings_machine_ts
+```
+
+SQLite must run `date()` on every row before it can compare, so no SEARCH is possible. The fix: compare the raw column to a range instead — `WHERE ts >= '2025-10-03' AND ts < '2025-10-04'`.
+
+```sql
+-- 2. a leading wildcard
+WHERE job LIKE '%inspection'   -- always a scan
+WHERE job LIKE 'belt%'         -- can search an index on job
+```
+
+## Keyset pagination (why deep OFFSET is slow)
+
+Page 1 of a feed is `ORDER BY ts LIMIT 10`. Page 1000 the naive way is `LIMIT 10 OFFSET 9990` — and SQLite must still *count past* 9,990 rows to reach it. The deeper the page, the more wasted work.
+
+The keyset way: remember where the last page ended and continue from there.
+
+```sql
+SELECT id, ts FROM readings
+WHERE machine_id = 3 AND ts > '2025-10-05 12:00:00'   -- last seen value
+ORDER BY ts
+LIMIT 3;
+```
+```
+id     ts
+10514  2025-10-05 12:03:38
+10522  2025-10-05 12:08:34
+10530  2025-10-05 12:13:30
+```
+
+With the `(machine_id, ts)` index, this costs the same whether it is page 1 or page 1000. Every "infinite scroll" you have ever used works this way.
+
+---
+
+## Time pattern 1: streaks (consecutive-day islands)
+
+Question: what were each site's runs of consecutive reporting days? The trick: subtract a row number from the date. Inside one unbroken streak, `date - row_number` is constant, so it works as a group key:
+
+```sql
+WITH d AS (
+  SELECT site_id, report_date,
+         date(report_date,
+              '-' || (ROW_NUMBER() OVER (PARTITION BY site_id ORDER BY report_date)) || ' days') AS grp
+  FROM daily_reports
+)
+SELECT site_id, MIN(report_date) AS streak_start, MAX(report_date) AS streak_end, COUNT(*) AS days
+FROM d
+GROUP BY site_id, grp
+ORDER BY site_id, streak_start;
+```
+```
+site_id  streak_start  streak_end  days
+1        2025-10-01    2025-10-03  3
+1        2025-10-06    2025-10-10  5
+2        2025-10-01    2025-10-02  2
+2        2025-10-06    2025-10-10  5
+3        2025-10-01    2025-10-03  3
+3        2025-10-06    2025-10-06  1
+3        2025-10-08    2025-10-09  2
+4        2025-10-05    2025-10-06  2
+4        2025-10-08    2025-10-09  2
+```
+
+Site 1's longest streak is 5 days (Oct 6-10). Site 4 has a gap where Oct 1-4 should be — the streaks make the holes visible.
+
+## Time pattern 2: sessions (30-minute gap rule)
+
+A "session" is a burst of activity where no gap exceeds 30 minutes. Build it in two steps: flag each login that starts a new session (gap > 1800 seconds since the previous one), then number sessions with a running SUM:
+
+```sql
+WITH gaps AS (
+  SELECT user_name, login_ts,
+    CASE WHEN strftime('%s', login_ts)
+            - strftime('%s', LAG(login_ts) OVER (PARTITION BY user_name ORDER BY login_ts)) > 1800
+         THEN 1 ELSE 0 END AS new_session
+  FROM logins
+), numbered AS (
+  SELECT user_name, login_ts,
+         SUM(new_session) OVER (PARTITION BY user_name ORDER BY login_ts) AS session_no
+  FROM gaps
+)
+SELECT user_name, session_no, MIN(login_ts) AS started, MAX(login_ts) AS ended, COUNT(*) AS logins
+FROM numbered
+GROUP BY user_name, session_no
+ORDER BY user_name, session_no;
+```
+```
+user_name  session_no  started              ended                logins
+mariam     0           2025-10-06 08:02:00  2025-10-06 08:44:00  3
+mariam     1           2025-10-06 11:10:00  2025-10-06 11:25:00  2
+omar       0           2025-10-06 09:00:00  2025-10-06 09:10:00  2
+omar       1           2025-10-06 14:00:00  2025-10-06 14:00:00  1
+salma      0           2025-10-07 08:30:00  2025-10-07 08:59:00  3
+salma      1           2025-10-07 09:40:00  2025-10-07 09:40:00  1
+```
+
+Mariam's 08:02-08:44 burst is one session; the 11:10 pair is another. Note the first login of each user gets `new_session = 0` because LAG returns NULL — that keeps session numbers starting at 0 for everyone.
+
+## Time pattern 3: overlaps
+
+Two windows overlap when each starts before the other ends. One self-join condition covers every case:
+
+```sql
+SELECT a.job, b.job, a.start_ts
+FROM maintenance_windows a
+JOIN maintenance_windows b
+  ON a.site_id = b.site_id
+ AND a.id < b.id                  -- each pair once, never a row with itself
+ AND a.start_ts < b.end_ts
+ AND b.start_ts < a.end_ts;
+```
+```
+job          job              start_ts
+pump service  belt inspection  2025-10-06 08:00:00
+```
+
+Pump service (08:00-10:00) and belt inspection (09:30-11:00) collide on Oct 6 at site 1 — the query that catches double-bookings, scheduling conflicts, and overlapping price promotions everywhere.
+
+---
+
+## The optimization checklist
+
+When a query is slow, in this order:
+
+1. **Read the plan.** `EXPLAIN QUERY PLAN`. SCAN on a big table in the wrong place is your suspect.
+2. **Index the WHERE and JOIN columns**, composite in filter order. Re-check the plan: SCAN should become SEARCH.
+3. **Take functions off indexed columns.** Rewrite `date(ts) = '2025-10-03'` as a range on `ts`.
+4. **Select only what you need.** `SELECT *` defeats covering indexes and moves more data.
+5. **Paginate by keyset**, not deep OFFSET.
+6. **Only then** consider restructuring: a summary table, a materialized view (in databases that have them), or archiving old rows.
+
+Do not add indexes "just in case": every index is a table SQLite must update on every INSERT and UPDATE. Index for the queries you actually run.
+
+---
+
+## Your turn
+
+<div class="checklist" data-checklist="l7">
+  <label><input type="checkbox" id="l7-done-1"> Run EXPLAIN QUERY PLAN on a readings query, add the right index, and watch SCAN become SEARCH</label>
+  <label><input type="checkbox" id="l7-done-2"> Show that a ts-only filter cannot search the (machine_id, ts) index, then fix it</label>
+  <label><input type="checkbox" id="l7-done-3"> Rewrite date(ts) = '2025-10-03' as a range and confirm the plan improves</label>
+  <label><input type="checkbox" id="l7-done-4"> Compute each site's longest reporting streak</label>
+  <label><input type="checkbox" id="l7-done-5"> Build the sessions query and the overlap query, and explain both join/group tricks out loud</label>
+</div>
+
+Challenges **c7-1** to **c7-3** in the [playground](playground.html) check you automatically.
+
+<div class="quiz" data-quiz="l7q1" data-answer="0">
+  <p class="q">1. In EXPLAIN QUERY PLAN output, the word that tells you every row will be read is...</p>
+  <label><input type="radio" name="l7q1" value="0"> SCAN</label>
+  <label><input type="radio" name="l7q1" value="1"> SEARCH</label>
+  <label><input type="radio" name="l7q1" value="2"> COVERING</label>
+  <label><input type="radio" name="l7q1" value="3"> USING</label>
+</div>
+<div class="quiz" data-quiz="l7q2" data-answer="2">
+  <p class="q">2. An index on (machine_id, ts) can be SEARCHED by a query filtering on...</p>
+  <label><input type="radio" name="l7q2" value="0"> ts alone</label>
+  <label><input type="radio" name="l7q2" value="1"> date(ts)</label>
+  <label><input type="radio" name="l7q2" value="2"> machine_id alone, or machine_id + ts together</label>
+  <label><input type="radio" name="l7q2" value="3"> rpm</label>
+</div>
+<div class="quiz" data-quiz="l7q3" data-answer="1">
+  <p class="q">3. Why does WHERE date(ts) = '2025-10-03' ignore an index on ts?</p>
+  <label><input type="radio" name="l7q3" value="0"> date() is not a real SQL function</label>
+  <label><input type="radio" name="l7q3" value="1"> SQLite must compute date(ts) for every row before comparing, so it cannot look values up in the sorted index</label>
+  <label><input type="radio" name="l7q3" value="2"> Indexes never work with dates</label>
+  <label><input type="radio" name="l7q3" value="3"> The index is dropped when the query runs</label>
+</div>
+<div class="quiz" data-quiz="l7q4" data-answer="3">
+  <p class="q">4. Keyset pagination beats OFFSET for deep pages because...</p>
+  <label><input type="radio" name="l7q4" value="0"> OFFSET is deprecated</label>
+  <label><input type="radio" name="l7q4" value="1"> keyset uses less memory on the client</label>
+  <label><input type="radio" name="l7q4" value="2"> OFFSET only works without indexes</label>
+  <label><input type="radio" name="l7q4" value="3"> OFFSET must count past every skipped row; keyset jumps straight to the last seen value via the index</label>
+</div>
+<div class="quiz" data-quiz="l7q5" data-answer="0">
+  <p class="q">5. In the streaks query, why is date - row_number constant inside one unbroken streak?</p>
+  <label><input type="radio" name="l7q5" value="0"> Consecutive dates and consecutive row numbers both advance by exactly 1 per row, so their difference stays the same</label>
+  <label><input type="radio" name="l7q5" value="1"> SQLite caches the first date</label>
+  <label><input type="radio" name="l7q5" value="2"> ROW_NUMBER always restarts at streak boundaries</label>
+  <label><input type="radio" name="l7q5" value="3"> It is not constant; the GROUP BY fixes the errors</label>
+</div>
+<div class="quiz" data-quiz="l7q6" data-answer="2">
+  <p class="q">6. Two time windows overlap exactly when...</p>
+  <label><input type="radio" name="l7q6" value="0"> they share at least one calendar day</label>
+  <label><input type="radio" name="l7q6" value="1"> their durations add up to more than a day</label>
+  <label><input type="radio" name="l7q6" value="2"> each one starts before the other ends (a.start &lt; b.end AND b.start &lt; a.end)</label>
+  <label><input type="radio" name="l7q6" value="3"> they have the same site_id</label>
+</div>
+
+---
+
+## Go deeper (free)
+
+- [Use The Index, Luke](https://use-the-index-luke.com/) - the free book on indexing; start with "Anatomy of an Index" and "The Where Clause"
+- [SQLite EXPLAIN QUERY PLAN docs](https://sqlite.org/eqp.html)
+- [SQLite window function tutorial](https://sqlite.org/windowfunctions.html) - the official reference for the patterns above
+- [sql-practice exercises 12, 55, 62, 70, 71](https://github.com/abood-ayman/sql-practice) plus `notes/indexes_explain.md` and `notes/query_optimization_checklist.md`
+
+**Next:** [Level 8 - Dialects and Job-Ready](level-8.html)
+
+<script src="learn.js"></script>
+<script>
+  renderLevelStatus(7);
+  initChecklist('l7');
+  initQuizzes(['l7q1', 'l7q2', 'l7q3', 'l7q4', 'l7q5', 'l7q6']);
+  document.querySelectorAll('pre code').forEach(addCopyButton);
+</script>
