@@ -280,6 +280,19 @@ North Dock  80
 
 ---
 
+<figure class="diagram">
+<svg viewBox="0 0 560 170" role="img" aria-label="Transaction: two updates inside BEGIN and COMMIT either both happen, or an error rolls both back" style="max-width:100%;height:auto;font-family:sans-serif;font-size:13px">
+<text x="10" y="18" font-weight="bold">BEGIN; update A; update B; COMMIT;</text>
+<rect x="10" y="30" width="120" height="30" fill="#e8f0fe" stroke="#2563eb"/><text x="20" y="50">update A</text>
+<rect x="150" y="30" width="120" height="30" fill="#e8f0fe" stroke="#2563eb"/><text x="160" y="50">update B</text>
+<line x1="130" y1="45" x2="150" y2="45" stroke="#555"/>
+<line x1="270" y1="45" x2="320" y2="20" stroke="#2a7d46" stroke-width="2"/><rect x="320" y="6" width="220" height="26" fill="#ddf4e4" stroke="#2a7d46"/><text x="328" y="24">COMMIT: both changes saved</text>
+<line x1="270" y1="45" x2="320" y2="85" stroke="#c0392b" stroke-width="2"/><rect x="320" y="72" width="220" height="26" fill="#ffe3e3" stroke="#c0392b"/><text x="328" y="90">error: ROLLBACK, neither saved</text>
+<text x="10" y="135">Never one saved without the other. That is the whole point of a transaction.</text>
+</svg>
+<figcaption>Transactions: all or nothing.</figcaption>
+</figure>
+
 ## Importing real files
 
 The feed above ships inside the playground database so you can practice in the browser. When you have your own CSV file, `sqlite3` imports it directly:
