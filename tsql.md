@@ -148,36 +148,36 @@ Source: [Table hints](https://learn.microsoft.com/en-us/sql/t-sql/queries/hints-
 <button class="mcq-opt" data-opt="d">SELECT notes IS NULL '(no note)' FROM daily_reports;</button>
 <p class="mcq-why" hidden>ISNULL(a, b) is the SQL Server spelling. IFNULL is SQLite/MySQL, NVL is Oracle. COALESCE works in all of them.</p>
 </div>
-<div class="mcq" data-key="l8q9" data-answer="d">
+<div class="mcq" data-key="l8q9" data-answer="b">
 <p class="mcq-q">3. Join the worker names of each site into one text value in T-SQL:</p>
 <button class="mcq-opt" data-opt="a">GROUP_CONCAT(w.name)</button>
-<button class="mcq-opt" data-opt="b">CONCAT_ALL(w.name)</button>
-<button class="mcq-opt" data-opt="c">LISTAGG(w.name)</button>
-<button class="mcq-opt" data-opt="d">STRING_AGG(w.name, ', ')</button>
+<button class="mcq-opt" data-opt="b">STRING_AGG(w.name, ', ')</button>
+<button class="mcq-opt" data-opt="c">CONCAT_ALL(w.name)</button>
+<button class="mcq-opt" data-opt="d">LISTAGG(w.name)</button>
 <p class="mcq-why" hidden>STRING_AGG(expr, separator) is the T-SQL aggregate. GROUP_CONCAT is SQLite/MySQL; LISTAGG is Oracle.</p>
 </div>
-<div class="mcq" data-key="l8q10" data-answer="a">
+<div class="mcq" data-key="l8q10" data-answer="b">
 <p class="mcq-q">4. How many clustered indexes can one SQL Server table have?</p>
-<button class="mcq-opt" data-opt="a">One</button>
-<button class="mcq-opt" data-opt="b">As many as it has columns</button>
+<button class="mcq-opt" data-opt="a">As many as it has columns</button>
+<button class="mcq-opt" data-opt="b">One</button>
 <button class="mcq-opt" data-opt="c">None, only nonclustered exist</button>
 <button class="mcq-opt" data-opt="d">Two: one per key</button>
 <p class="mcq-why" hidden>The clustered index is the physical order of the rows, so there can be only one. Nonclustered indexes can be many.</p>
 </div>
-<div class="mcq" data-key="l8q11" data-answer="b">
+<div class="mcq" data-key="l8q11" data-answer="a">
 <p class="mcq-q">5. What does the temp table name #busy tell you?</p>
-<button class="mcq-opt" data-opt="a">It is a table variable declared with DECLARE</button>
-<button class="mcq-opt" data-opt="b">It is a temporary table that lives for your session</button>
+<button class="mcq-opt" data-opt="a">It is a temporary table that lives for your session</button>
+<button class="mcq-opt" data-opt="b">It is a table variable declared with DECLARE</button>
 <button class="mcq-opt" data-opt="c">It is a comment</button>
 <button class="mcq-opt" data-opt="d">It is a permanent table in the dbo schema</button>
 <p class="mcq-why" hidden>A leading # makes a local temporary table. Table variables start with @.</p>
 </div>
-<div class="mcq" data-key="l8q12" data-answer="c">
+<div class="mcq" data-key="l8q12" data-answer="d">
 <p class="mcq-q">6. Which is the safest shape for a two-step money transfer in T-SQL?</p>
 <button class="mcq-opt" data-opt="a">Two UPDATEs with WITH (NOLOCK)</button>
 <button class="mcq-opt" data-opt="b">Two UPDATEs with no transaction</button>
-<button class="mcq-opt" data-opt="c">BEGIN TRY, BEGIN TRAN, two UPDATEs, COMMIT, END TRY, then BEGIN CATCH with ROLLBACK</button>
-<button class="mcq-opt" data-opt="d">One UPDATE per day</button>
+<button class="mcq-opt" data-opt="c">One UPDATE per day</button>
+<button class="mcq-opt" data-opt="d">BEGIN TRY, BEGIN TRAN, two UPDATEs, COMMIT, END TRY, then BEGIN CATCH with ROLLBACK</button>
 <p class="mcq-why" hidden>A transaction makes both updates succeed or neither; TRY...CATCH lets you roll back on error. NOLOCK is about reading, not safety.</p>
 </div>
 
