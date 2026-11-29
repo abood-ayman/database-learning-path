@@ -12,7 +12,7 @@
   <body>
     <div class="wrapper">
       <header>
-        <h1><a href="{{ "/" | absolute_url }}">{{ site.title | default: site.github.repository_name }}</a></h1>
+        <div class="site-title" style="font-size:2em;font-weight:bold;line-height:1.2;margin:0 0 20px"><a href="{{ "/" | absolute_url }}">{{ site.title | default: site.github.repository_name }}</a></div>
 
         {% if site.logo %}
           <img src="{{site.logo | relative_url}}" alt="Logo" />
