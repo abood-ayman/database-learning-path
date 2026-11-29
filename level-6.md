@@ -111,7 +111,7 @@ west  depot     1
 west depot      1
 ```
 
-Four sites, nine spellings (note `west  depot` with a double space). And the dates:
+Four sites, nine spellings (note `west  depot` with a double space). `TRIM` only removes spaces at the **start and end** of the text, so it does not fix a double space in the **middle**. That needs `REPLACE(site, '  ', ' ')`, which swaps two spaces for one (the stage 1 query below uses both). And the dates:
 
 ```sql
 SELECT DISTINCT
