@@ -1427,6 +1427,7 @@
       statusEl.textContent = '';
     }
     if (document.getElementById('challenge-help')) document.getElementById('challenge-help').hidden = true;
+    var sb = document.getElementById('solution-box'); if (sb) sb.hidden = true;
   }
 
   function paintChallengeStatus(ch) {
@@ -1461,11 +1462,13 @@
   document.getElementById('check').addEventListener('click', function () {
     var ch = currentChallenge();
     if (!ch) { statusEl.innerHTML = ' <span class="note">Pick a challenge first.</span>'; return; }
+    var chId = ch.id;
     var code = sqlEl.value;
     if (!code.trim()) { statusEl.innerHTML = ' <span class="status-bad">Type a query first.</span>'; return; }
     out.innerHTML = '<p class="note">Running...</p>';
     hideChallengeHelp();
     resetDb().then(function () { return runSql(code); }).then(function (r) {
+      if (currentChallenge() !== ch) return; /* learner switched challenge while this ran */
       if (r.stopped) { out.innerHTML = stopMsg(r.stopped); statusEl.innerHTML = ''; return; }
       if (r.error) {
         out.innerHTML = '<p class="err">' + esc(r.error) + '</p>' + dialectHint(code, r.error);
@@ -1483,6 +1486,7 @@
         okP = Promise.resolve(!!last && last.columns.length === ch.expected.cols && rowsMatch(ch.expected.rows, last.values, ch.ordered));
       }
       okP.then(function (ok) {
+        if (currentChallenge() !== ch) return;
         if (ok && window.DBLP && DBLP.load('rev:' + ch.id) === '1' && !DBLP.isDone('chal:' + ch.id)) {
           hideChallengeHelp();
           statusEl.innerHTML = ' <span class="status-ok">✓ Correct, but you looked at the answer first, so it does not count as solved. Try the next challenge.</span>';
@@ -1493,6 +1497,7 @@
           paintChallengeStatus(ch);
         } else {
           diagnose(ch, r).then(function (d) {
+            if (currentChallenge() !== ch) return;
             statusEl.innerHTML = ' <span class="status-bad">✗ Not yet - see the hint and the expected result below.</span>';
             showChallengeHelp(ch, d);
           });
@@ -1573,9 +1578,10 @@
   }
 
   revealBtn.addEventListener('click', function () {
+    var ch = currentChallenge();
+    if (ch) document.getElementById('solution-sql').textContent = ch.solution;
     solutionBox.hidden = false;
     revealBtn.hidden = true;
-    var ch = currentChallenge();
     if (ch && window.DBLP) DBLP.save('rev:' + ch.id, '1');
   });
 
