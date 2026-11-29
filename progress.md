@@ -6,9 +6,19 @@ title: My Progress
 
 Everything on this page is saved **on your own device** (in this browser). No account, nothing sent anywhere. Use export to keep a copy or move to another device; import to load it back.
 
+<div id="resume-banner"></div>
+
 <p id="progress-overall"><em>Loading…</em></p>
 
 <div id="progress-root"></div>
+
+## Status as plain text
+
+A short summary of where you are: current level, what is next, counts. It is built on this device from your saved progress. Nothing is sent anywhere. If you want someone (or an assistant) to know your status, copy it and paste it to them yourself.
+
+<pre id="status-text" style="white-space:pre-wrap"></pre>
+
+<button id="status-copy" type="button">Copy status</button>
 
 ## Streak and badges
 
