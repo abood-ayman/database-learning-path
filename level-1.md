@@ -241,57 +241,57 @@ Auto-checked challenges for this level, with hints and a solved counter: [Level 
 
 Answers save on your device. Wrong answers let you retry.
 
-<div class="mcq" data-key="l1q1" data-answer="b">
+<div class="mcq" data-key="l1q1" data-answer="c">
 <p class="mcq-q">1. Which returns only reports with more than 10 units?</p>
 <button class="mcq-opt" data-opt="a">SELECT * FROM daily_reports HAVING units &gt; 10</button>
-<button class="mcq-opt" data-opt="b">SELECT * FROM daily_reports WHERE units &gt; 10</button>
-<button class="mcq-opt" data-opt="c">SELECT * FROM daily_reports IF units &gt; 10</button>
+<button class="mcq-opt" data-opt="b">SELECT * FROM daily_reports IF units &gt; 10</button>
+<button class="mcq-opt" data-opt="c">SELECT * FROM daily_reports WHERE units &gt; 10</button>
 <button class="mcq-opt" data-opt="d">SELECT units &gt; 10 FROM daily_reports</button>
 <p class="mcq-why" hidden>Row filters use WHERE. HAVING exists but filters groups, not rows — that is Level 3.</p>
 </div>
 
-<div class="mcq" data-key="l1q2" data-answer="b">
+<div class="mcq" data-key="l1q2" data-answer="a">
 <p class="mcq-q">2. In SQLite, SELECT 7 / 2 returns...</p>
-<button class="mcq-opt" data-opt="a">3.5</button>
-<button class="mcq-opt" data-opt="b">3</button>
+<button class="mcq-opt" data-opt="a">3</button>
+<button class="mcq-opt" data-opt="b">3.5</button>
 <button class="mcq-opt" data-opt="c">4</button>
 <button class="mcq-opt" data-opt="d">an error</button>
 <p class="mcq-why" hidden>Integer divided by integer gives an integer in SQLite. Use 7 * 1.0 / 2 (or CAST) to get 3.5.</p>
 </div>
 
-<div class="mcq" data-key="l1q3" data-answer="b">
+<div class="mcq" data-key="l1q3" data-answer="c">
 <p class="mcq-q">3. COUNT(notes) counts...</p>
 <button class="mcq-opt" data-opt="a">all rows in the table</button>
-<button class="mcq-opt" data-opt="b">only rows where notes is not NULL</button>
-<button class="mcq-opt" data-opt="c">only the different note values</button>
+<button class="mcq-opt" data-opt="b">only the different note values</button>
+<button class="mcq-opt" data-opt="c">only rows where notes is not NULL</button>
 <button class="mcq-opt" data-opt="d">rows where notes is empty text</button>
 <p class="mcq-why" hidden>COUNT(column) skips NULLs; COUNT(*) counts every row. On the practice data that is 14 vs 25.</p>
 </div>
 
-<div class="mcq" data-key="l1q4" data-answer="c">
+<div class="mcq" data-key="l1q4" data-answer="a">
 <p class="mcq-q">4. To list the busiest days first, write ORDER BY units ...</p>
-<button class="mcq-opt" data-opt="a">ASC</button>
-<button class="mcq-opt" data-opt="b">FIRST</button>
-<button class="mcq-opt" data-opt="c">DESC</button>
+<button class="mcq-opt" data-opt="a">DESC</button>
+<button class="mcq-opt" data-opt="b">ASC</button>
+<button class="mcq-opt" data-opt="c">FIRST</button>
 <button class="mcq-opt" data-opt="d">TOP</button>
 <p class="mcq-why" hidden>DESC is descending — biggest first. ASC (the default) is smallest first.</p>
 </div>
 
-<div class="mcq" data-key="l1q5" data-answer="b">
+<div class="mcq" data-key="l1q5" data-answer="a">
 <p class="mcq-q">5. What is wrong with: UPDATE workers SET role = 'welder';</p>
-<button class="mcq-opt" data-opt="a">Nothing, it is the normal way</button>
-<button class="mcq-opt" data-opt="b">It changes every row in the table</button>
+<button class="mcq-opt" data-opt="a">It changes every row in the table</button>
+<button class="mcq-opt" data-opt="b">Nothing, it is the normal way</button>
 <button class="mcq-opt" data-opt="c">It is a syntax error</button>
 <button class="mcq-opt" data-opt="d">It deletes the workers</button>
 <p class="mcq-why" hidden>No WHERE means every row. Wrap changes in a transaction and check before COMMIT.</p>
 </div>
 
-<div class="mcq" data-key="l1q6" data-answer="b">
+<div class="mcq" data-key="l1q6" data-answer="d">
 <p class="mcq-q">6. Which pattern finds names that END with "Adel"?</p>
 <button class="mcq-opt" data-opt="a">name LIKE 'Adel%'</button>
-<button class="mcq-opt" data-opt="b">name LIKE '%Adel'</button>
-<button class="mcq-opt" data-opt="c">name LIKE '_Adel'</button>
-<button class="mcq-opt" data-opt="d">name IN ('Adel')</button>
+<button class="mcq-opt" data-opt="b">name LIKE '_Adel'</button>
+<button class="mcq-opt" data-opt="c">name IN ('Adel')</button>
+<button class="mcq-opt" data-opt="d">name LIKE '%Adel'</button>
 <p class="mcq-why" hidden>% means "anything here". %Adel puts anything before Adel, so the name must end with it.</p>
 </div>
 
