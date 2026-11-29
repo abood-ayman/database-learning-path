@@ -12,7 +12,7 @@ Built by **Abdullah (Abood) Ayman**, Management Information Systems student at S
 
 [بالعربي: صفحة البداية](ar.html) - a short Arabic start page (the lessons themselves are in English).
 
-Short on time? Try the [2-3 minute micro-lessons](micro.html), or test yourself in [interview mode](playground.html#interview).
+Short on time? Try the [2-3 minute micro-lessons](micro.html), or test yourself in [interview mode](playground.html#interview), or solve a case in the [story lab](story.html).
 
 ## The chain
 
