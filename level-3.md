@@ -10,7 +10,7 @@ title: Level 3 - Reports
 
 ## Goal
 
-This is the level employers actually mean by "knows SQL": GROUP BY and HAVING, conditional aggregation, pivots, monthly summaries — and the averaging traps that make reports quietly wrong.
+This is the level where SQL becomes useful for reporting: GROUP BY and HAVING, conditional aggregation, pivots, monthly summaries — and the averaging traps that make reports quietly wrong.
 
 ## 1. GROUP BY — one row per group
 
