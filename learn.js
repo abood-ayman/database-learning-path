@@ -59,7 +59,7 @@
     LEVELS.forEach(function (L) {
       L.checks.forEach(function (k) { ks.push('check:' + k); });
       L.quizzes.forEach(function (k) { ks.push('quiz:' + k); });
-      L.challenges.forEach(function (k) { ks.push('chal:' + k); });
+      L.challenges.forEach(function (k) { ks.push('chal:' + k); ks.push('rev:' + k); });
     });
     return ks;
   }
