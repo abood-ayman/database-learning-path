@@ -373,3 +373,4 @@ Challenges **c6-1** to **c6-3** in the playground check you automatically (clean
 
 <link rel="stylesheet" href="site.css">
 <script src="learn.js"></script>
+<script src="tryit.js"></script>
