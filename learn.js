@@ -57,7 +57,7 @@
   function save(k, v) {
     try {
       localStorage.setItem(PFX + k, String(v));
-      if ((k.indexOf('chal:') === 0 && String(v) === '1') || (k.indexOf('quiz:') === 0 && String(v) === 'correct')) {
+      if ((k.indexOf('chal:') === 0 && String(v) === '1')) {
         localStorage.setItem(PFX + 'day:' + today(), '1');
       }
     } catch (e) {}
@@ -202,8 +202,8 @@
     b('50 challenges', 'Pass 50 challenges', c.chal >= 50);
     b('Whole bank', 'Pass every challenge (' + c.chalTotal + ')', c.chalTotal > 0 && c.chal === c.chalTotal);
     b('Quiz starter', 'Answer 10 quiz questions correctly', c.quiz >= 10);
-    b('3-day streak', 'Solve something on 3 days in a row', st.best >= 3);
-    b('7-day streak', 'Solve something on 7 days in a row', st.best >= 7);
+    b('3-day streak', 'Pass a challenge on 3 days in a row', st.best >= 3);
+    b('7-day streak', 'Pass a challenge on 7 days in a row', st.best >= 7);
     LEVELS.forEach(function (L) {
       var s = levelStats(L);
       if (L.url && s.total > 0) b('Level ' + L.n + ' complete', 'All quizzes and challenges of Level ' + L.n, s.done === s.total);
@@ -217,8 +217,8 @@
     if (sEl) {
       sEl.innerHTML = '<strong>Streak:</strong> ' + st.current + ' day' + (st.current === 1 ? '' : 's') +
         ' (best ' + st.best + ', ' + st.days + ' active day' + (st.days === 1 ? '' : 's') + ' in total). ' +
-        (st.doneToday ? 'You solved something today.' : 'Solve a challenge or quiz question today to keep it going.') +
-        ' <span class="note">A day counts when you pass a challenge or answer a quiz question correctly. Days come from the clock on this device.</span>';
+        (st.doneToday ? 'You passed a challenge today.' : 'Pass a challenge today to keep it going.') +
+        ' <span class="note">A day counts when you pass a playground challenge (a revealed answer does not count). Days come from the clock on this device.</span>';
     }
     var bEl = document.getElementById('progress-badges');
     if (bEl) {
