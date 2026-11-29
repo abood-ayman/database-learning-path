@@ -33,6 +33,7 @@ Nine levels. Each one builds on the one before and ends with a quiz and a small 
 - **[The roadmap](roadmap.html)** — the full map: every level's resources, practice files and checkpoints.
 - **[My progress](progress.html)** — saved on your device, with export/import. No account needed.
 - **[The playground](playground.html)** — run SQL in your browser on made-up practice data. No install, no account.
+- **[The problem bank](bank.html)** — every auto-checked challenge in one list, with difficulty, topic tags, filters and your solved count.
 - **[Free resources, verified](resources.html)** — every course and tool this path uses, with honest cost and certificate notes.
 - **[Certificates, honestly](certificates.html)** — what is actually free, what is a badge, and what to write on a CV.
 - **[Glossary](glossary.html)** — every term used in the program, in plain words.
