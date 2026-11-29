@@ -350,10 +350,10 @@ Auto-checked challenges for this level, with hints and a solved counter: [Level 
 
 ## Quiz
 
-<div class="mcq" data-key="l5q1" data-answer="b">
+<div class="mcq" data-key="l5q1" data-answer="a">
 <p class="mcq-q">1. A correlated subquery...</p>
-<button class="mcq-opt" data-opt="a">runs once for the whole query</button>
-<button class="mcq-opt" data-opt="b">re-runs once per outer row, using values from that row</button>
+<button class="mcq-opt" data-opt="a">re-runs once per outer row, using values from that row</button>
+<button class="mcq-opt" data-opt="b">runs once for the whole query</button>
 <button class="mcq-opt" data-opt="c">cannot appear in WHERE</button>
 <button class="mcq-opt" data-opt="d">is always faster</button>
 <p class="mcq-why" hidden>The inner query references the outer row (r.site_id), so it is evaluated per row.</p>
@@ -368,39 +368,39 @@ Auto-checked challenges for this level, with hints and a solved counter: [Level 
 <p class="mcq-why" hidden>That is why running totals and ranks need windows: every row stays visible next to the aggregate.</p>
 </div>
 
-<div class="mcq" data-key="l5q3" data-answer="a">
+<div class="mcq" data-key="l5q3" data-answer="d">
 <p class="mcq-q">3. Two rows tie for 4th place. The next row is 6th under...</p>
-<button class="mcq-opt" data-opt="a">RANK</button>
-<button class="mcq-opt" data-opt="b">DENSE_RANK</button>
-<button class="mcq-opt" data-opt="c">ROW_NUMBER</button>
-<button class="mcq-opt" data-opt="d">NTILE</button>
+<button class="mcq-opt" data-opt="a">DENSE_RANK</button>
+<button class="mcq-opt" data-opt="b">ROW_NUMBER</button>
+<button class="mcq-opt" data-opt="c">NTILE</button>
+<button class="mcq-opt" data-opt="d">RANK</button>
 <p class="mcq-why" hidden>RANK shares the rank and skips (4,4,6). DENSE_RANK shares without skipping (4,4,5). ROW_NUMBER never shares.</p>
 </div>
 
-<div class="mcq" data-key="l5q4" data-answer="b">
+<div class="mcq" data-key="l5q4" data-answer="d">
 <p class="mcq-q">4. PARTITION BY inside OVER (...) does what?</p>
 <button class="mcq-opt" data-opt="a">splits the table into new tables</button>
-<button class="mcq-opt" data-opt="b">restarts the window calculation for each group, like a per-group reset</button>
-<button class="mcq-opt" data-opt="c">filters rows out</button>
-<button class="mcq-opt" data-opt="d">sorts the final output</button>
+<button class="mcq-opt" data-opt="b">filters rows out</button>
+<button class="mcq-opt" data-opt="c">sorts the final output</button>
+<button class="mcq-opt" data-opt="d">restarts the window calculation for each group, like a per-group reset</button>
 <p class="mcq-why" hidden>SUM OVER (PARTITION BY site ...) restarts the total per site; ORDER BY inside OVER orders within each partition.</p>
 </div>
 
-<div class="mcq" data-key="l5q5" data-answer="c">
+<div class="mcq" data-key="l5q5" data-answer="a">
 <p class="mcq-q">5. A recursive CTE needs...</p>
-<button class="mcq-opt" data-opt="a">a trigger to stop it</button>
-<button class="mcq-opt" data-opt="b">at least two tables</button>
-<button class="mcq-opt" data-opt="c">an anchor row, a step that builds on the previous row, and a stop condition</button>
+<button class="mcq-opt" data-opt="a">an anchor row, a step that builds on the previous row, and a stop condition</button>
+<button class="mcq-opt" data-opt="b">a trigger to stop it</button>
+<button class="mcq-opt" data-opt="c">at least two tables</button>
 <button class="mcq-opt" data-opt="d">a window function</button>
 <p class="mcq-why" hidden>Without the stop condition (WHERE x &lt; 5) it would never end - SQLite caps it, but never rely on that.</p>
 </div>
 
-<div class="mcq" data-key="l5q6" data-answer="a">
+<div class="mcq" data-key="l5q6" data-answer="d">
 <p class="mcq-q">6. The stable way to get the single best day per site is...</p>
-<button class="mcq-opt" data-opt="a">ROW_NUMBER() OVER (PARTITION BY site ORDER BY units DESC, id) kept at 1</button>
-<button class="mcq-opt" data-opt="b">MAX(units) alone</button>
-<button class="mcq-opt" data-opt="c">GROUP BY site with LIMIT 1</button>
-<button class="mcq-opt" data-opt="d">ORDER BY units DESC without PARTITION</button>
+<button class="mcq-opt" data-opt="a">MAX(units) alone</button>
+<button class="mcq-opt" data-opt="b">GROUP BY site with LIMIT 1</button>
+<button class="mcq-opt" data-opt="c">ORDER BY units DESC without PARTITION</button>
+<button class="mcq-opt" data-opt="d">ROW_NUMBER() OVER (PARTITION BY site ORDER BY units DESC, id) kept at 1</button>
 <p class="mcq-why" hidden>MAX gives the value but not its row; ROW_NUMBER per partition picks the whole row, and the id tie-breaker makes it deterministic.</p>
 </div>
 
