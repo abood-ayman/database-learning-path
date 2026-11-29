@@ -317,6 +317,7 @@ Challenges **c6-1** to **c6-3** in the playground check you automatically (clean
 <button class="mcq-opt" data-opt="b">COUNT of a column skips NULL values; two quantities are NULL</button>
 <button class="mcq-opt" data-opt="c">COUNT stops counting when it hits a duplicate</button>
 <button class="mcq-opt" data-opt="d">TEXT columns cannot be counted</button>
+<p class="mcq-why" hidden>COUNT(column) counts non-NULL values only; COUNT(*) counts rows. The two NULL quantities are invisible to COUNT(qty).</p>
 </div>
 <div class="mcq" data-key="l6q2" data-answer="c">
 <p class="mcq-q">2. qty = NULL returns...</p>
@@ -324,6 +325,7 @@ Challenges **c6-1** to **c6-3** in the playground check you automatically (clean
 <button class="mcq-opt" data-opt="b">false for the two missing rows</button>
 <button class="mcq-opt" data-opt="c">never true for any row - NULL only matches with IS NULL</button>
 <button class="mcq-opt" data-opt="d">an error</button>
+<p class="mcq-why" hidden>NULL never equals anything, not even NULL. Any comparison with NULL is unknown, and unknown is not true.</p>
 </div>
 <div class="mcq" data-key="l6q3" data-answer="a">
 <p class="mcq-q">3. Why clean data in staged UPDATEs instead of one giant query?</p>
@@ -331,6 +333,7 @@ Challenges **c6-1** to **c6-3** in the playground check you automatically (clean
 <button class="mcq-opt" data-opt="b">SQL does not allow more than one transformation per query</button>
 <button class="mcq-opt" data-opt="c">UPDATE is always faster than SELECT</button>
 <button class="mcq-opt" data-opt="d">Staging is only a style preference with no practical effect</button>
+<p class="mcq-why" hidden>Staged updates let you verify row counts and spot-check values after each pass. One giant query either works perfectly or leaves you guessing where it went wrong.</p>
 </div>
 <div class="mcq" data-key="l6q4" data-answer="b">
 <p class="mcq-q">4. Before deleting duplicate rows you should first...</p>
@@ -338,6 +341,7 @@ Challenges **c6-1** to **c6-3** in the playground check you automatically (clean
 <button class="mcq-opt" data-opt="b">Count them with GROUP BY + HAVING COUNT(*) > 1 and decide which columns define "the same thing"</button>
 <button class="mcq-opt" data-opt="c">Export the table to CSV</button>
 <button class="mcq-opt" data-opt="d">Add an index on every column</button>
+<p class="mcq-why" hidden>Counting first tells you how many rows you are about to remove, and choosing the grouping columns is choosing what "the same thing" means. DELETE without that decision removes data on a guess.</p>
 </div>
 <div class="mcq" data-key="l6q5" data-answer="d">
 <p class="mcq-q">5. COALESCE(qty, 0) in a SUM has the same result as SUM(qty) alone because...</p>
@@ -345,6 +349,7 @@ Challenges **c6-1** to **c6-3** in the playground check you automatically (clean
 <button class="mcq-opt" data-opt="b">SUM ignores zeros</button>
 <button class="mcq-opt" data-opt="c">NULLs are already zeros internally</button>
 <button class="mcq-opt" data-opt="d">SUM skips NULLs anyway, and adding 0 changes nothing - but for AVG the two versions differ</button>
+<p class="mcq-why" hidden>SUM ignores NULLs, so replacing them with 0 adds nothing. But AVG divides by the count of non-NULL values: turning NULLs into 0 adds rows to the divisor and lowers the average.</p>
 </div>
 <div class="mcq" data-key="l6q6" data-answer="a">
 <p class="mcq-q">6. After importing a CSV into sqlite3, every column is TEXT. This is...</p>
@@ -352,6 +357,7 @@ Challenges **c6-1** to **c6-3** in the playground check you automatically (clean
 <button class="mcq-opt" data-opt="b">A bug in .import</button>
 <button class="mcq-opt" data-opt="c">A sign the file is corrupted</button>
 <button class="mcq-opt" data-opt="d">Only true for small files</button>
+<p class="mcq-why" hidden>A CSV is just text; sqlite3 cannot guess your types. Declaring types and parsing values is part of your cleaning work.</p>
 </div>
 
 ---
