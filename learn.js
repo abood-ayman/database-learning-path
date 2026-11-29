@@ -37,7 +37,10 @@
       checks: ['l6-done-1', 'l6-done-2', 'l6-done-3', 'l6-done-4', 'l6-done-5'],
       quizzes: ['l6q1', 'l6q2', 'l6q3', 'l6q4', 'l6q5', 'l6q6'],
       challenges: ['c6-1', 'c6-2', 'c6-3'] },
-    { n: 7, title: 'Speed and patterns',     url: null, checks: [], quizzes: [], challenges: [] },
+    { n: 7, title: 'Speed and patterns',     url: 'level-7.html',
+      checks: ['l7-done-1', 'l7-done-2', 'l7-done-3', 'l7-done-4', 'l7-done-5'],
+      quizzes: ['l7q1', 'l7q2', 'l7q3', 'l7q4', 'l7q5', 'l7q6'],
+      challenges: ['c7-1', 'c7-2', 'c7-3'] },
     { n: 8, title: 'Dialects + job-ready',   url: null, checks: [], quizzes: [], challenges: [] }
   ];
 
