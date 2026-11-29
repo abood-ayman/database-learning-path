@@ -1,0 +1,324 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>SQL Playground - Database Learning Path</title>
+<style>
+  :root { --border:#d0d7de; --ok:#2da44e; --bad:#cf222e; }
+  * { box-sizing: border-box; }
+  body { font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Helvetica, Arial, sans-serif;
+         margin: 0; color: #1f2328; background: #f6f8fa; }
+  header { background: #0d1117; color: #fff; padding: 12px 20px; display: flex;
+           justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 8px; }
+  header a { color: #79c0ff; text-decoration: none; }
+  main { max-width: 980px; margin: 20px auto; padding: 0 16px 40px; }
+  .panel { background: #fff; border: 1px solid var(--border); border-radius: 8px;
+           padding: 14px 16px; margin: 14px 0; }
+  textarea { width: 100%; min-height: 160px; font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
+             font-size: 14px; padding: 10px; border: 1px solid var(--border); border-radius: 6px; }
+  button { padding: 8px 16px; border: 1px solid var(--border); border-radius: 6px; cursor: pointer;
+           background: #f6f8fa; font-size: 14px; }
+  button.primary { background: #1f6feb; color: #fff; border-color: #1f6feb; }
+  button:hover { filter: brightness(0.97); }
+  select { padding: 8px; border: 1px solid var(--border); border-radius: 6px; max-width: 100%; }
+  table { border-collapse: collapse; margin: 10px 0; font-size: 14px; }
+  th, td { border: 1px solid var(--border); padding: 4px 10px; text-align: left; }
+  th { background: #eaeef2; }
+  .note { color: #57606a; font-size: 13px; }
+  .status-ok { color: var(--ok); font-weight: 600; }
+  .status-bad { color: var(--bad); font-weight: 600; }
+  .err { color: var(--bad); font-family: ui-monospace, monospace; white-space: pre-wrap; }
+  #challenge-prompt { font-weight: 600; }
+  .done-mark { color: var(--ok); font-weight: 700; }
+  code { background: #eff1f3; padding: 1px 5px; border-radius: 4px; }
+</style>
+</head>
+<body>
+<header>
+  <div><strong>SQL Playground</strong> · Database Learning Path</div>
+  <div><a href="index.html">Home</a> · <a href="roadmap.html">Roadmap</a> · <a href="progress.html">My progress</a></div>
+</header>
+<main>
+
+<div class="panel">
+  <p style="margin-top:0">Run SQL right here in your browser. The engine is <strong>SQLite</strong> (compiled to
+  WebAssembly by the free <code>sql.js</code> project), loaded with made-up practice data:
+  <code>sites</code> (4 rows), <code>workers</code> (8), <code>daily_reports</code> (25),
+  <code>welding_records</code> (20). Nothing you type leaves your device.</p>
+  <p class="note">Passed challenges are saved on your device and count toward
+  <a href="progress.html">your progress</a>.</p>
+</div>
+
+<div class="panel">
+  <label for="challenge"><strong>Challenge:</strong></label>
+  <select id="challenge">
+    <option value="">— free practice (no challenge) —</option>
+  </select>
+  <p id="challenge-prompt"></p>
+  <textarea id="sql" spellcheck="false">SELECT * FROM sites ORDER BY id;</textarea>
+  <div style="margin-top:10px">
+    <button class="primary" id="run">Run (Ctrl+Enter)</button>
+    <button id="check">Check my answer</button>
+    <button id="reset">Reset data</button>
+    <span id="challenge-status"></span>
+  </div>
+</div>
+
+<div class="panel">
+  <strong>Result</strong>
+  <div id="out"><p class="note">Run something to see results.</p></div>
+</div>
+
+<div class="panel">
+  <strong>Data cheat sheet</strong>
+  <p class="note">
+  sites(id, name, city, opened_date) ·
+  workers(id, name, role, site_id &rarr; sites, hired_date) ·
+  daily_reports(id, site_id &rarr; sites, report_date, units, hours, notes) ·
+  welding_records(id, report_id &rarr; daily_reports, weld_count, passed: 1/0)
+  </p>
+</div>
+
+</main>
+
+<script src="https://cdn.jsdelivr.net/npm/sql.js@1.13.0/dist/sql-wasm.js"></script>
+<script src="learn.js"></script>
+<script>
+(function () {
+  'use strict';
+
+  /* ---- challenges: expected outputs verified in SQLite on Nov 29, 2026 ---- */
+  var CHALLENGES = [
+    { id: 'c0-1', level: 0, title: 'L0-1: All the sites',
+      prompt: 'Show every column of every row in sites, ordered by id.',
+      starter: 'SELECT * FROM sites ORDER BY id;',
+      ordered: true,
+      expected: {
+        cols: 4,
+        rows: [
+          [1, 'North Dock', 'Suez', '2025-01-15'],
+          [2, 'Canal Yard', 'Ismailia', '2025-03-02'],
+          [3, 'South Terminal', 'Suez', '2025-06-20'],
+          [4, 'West Depot', 'Port Said', '2025-09-10']
+        ]
+      } },
+    { id: 'c0-2', level: 0, title: 'L0-2: Only Suez',
+      prompt: 'Show just the name and city of the sites in Suez (two columns, in any order).',
+      starter: "SELECT name, city FROM sites WHERE city = 'Suez';",
+      ordered: false,
+      expected: {
+        cols: 2,
+        rows: [
+          ['North Dock', 'Suez'],
+          ['South Terminal', 'Suez']
+        ]
+      } },
+    { id: 'c0-3', level: 0, title: 'L0-3: Count the reports',
+      prompt: 'How many rows are in daily_reports? (One number.)',
+      starter: 'SELECT COUNT(*) FROM daily_reports;',
+      ordered: true,
+      expected: { cols: 1, rows: [[25]] } },
+    { id: 'c1-1', level: 1, title: 'L1-1: Who works at site 1?',
+      prompt: 'Show the name and role of workers whose site_id is 1, ordered by name A to Z.',
+      starter: 'SELECT name, role FROM workers WHERE site_id = 1 ORDER BY name;',
+      ordered: true,
+      expected: {
+        cols: 2,
+        rows: [
+          ['Mona Fathy', 'clerk'],
+          ['Omar Hassan', 'welder'],
+          ['Sara Adel', 'inspector']
+        ]
+      } },
+    { id: 'c1-2', level: 1, title: 'L1-2: The roles',
+      prompt: 'List each different role once, sorted A to Z.',
+      starter: 'SELECT DISTINCT role FROM workers ORDER BY role;',
+      ordered: true,
+      expected: { cols: 1, rows: [['clerk'], ['inspector'], ['welder']] } },
+    { id: 'c1-3', level: 1, title: 'L1-3: Busy days at site 2',
+      prompt: 'Show report_date and units for site 2 reports with 15 units or more, busiest first.',
+      starter: 'SELECT report_date, units FROM daily_reports WHERE units >= 15 AND site_id = 2 ORDER BY units DESC;',
+      ordered: true,
+      expected: {
+        cols: 2,
+        rows: [
+          ['2025-10-09', 23], ['2025-10-06', 22], ['2025-10-08', 21], ['2025-10-01', 20],
+          ['2025-10-10', 20], ['2025-10-07', 19], ['2025-10-02', 18]
+        ]
+      } },
+    { id: 'c1-4', level: 1, title: 'L1-4: No empty notes',
+      prompt: "Show report_date and note for reports with id 1 to 6, ordered by id, but show '(no note)' wherever notes is empty. (Hint: COALESCE.)",
+      starter: "SELECT report_date, COALESCE(notes, '(no note)') AS note FROM daily_reports WHERE id BETWEEN 1 AND 6 ORDER BY id;",
+      ordered: true,
+      expected: {
+        cols: 2,
+        rows: [
+          ['2025-10-01', 'normal day'], ['2025-10-02', '(no note)'], ['2025-10-03', 'rain delay'],
+          ['2025-10-01', '(no note)'], ['2025-10-02', 'normal day'], ['2025-10-01', 'late start']
+        ]
+      } },
+    { id: 'c1-5', level: 1, title: 'L1-5: Add a site',
+      prompt: "INSERT a new site: id 5, any name you like, city 'Cairo', any opened_date. The checker counts the sites.",
+      starter: "INSERT INTO sites (id, name, city, opened_date) VALUES (5, 'My New Site', 'Cairo', '2025-11-01');",
+      script: true,
+      validate: { sql: 'SELECT COUNT(*) FROM sites;', cols: 1, rows: [[5]] } }
+  ];
+
+  var db = null;
+  var out = document.getElementById('out');
+  var sqlEl = document.getElementById('sql');
+  var statusEl = document.getElementById('challenge-status');
+  var sel = document.getElementById('challenge');
+
+  function esc(s) {
+    return String(s).replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;');
+  }
+
+  function renderResults(results, rowCounts) {
+    if (!results.length && !rowCounts.length) {
+      out.innerHTML = '<p class="note">Done. No result rows.</p>';
+      return;
+    }
+    var html = '';
+    results.forEach(function (r) {
+      html += '<table><tr>' + r.columns.map(function (c) { return '<th>' + esc(c) + '</th>'; }).join('') + '</tr>';
+      r.values.forEach(function (row) {
+        html += '<tr>' + row.map(function (v) { return '<td>' + (v === null ? '<em>NULL</em>' : esc(v)) + '</td>'; }).join('') + '</tr>';
+      });
+      html += '</table><p class="note">' + r.values.length + ' row(s)</p>';
+    });
+    out.innerHTML = html;
+  }
+
+  function runSql(code) {
+    /* returns {results:[{columns,values}...], error:null|string} - every statement is executed */
+    var results = [];
+    try {
+      results = db.exec(code);
+      return { results: results, error: null };
+    } catch (e) {
+      return { results: results, error: String(e) };
+    }
+  }
+
+  function norm(v) { return v === null ? 'NULL' : String(v); }
+
+  function rowsMatch(expectedRows, actualRows, ordered) {
+    if (expectedRows.length !== actualRows.length) return false;
+    var pack = function (rows) {
+      return rows.map(function (r) { return r.map(norm).join(''); });
+    };
+    var e = pack(expectedRows), a = pack(actualRows);
+    if (!ordered) { e.sort(); a.sort(); }
+    for (var i = 0; i < e.length; i++) if (e[i] !== a[i]) return false;
+    return true;
+  }
+
+  function currentChallenge() {
+    var id = sel.value;
+    for (var i = 0; i < CHALLENGES.length; i++) if (CHALLENGES[i].id === id) return CHALLENGES[i];
+    return null;
+  }
+
+  function refreshChallengeUI() {
+    var ch = currentChallenge();
+    document.getElementById('challenge-prompt').textContent = ch ? ch.prompt : '';
+    if (ch) {
+      sqlEl.value = ch.starter;
+      paintChallengeStatus(ch);
+    } else {
+      statusEl.textContent = '';
+    }
+  }
+
+  function paintChallengeStatus(ch) {
+    var done = window.DBLP && DBLP.isDone('chal:' + ch.id);
+    statusEl.innerHTML = done ? ' <span class="done-mark">✔ passed (saved on this device)</span>' : '';
+  }
+
+  document.getElementById('run').addEventListener('click', function () {
+    var r = runSql(sqlEl.value);
+    if (r.error) {
+      out.innerHTML = '<p class="err">' + esc(r.error) + '</p>';
+    } else {
+      renderResults(r.results, []);
+    }
+  });
+
+  sqlEl.addEventListener('keydown', function (e) {
+    if ((e.ctrlKey || e.metaKey) && e.key === 'Enter') {
+      e.preventDefault();
+      document.getElementById('run').click();
+    }
+  });
+
+  document.getElementById('check').addEventListener('click', function () {
+    var ch = currentChallenge();
+    if (!ch) { statusEl.innerHTML = ' <span class="note">Pick a challenge first.</span>'; return; }
+    var r = runSql(sqlEl.value);
+    if (r.error) {
+      out.innerHTML = '<p class="err">' + esc(r.error) + '</p>';
+      statusEl.innerHTML = ' <span class="status-bad">✗ SQL error - read the message, it names the line.</span>';
+      return;
+    }
+    renderResults(r.results, []);
+    var ok;
+    if (ch.script) {
+      var v = runSql(ch.validate.sql);
+      ok = !v.error && v.results.length && rowsMatch(ch.validate.rows, v.results[0].values, true);
+    } else {
+      var last = r.results.length ? r.results[r.results.length - 1] : null;
+      ok = !!last && last.columns.length === ch.expected.cols && rowsMatch(ch.expected.rows, last.values, ch.ordered);
+    }
+    if (ok) {
+      if (window.DBLP) DBLP.save('chal:' + ch.id, '1');
+      statusEl.innerHTML = ' <span class="status-ok">✓ Correct - saved.</span>';
+      paintChallengeStatus(ch);
+    } else {
+      statusEl.innerHTML = ' <span class="status-bad">✗ Not yet - compare your result with what the prompt asks (rows, order, columns).</span>';
+    }
+  });
+
+  document.getElementById('reset').addEventListener('click', function () {
+    loadSeed(true);
+  });
+
+  sel.addEventListener('change', refreshChallengeUI);
+
+  function loadSeed(announce) {
+    fetch('seed.sql').then(function (r) {
+      if (!r.ok) throw new Error('seed.sql missing');
+      return r.text();
+    }).then(function (seed) {
+      if (db) db.close();
+      db = new SQL.Database();
+      db.exec(seed);
+      if (announce) out.innerHTML = '<p class="note">Data reset. ' + db.exec('SELECT COUNT(*) AS n FROM daily_reports;')[0].values[0][0] + ' daily reports loaded.</p>';
+    }).catch(function (e) {
+      out.innerHTML = '<p class="err">Could not load the practice data: ' + esc(e) + '</p>';
+    });
+  }
+
+  function buildChallengeMenu() {
+    CHALLENGES.forEach(function (ch) {
+      var o = document.createElement('option');
+      o.value = ch.id;
+      o.textContent = ch.title + (window.DBLP && DBLP.isDone('chal:' + ch.id) ? ' ✔' : '');
+      sel.appendChild(o);
+    });
+  }
+
+  initSqlJs({
+    locateFile: function (f) { return 'https://cdn.jsdelivr.net/npm/sql.js@1.13.0/dist/' + f; }
+  }).then(function (SQLLib) {
+    window.SQL = SQLLib;
+    buildChallengeMenu();
+    loadSeed(true);
+  }).catch(function (e) {
+    out.innerHTML = '<p class="err">Could not load the SQL engine (needs internet the first time): ' + esc(e) + '</p>';
+  });
+})();
+</script>
+</body>
+</html>
