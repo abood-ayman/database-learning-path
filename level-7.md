@@ -271,6 +271,10 @@ Challenges **c7-1** to **c7-3** in the [playground](playground.html) check you a
 
 ---
 
+## Practice challenges
+
+Auto-checked challenges for this level: [Level 7 in the problem bank](bank.html#level=7). Or browse [all challenges](bank.html).
+
 ## Go deeper (free)
 
 - [Use The Index, Luke](https://use-the-index-luke.com/) - the free book on indexing; start with "Anatomy of an Index" and "The Where Clause"
