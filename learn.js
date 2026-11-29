@@ -190,6 +190,27 @@
     }
   }
 
+  /* ---- solved-challenges badge on every page ---- */
+  function challengeBadge() {
+    var path = (location.pathname || '').toLowerCase();
+    if (path.indexOf('playground.html') !== -1 || path.indexOf('bank.html') !== -1) return;
+    if (document.getElementById('dblp-chal-badge')) return;
+    var total = 0, done = 0;
+    LEVELS.forEach(function (L) {
+      L.challenges.forEach(function (k) { total++; if (isDone('chal:' + k)) done++; });
+    });
+    if (!total) return;
+    var a = document.createElement('a');
+    a.id = 'dblp-chal-badge';
+    a.href = 'bank.html';
+    a.textContent = '\u2714 ' + done + ' / ' + total + ' challenges';
+    a.setAttribute('style',
+      'position:fixed;right:12px;bottom:12px;z-index:999;background:#0d1117;color:#fff;' +
+      'padding:6px 12px;border-radius:999px;font-size:13px;text-decoration:none;' +
+      'box-shadow:0 1px 4px rgba(0,0,0,.25);opacity:.92');
+    document.body.appendChild(a);
+  }
+
   /* ---- resume banner on the home page ---- */
   function resumeBanner() {
     var el = document.getElementById('resume-banner');
@@ -218,6 +239,7 @@
     renderProgress();
     wireExportImport();
     resumeBanner();
+    challengeBadge();
   });
 
   window.DBLP = { save: save, load: load, isDone: isDone, LEVELS: LEVELS, levelStats: levelStats };
