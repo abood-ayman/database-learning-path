@@ -1,5 +1,6 @@
 ---
 title: بالعربي - Arabic start page
+lang: ar
 ---
 
 <div dir="rtl" lang="ar" markdown="1" style="text-align:right;line-height:1.9">
