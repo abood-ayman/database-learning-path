@@ -192,6 +192,49 @@ report_date  units  running_total
 2025-10-07   14     66
 ```
 
+### The frame: which rows the window actually sees
+
+`OVER (ORDER BY ...)` has a hidden default: the **frame** is "from the start of the partition up to the current row". That is why the running total works. You can set the frame yourself with `ROWS BETWEEN`:
+
+```sql
+-- 3-report moving average for site 1
+SELECT report_date, units,
+       ROUND(AVG(units) OVER (
+         ORDER BY report_date, id
+         ROWS BETWEEN 2 PRECEDING AND CURRENT ROW
+       ), 1) AS moving_avg_3
+FROM daily_reports WHERE site_id = 1
+ORDER BY report_date, id;
+```
+```
+report_date  units  moving_avg_3
+2025-10-01   12     12.0
+2025-10-02   15     13.5
+2025-10-03   9      12.0
+2025-10-06   16     13.3
+2025-10-07   14     13.0
+2025-10-08   13     14.3
+2025-10-09   17     14.7
+2025-10-10   15     15.0
+```
+
+Each average uses at most the current row plus the two before it — the first rows have fewer, which is why 12.0 and 13.5 are averages of 1 and 2 values. The other frame worth knowing is the whole partition: `ROWS BETWEEN UNBOUNDED PRECEDING AND UNBOUNDED FOLLOWING` (a grand total repeated on every row, useful for "share of total"). Same query, both frames:
+
+```sql
+SELECT report_date, units,
+       SUM(units) OVER (ORDER BY report_date, id) AS default_frame_total,
+       SUM(units) OVER (ORDER BY report_date, id
+         ROWS BETWEEN UNBOUNDED PRECEDING AND UNBOUNDED FOLLOWING) AS whole_window_total
+FROM daily_reports WHERE site_id = 1
+ORDER BY report_date, id LIMIT 3;
+```
+```
+report_date  units  default_frame_total  whole_window_total
+2025-10-01   12     12                   111
+2025-10-02   15     27                   111
+2025-10-03   9      36                   111
+```
+
 ```sql
 SELECT report_date, units,
        units - LAG(units) OVER (ORDER BY report_date, id) AS change
