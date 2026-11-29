@@ -6,7 +6,7 @@ title: Level 5 - Intermediate SQL
 
 **Builds on:** [Level 4 - Design](level-4.html)
 **Time:** about 6-8 hours total, split over days.
-**Next:** Level 6 - Real-world data *(in build)*
+**Next:** [Level 6 - Real-world data](level-6.html)
 
 ## Goal
 
@@ -303,7 +303,7 @@ Back to your tracker (Level 3 version):
 
 <label class="task"><input type="checkbox" class="save-check" data-key="l5-done-5"> I finished the analytics project and the 19 practice files</label>
 
-**Next:** Level 6 - Real-world data *(in build — publishes next)*
+**Next:** [Level 6 - Real-world data](level-6.html)
 
 <link rel="stylesheet" href="site.css">
 <script src="learn.js"></script>
