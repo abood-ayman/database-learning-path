@@ -28,6 +28,30 @@ Before writing any SQL, understand what a database actually is. After this level
 
 **Why not just Excel?** Excel is one person's grid. A database adds: rules that reject bad data (a report for a site that does not exist), many tables connected without copy-paste, many users at once, and questions answered in one query instead of an afternoon of filtering. Abood kept site records in Excel during his training — this program's practice data is the same kind of records, done the database way.
 
+## If you know Excel: the same ideas, new names
+
+Many learners arrive from Excel. You already think in tables, so you are closer than you feel. This is the map:
+
+| In Excel | In SQL | Level |
+| --- | --- | --- |
+| A sheet or an Excel Table | a **table** | 0 |
+| A row / a column header | a **row** (record) / a **column** | 0 |
+| Filter (Data > Filter) | `WHERE` | 1 |
+| Sort | `ORDER BY` | 1 |
+| Remove Duplicates | `SELECT DISTINCT` | 1 |
+| A formula column such as `=B2*C2` | an expression in `SELECT` (`units * hours AS x`) | 1 |
+| `IF(...)` | `CASE WHEN ... THEN ... END` | 3 |
+| `SUMIF` / `COUNTIF` | `SUM` / `COUNT` with `WHERE` (or `CASE` for several conditions at once) | 3 |
+| PivotTable | `GROUP BY` (plus `CASE` to spread values into columns) | 3 |
+| `VLOOKUP` / `XLOOKUP` / `INDEX`+`MATCH` | `JOIN` | 2 |
+| A blank cell | `NULL` (not the same as 0 or an empty text) | 1, 6 |
+
+Three honest differences to remember:
+
+1. SQL has **no cell addresses** (no `B2`). You describe *which rows and columns* you want, not where they sit.
+2. SQL has **no built-in row order**. If order matters, you must say `ORDER BY`.
+3. `VLOOKUP` returns the **first** match only. A `JOIN` returns **every** match. That is powerful, and it is also why Level 2 has a whole section on the fan-out trap.
+
 ## Meet the practice data
 
 The [playground](playground.html) comes loaded with a made-up records tracker (all data invented):
