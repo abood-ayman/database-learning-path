@@ -6,7 +6,7 @@ title: Level 4 - Design
 
 **Builds on:** [Level 3 - Reports](level-3.html)
 **Time:** about 5-7 hours total, split over days.
-**Next:** Level 5 - Intermediate SQL *(in build)*
+**Next:** [Level 5 - Intermediate SQL](level-5.html)
 
 ## Goal
 
@@ -223,7 +223,7 @@ Pick one: a clinic (patients, visits, treatments), a small shop (products, order
 
 <label class="task"><input type="checkbox" class="save-check" data-key="l4-done-5"> I finished the design project and the 8 practice files</label>
 
-**Next:** Level 5 - Intermediate SQL *(in build — publishes next)*
+**Next:** [Level 5 - Intermediate SQL](level-5.html)
 
 <link rel="stylesheet" href="site.css">
 <script src="learn.js"></script>
