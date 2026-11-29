@@ -214,7 +214,54 @@
       prompt: 'List only the sites whose AVERAGE units per report is over 13, ordered by name. (Hint: HAVING.)',
       starter: 'SELECT s.name FROM sites s JOIN daily_reports r ON r.site_id = s.id GROUP BY s.name HAVING AVG(r.units) > 13 ORDER BY s.name;',
       ordered: true,
-      expected: { cols: 1, rows: [['Canal Yard'], ['North Dock']] } }
+      expected: { cols: 1, rows: [['Canal Yard'], ['North Dock']] } },
+    { id: 'c4-1', level: 4, title: 'L4-1: Build a guarded table',
+      prompt: 'Create table my_courses (id INTEGER PRIMARY KEY, title TEXT NOT NULL UNIQUE, hours INTEGER CHECK (hours > 0)) and insert one valid row. The checker counts valid rows.',
+      starter: "CREATE TABLE my_courses (id INTEGER PRIMARY KEY, title TEXT NOT NULL UNIQUE, hours INTEGER CHECK (hours > 0));\nINSERT INTO my_courses VALUES (1, 'My Course', 10);",
+      script: true,
+      validate: { sql: 'SELECT COUNT(*) FROM my_courses;', cols: 1, rows: [[1]] } },
+    { id: 'c4-2', level: 4, title: 'L4-2: Make a view',
+      prompt: 'Create a VIEW my_site_totals that shows each site name with its total units (from sites + daily_reports). The checker reads 4 rows from it.',
+      starter: 'CREATE VIEW my_site_totals AS SELECT s.name, SUM(r.units) AS units FROM sites s JOIN daily_reports r ON r.site_id = s.id GROUP BY s.name;',
+      script: true,
+      validate: { sql: 'SELECT COUNT(*) FROM my_site_totals;', cols: 1, rows: [[4]] } },
+    { id: 'c4-3', level: 4, title: 'L4-3: Fire a trigger',
+      prompt: 'Create an audit table my_audit (id INTEGER PRIMARY KEY, report_id INTEGER, old_units INTEGER, new_units INTEGER) and a trigger that logs every UPDATE of units on daily_reports into it. Then UPDATE report 1 to a new units value. The checker counts the audit rows.',
+      starter: "CREATE TABLE my_audit (id INTEGER PRIMARY KEY, report_id INTEGER, old_units INTEGER, new_units INTEGER);\nCREATE TRIGGER my_log AFTER UPDATE OF units ON daily_reports WHEN OLD.units <> NEW.units BEGIN INSERT INTO my_audit (report_id, old_units, new_units) VALUES (OLD.id, OLD.units, NEW.units); END;\nUPDATE daily_reports SET units = 99 WHERE id = 1;",
+      script: true,
+      validate: { sql: 'SELECT COUNT(*) FROM my_audit;', cols: 1, rows: [[1]] } },
+    { id: 'c5-1', level: 5, title: 'L5-1: Top 3 reports',
+      prompt: 'Show site name, report_date and units for the 3 biggest reports overall, biggest first.',
+      starter: 'SELECT s.name, r.report_date, r.units FROM daily_reports r JOIN sites s ON s.id = r.site_id ORDER BY r.units DESC LIMIT 3;',
+      ordered: true,
+      expected: {
+        cols: 3,
+        rows: [
+          ['Canal Yard', '2025-10-09', 23], ['Canal Yard', '2025-10-06', 22], ['Canal Yard', '2025-10-08', 21]
+        ]
+      } },
+    { id: 'c5-2', level: 5, title: 'L5-2: Best day per site',
+      prompt: 'Each site\'s single best day: site name, report_date, units. One row per site, ordered by site name. (Hint: ROW_NUMBER with PARTITION BY.)',
+      starter: 'WITH ranked AS (SELECT s.name, r.report_date, r.units, ROW_NUMBER() OVER (PARTITION BY s.name ORDER BY r.units DESC, r.id) AS rn FROM daily_reports r JOIN sites s ON s.id = r.site_id) SELECT name, report_date, units FROM ranked WHERE rn = 1 ORDER BY name;',
+      ordered: true,
+      expected: {
+        cols: 3,
+        rows: [
+          ['Canal Yard', '2025-10-09', 23], ['North Dock', '2025-10-09', 17],
+          ['South Terminal', '2025-10-06', 15], ['West Depot', '2025-10-09', 13]
+        ]
+      } },
+    { id: 'c5-3', level: 5, title: 'L5-3: Running total',
+      prompt: 'For site 1\'s first 5 reports (by date): report_date, units, and the running total of units. (Hint: SUM OVER.)',
+      starter: 'SELECT report_date, units, SUM(units) OVER (ORDER BY report_date, id) AS running_total FROM daily_reports WHERE site_id = 1 ORDER BY report_date, id LIMIT 5;',
+      ordered: true,
+      expected: {
+        cols: 3,
+        rows: [
+          ['2025-10-01', 12, 12], ['2025-10-02', 15, 27], ['2025-10-03', 9, 36],
+          ['2025-10-06', 16, 52], ['2025-10-07', 14, 66]
+        ]
+      } }
   ];
 
   var db = null;
