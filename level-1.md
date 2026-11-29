@@ -233,6 +233,10 @@ Do them in this order. Open each, run it yourself in the playground or SQLite, a
 8. [`46_and_or_precedence.sql`](https://github.com/abood-ayman/sql-practice/blob/main/exercises/46_and_or_precedence.sql) — AND/OR and parentheses.
 9. [`56_format_output_printf.sql`](https://github.com/abood-ayman/sql-practice/blob/main/exercises/56_format_output_printf.sql) — rounding and formatting output.
 
+## Practice challenges
+
+Auto-checked challenges for this level, with hints and a solved counter: [Level 1 in the problem bank](bank.html#level=1). Or browse [all challenges](bank.html).
+
 ## Quiz
 
 Answers save on your device. Wrong answers let you retry.
