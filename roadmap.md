@@ -46,21 +46,21 @@ This is the whole path on one page. Each level: goal, resources (all free), prac
 
 **Checkpoint:** quiz + the monthly report project. → [Level 3 page](level-3.html)
 
-## Level 4 — Design 🚧 in build
+## Level 4 — Design ✅ published
 
 **Goal:** design a clean database: primary and foreign keys, normalization 1NF-3NF, ERDs, constraints, triggers, views.
 
 **Practice:** sql-practice exercises 03, 10, 25, 49, 64, 68 + `notes/database_design_basics.md`; case study: `records_db/`.
 
-**Checkpoint:** design a small real-world database with an ERD, then build it with constraints that reject bad data.
+**Checkpoint:** quiz + the design project. → [Level 4 page](level-4.html)
 
-## Level 5 — Intermediate SQL 🚧 in build
+## Level 5 — Intermediate SQL ✅ published
 
 **Goal:** subqueries and correlated subqueries, CTEs including recursive ones, window functions and frames, top-N per group, pagination.
 
 **Practice:** sql-practice exercises 02, 06, 11, 15, 17, 19, 20, 22, 23, 26, 30, 35, 38, 44, 50, 51, 52, 58, 59, 61, 62.
 
-**Checkpoint:** solve the same question three ways (join, subquery, window) and explain when each wins.
+**Checkpoint:** quiz + the tracker analytics project. → [Level 5 page](level-5.html)
 
 ## Level 6 — Real-world data 🚧 in build
 
