@@ -116,22 +116,24 @@ Honest note: browser playgrounds cover querying. Installing and administering a 
 
 ## Getting job-ready
 
-### What SQL interviews actually test
+### What SQL interviews often test
+
+These are common patterns, not the result of a survey. Companies differ.
 
 1. **Live querying.** "Here is a schema, write a query." Usually a JOIN + GROUP BY, or a window function (top-N per group is the classic). You have done all of these in the playground with auto-checked answers.
 2. **Schema design.** "Design tables for a library/booking/orders system." They want keys, relationships, and a normalization story (Level 4). Say the normal forms out loud as you design.
-3. **The optimization story.** "This query is slow, what do you do?" Walk the Level 7 checklist: read the plan, index the WHERE/JOIN columns, remove functions from indexed columns, paginate by keyset. Naming `EXPLAIN` specifically is what separates prepared candidates.
-4. **Edge cases.** NULLs in joins and aggregates (Level 6), duplicates, time zones and date boundaries. Interviewers use these to tell people who have touched real data from people who have only read tutorials.
+3. **The optimization story.** "This query is slow, what do you do?" Walk the Level 7 checklist: read the plan, index the WHERE/JOIN columns, remove functions from indexed columns, paginate by keyset. Naming `EXPLAIN` specifically is a good sign you have practiced this.
+4. **Edge cases.** NULLs in joins and aggregates (Level 6), duplicates, time zones and date boundaries. These show whether you have worked with messy data.
 
 ### Your proof of work
 
-You already have more proof than most beginners:
+What you can show, if you do the work yourself:
 
-- This learning path itself — [github.com/abood-ayman/database-learning-path](https://github.com/abood-ayman/database-learning-path) — with the curriculum, the seeded database, and the interactive playground.
-- The [sql-practice repository](https://github.com/abood-ayman/sql-practice): 73 exercises with your solutions, and your notes on NULL handling, transactions, indexes and the optimization checklist.
-- The capstone project (next page) — one project that uses every level end to end.
+- This learning path's own challenges and capstone: your passed challenges, your capstone repo with its schema, seed data, answered questions with real output, and a README with the ERD.
+- A practice repo of your own queries, like the [sql-practice repository](https://github.com/abood-ayman/sql-practice) this path was built from (73 exercises with notes on NULL handling, transactions, indexes and the optimization checklist).
+- The capstone project (next page): one project that uses every level end to end.
 
-Be honest about how it was built: with your AI assistant (Rafeeq) as teacher and pair programmer. That is not a weakness — knowing how to work with AI tools is a skill employers now ask for. What matters is that you can run every query yourself, explain every design choice, and solve a new problem live. The program is built to make that true: every page makes you do the work, and the quizzes and challenges check that you did.
+Be honest about how you built it. If you used an AI assistant or tutorials, say so. What matters is that you can run every query yourself, explain every design choice, and solve a new problem live. (This site was itself built with an AI assistant, and says so on the home page.) The program is built to make that skill real: the quizzes and challenges check that you did the work.
 
 ### The routine that finishes the job
 
