@@ -70,13 +70,13 @@ This is the whole path on one page. Each level: goal, resources (all free), prac
 
 **Checkpoint:** quiz + clean the messy supplier feed (NULLs, dupes, four date formats) inside a transaction. → [Level 6 page](level-6.html)
 
-## Level 7 — Speed and advanced patterns 🚧 in build
+## Level 7 — Speed and advanced patterns ✅ published
 
 **Goal:** indexes, EXPLAIN QUERY PLAN, an optimization checklist, keyset pagination, and time patterns: gaps, streaks, overlaps, sessions.
 
 **Practice:** sql-practice exercises 12, 55, 62, 70, 71 + `notes/indexes_explain.md`, `notes/query_optimization_checklist.md`.
 
-**Checkpoint:** take a slow query, show the plan, add the right index, show the faster plan.
+**Checkpoint:** quiz + turn a SCAN into a SEARCH on the 20k-row readings table, then compute streaks and sessions. → [Level 7 page](level-7.html)
 
 ## Level 8 — Dialects and job-ready 🚧 in build
 
