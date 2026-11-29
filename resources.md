@@ -13,11 +13,11 @@ Every resource this path uses. All links checked on **November 29, 2026**. All f
 - **SQLBolt** · <https://sqlbolt.com/>
   Free interactive lessons that run in the browser. Best for Level 1: short exercises, instant feedback, no setup.
 - **Mahara-Tech — Database Fundamentals** · <https://maharatech.gov.eg/course/view.php?id=740>
-  Free, in Arabic, from Egypt's ITI-run platform. Completion certificate (verified on the course page).
+  Listed on Egypt's Mahara-Tech platform. Cost, language and certificate are as the course page states; I re-confirmed only that this page exists (title), so check it before relying on a certificate.
 - **Mahara-Tech — Database Developer** · <https://maharatech.gov.eg/course/view.php?id=2276>
-  Free, in Arabic. A wider developer track. Abood studies this one himself.
+  A wider developer track. Abood studies this one himself. Check the course page for cost, language and certificate.
 - **Mahara-Tech — Microsoft SQL Developer** · <https://maharatech.gov.eg/course/view.php?id=2306>
-  Free, in Arabic, SQL Server (T-SQL) focus. Completion certificate. Level 8 material.
+  SQL Server (T-SQL) focus, Level 8 material. Check the course page for cost, language and certificate.
 - **Microsoft Learn — Query and modify data with Transact-SQL** · <https://learn.microsoft.com/en-us/training/paths/get-started-querying-with-transact-sql/>
   Free official Microsoft path for T-SQL. Gives **badges/trophies, not a certificate** — word it that way on a CV.
 
