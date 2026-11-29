@@ -254,6 +254,10 @@ Now the numbers are true. Rule of thumb: **when a SUM or COUNT looks too big aft
 9. [`48_join_fan_out.sql`](https://github.com/abood-ayman/sql-practice/blob/main/exercises/48_join_fan_out.sql) — fan-out, with two fixes.
 10. [`notes/joins_cheat_sheet.md`](https://github.com/abood-ayman/sql-practice/blob/main/notes/joins_cheat_sheet.md) — keep this open while you practice.
 
+## Practice challenges
+
+Auto-checked challenges for this level, with hints and a solved counter: [Level 2 in the problem bank](bank.html#level=2). Or browse [all challenges](bank.html).
+
 ## Quiz
 
 <div class="mcq" data-key="l2q1" data-answer="b">
