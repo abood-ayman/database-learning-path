@@ -313,7 +313,7 @@
       var dots = '<span class="dots" title="' + DIFF_LABEL[c.diff] + '">' +
         (c.diff >= 1 ? '●' : '○') + (c.diff >= 2 ? '●' : '○') + (c.diff >= 3 ? '●' : '○') + '</span>';
       row.innerHTML =
-        '<span class="check">' + (solved ? '✔' : '') + '</span>' +
+        '<span class="check">' + (solved ? '✔' : (window.DBLP && DBLP.load('shown:' + c.id) === '1' ? '<span title="Passed with the answer shown, not counted" style="color:#9a6700">~</span>' : '')) + '</span>' +
         '<span class="row-title">' + c.id + ' · ' + c.title + '</span>' +
         '<span class="meta"><span class="chip">L' + c.level + '</span>' + dots + chips + '</span>' +
         '<span class="prompt">' + c.prompt + '</span>' +
