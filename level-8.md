@@ -22,7 +22,7 @@ Most of what you have learned (SELECT, WHERE, JOIN, GROUP BY, HAVING, ORDER BY, 
 |---|---|---|---|---|
 | First N rows | `LIMIT 10` | `LIMIT 10` (or `FETCH FIRST 10 ROWS ONLY`) | `LIMIT 10` | `SELECT TOP 10 ...` or `OFFSET 0 ROWS FETCH NEXT 10 ROWS ONLY` |
 | Auto-numbered id | `INTEGER PRIMARY KEY` | `GENERATED ALWAYS AS IDENTITY` (or `SERIAL`) | `AUTO_INCREMENT` | `IDENTITY(1,1)` |
-| Upsert | `ON CONFLICT(col) DO UPDATE SET x = excluded.x` | same as SQLite | `ON DUPLICATE KEY UPDATE x = VALUES(x)` | `MERGE` statement |
+| Upsert | `ON CONFLICT(col) DO UPDATE SET x = excluded.x` | same as SQLite | `ON DUPLICATE KEY UPDATE x = VALUES(x)` (older style, `VALUES()` is deprecated since MySQL 8.0.20) | `MERGE` statement |
 | Current date/time | `date('now')`, `datetime('now')` | `CURRENT_DATE`, `now()` | `CURDATE()`, `NOW()` | `GETDATE()`, `SYSDATETIME()` |
 | Extract month | `strftime('%m', report_date)` | `EXTRACT(MONTH FROM report_date)` | `MONTH(report_date)` | `MONTH(report_date)` or `DATEPART(month, report_date)` |
 | Add 7 days | `date(report_date, '+7 days')` | `report_date + INTERVAL '7 days'` | `DATE_ADD(report_date, INTERVAL 7 DAY)` | `DATEADD(day, 7, report_date)` |
