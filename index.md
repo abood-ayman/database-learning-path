@@ -18,8 +18,8 @@ Nine levels. Each one builds on the one before and ends with a quiz and a small 
 | --- | --- | --- | --- |
 | 0 | [Foundations](level-0.html) | what data, tables, keys and relationships are | explaining an Excel sheet as database tables |
 | 1 | [SQL basics](level-1.html) | SELECT, WHERE, ORDER BY, INSERT/UPDATE/DELETE | building and querying your own table |
-| 2 | Many tables | JOINs, set operations, many-to-many | a two-table report *(in build)* |
-| 3 | Reports | GROUP BY, pivots, monthly reports, cohorts | a monthly report from raw rows *(in build)* |
+| 2 | [Many tables](level-2.html) | JOINs, set operations, many-to-many | a two-table tracker report |
+| 3 | [Reports](level-3.html) | GROUP BY, pivots, monthly reports, cohorts | a monthly report from raw rows |
 | 4 | Design | keys, normalization 1NF-3NF, ERDs, constraints | designing a real small database *(in build)* |
 | 5 | Intermediate SQL | subqueries, CTEs, window functions | rewriting joins as windows and back *(in build)* |
 | 6 | Real-world data | data quality, duplicates, upserts, transactions | finding the planted mistakes in a dirty table *(in build)* |
