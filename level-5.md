@@ -131,6 +131,33 @@ x
 
 An anchor row (`SELECT 1`), a step (`x + 1`), a stop (`WHERE x < 5`). This is how "give me every date in October" is built without a dates table. (Deep dive: exercises 22, 38, 51.)
 
+**Walking a hierarchy.** The same shape walks a boss-and-report chain. Here a tiny made-up team is written inline with `VALUES` (so you can run it without any table). The anchor is the person with no boss; each step adds the people who report to someone already found, and `depth` counts the levels:
+
+```sql
+WITH RECURSIVE
+team(id, name, boss_id) AS (
+  VALUES (1, 'Mona', NULL), (2, 'Omar', 1), (3, 'Sara', 2), (4, 'Ali', 2)
+),
+chain(id, name, depth) AS (
+  SELECT id, name, 0 FROM team WHERE boss_id IS NULL
+  UNION ALL
+  SELECT t.id, t.name, chain.depth + 1
+  FROM team t JOIN chain ON t.boss_id = chain.id
+)
+SELECT name, depth FROM chain ORDER BY depth, name;
+```
+
+```
+name  depth
+----  -----
+Mona  0
+Omar  1
+Ali   2
+Sara  2
+```
+
+Rules that keep a recursive CTE safe: the anchor goes first, the recursive part must refer to the CTE itself, and something must eventually stop it (here: nobody has a boss left to find). In SQLite the keyword is `WITH RECURSIVE`; the spelling differs between databases, so check the docs of the one you use.
+
 ## 3. Window functions — aggregates that keep the rows
 
 GROUP BY collapses rows; a window function computes **across** rows while keeping every row. The top 3 reports, numbered:
