@@ -189,11 +189,11 @@ Auto-checked challenges for this level, with hints and a solved counter: [Level 
 <p class="mcq-why" hidden>Three anomalies: update (fix the same fact in many rows), insert (nowhere to put a thing with no partner rows), delete (losing a thing when its last partner row goes).</p>
 </div>
 
-<div class="mcq" data-key="l4q3" data-answer="a">
+<div class="mcq" data-key="l4q3" data-answer="c">
 <p class="mcq-q">3. Which constraint rejects hours = -2?</p>
-<button class="mcq-opt" data-opt="a">CHECK (hours &gt; 0)</button>
-<button class="mcq-opt" data-opt="b">UNIQUE</button>
-<button class="mcq-opt" data-opt="c">NOT NULL</button>
+<button class="mcq-opt" data-opt="a">UNIQUE</button>
+<button class="mcq-opt" data-opt="b">NOT NULL</button>
+<button class="mcq-opt" data-opt="c">CHECK (hours &gt; 0)</button>
 <button class="mcq-opt" data-opt="d">REFERENCES</button>
 <p class="mcq-why" hidden>CHECK tests a rule on the row's values. UNIQUE stops repeats, REFERENCES stops pointing at missing rows.</p>
 </div>
@@ -207,19 +207,19 @@ Auto-checked challenges for this level, with hints and a solved counter: [Level 
 <p class="mcq-why" hidden>No stored copy: query the view and the database runs its definition against live data.</p>
 </div>
 
-<div class="mcq" data-key="l4q5" data-answer="c">
+<div class="mcq" data-key="l4q5" data-answer="a">
 <p class="mcq-q">5. In SQLite, foreign keys are enforced...</p>
-<button class="mcq-opt" data-opt="a">always, like every database</button>
-<button class="mcq-opt" data-opt="b">never</button>
-<button class="mcq-opt" data-opt="c">only after PRAGMA foreign_keys = ON per connection</button>
+<button class="mcq-opt" data-opt="a">only after PRAGMA foreign_keys = ON per connection</button>
+<button class="mcq-opt" data-opt="b">always, like every database</button>
+<button class="mcq-opt" data-opt="c">never</button>
 <button class="mcq-opt" data-opt="d">only in STRICT tables</button>
 <p class="mcq-why" hidden>A real SQLite gotcha. SQL Server and PostgreSQL enforce them by default.</p>
 </div>
 
-<div class="mcq" data-key="l4q6" data-answer="a">
+<div class="mcq" data-key="l4q6" data-answer="b">
 <p class="mcq-q">6. You want every units change logged automatically. Use...</p>
-<button class="mcq-opt" data-opt="a">a trigger on UPDATE OF units</button>
-<button class="mcq-opt" data-opt="b">a view</button>
+<button class="mcq-opt" data-opt="a">a view</button>
+<button class="mcq-opt" data-opt="b">a trigger on UPDATE OF units</button>
 <button class="mcq-opt" data-opt="c">a CHECK constraint</button>
 <button class="mcq-opt" data-opt="d">a UNIQUE index</button>
 <p class="mcq-why" hidden>Triggers fire on INSERT/UPDATE/DELETE. The WHEN clause can skip no-op changes.</p>
