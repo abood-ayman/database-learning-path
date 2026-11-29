@@ -65,13 +65,17 @@
   }
 
   function levelStats(L) {
-    var keys = [];
-    L.checks.forEach(function (k) { keys.push('check:' + k); });
-    L.quizzes.forEach(function (k) { keys.push('quiz:' + k); });
-    L.challenges.forEach(function (k) { keys.push('chal:' + k); });
-    var total = keys.length, done = 0;
-    keys.forEach(function (k) { if (isDone(k)) done++; });
-    return { done: done, total: total, pct: total ? Math.round(100 * done / total) : 0 };
+    /* Only auto-checked work (quizzes + playground challenges) counts toward the
+       percentage. Self-marked checkboxes are tracked separately and never inflate it. */
+    var vkeys = [], ckeys = [];
+    L.quizzes.forEach(function (k) { vkeys.push('quiz:' + k); });
+    L.challenges.forEach(function (k) { vkeys.push('chal:' + k); });
+    L.checks.forEach(function (k) { ckeys.push('check:' + k); });
+    var total = vkeys.length, done = 0, ctotal = ckeys.length, cdone = 0;
+    vkeys.forEach(function (k) { if (isDone(k)) done++; });
+    ckeys.forEach(function (k) { if (isDone(k)) cdone++; });
+    return { done: done, total: total, pct: total ? Math.round(100 * done / total) : 0,
+             cdone: cdone, ctotal: ctotal };
   }
 
   /* ---- interactive checkboxes ---- */
@@ -130,7 +134,8 @@
         status = '<em>nothing saved yet</em>';
       } else {
         status = '<div class="bar"><div class="bar-fill" style="width:' + s.pct + '%"></div></div> ' +
-                 s.done + ' / ' + s.total + ' (' + s.pct + '%)';
+                 s.done + ' / ' + s.total + ' checked (' + s.pct + '%)' +
+                 (s.ctotal ? ' <span class="note">· ' + s.cdone + ' / ' + s.ctotal + ' self-marked</span>' : '');
       }
       var link = L.url ? '<a href="' + L.url + '">Level ' + L.n + ' - ' + L.title + '</a>'
                        : 'Level ' + L.n + ' - ' + L.title;
@@ -139,7 +144,7 @@
     });
     var pctAll = totalAll ? Math.round(100 * doneAll / totalAll) : 0;
     document.getElementById('progress-overall').textContent =
-      'Overall: ' + doneAll + ' / ' + totalAll + ' items (' + pctAll + '%)';
+      'Overall: ' + doneAll + ' / ' + totalAll + ' auto-checked items (' + pctAll + '%)';
     root.innerHTML = html;
   }
 
