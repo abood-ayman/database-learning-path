@@ -300,6 +300,10 @@ The tie-breaker (`r.id`) inside OVER makes the answer stable. (Deep dive: exerci
 18. [`61_relational_division.sql`](https://github.com/abood-ayman/sql-practice/blob/main/exercises/61_relational_division.sql) — "who did ALL of them".
 19. [`62_keyset_pagination.sql`](https://github.com/abood-ayman/sql-practice/blob/main/exercises/62_keyset_pagination.sql) — pagination done right.
 
+## Practice challenges
+
+Auto-checked challenges for this level, with hints and a solved counter: [Level 5 in the problem bank](bank.html#level=5). Or browse [all challenges](bank.html).
+
 ## Quiz
 
 <div class="mcq" data-key="l5q1" data-answer="b">
