@@ -24,7 +24,7 @@ This is the whole path on one page. Each level: goal, resources (all free), prac
 
 **Goal:** read and change data in one table: SELECT, WHERE, ORDER BY, LIMIT, DISTINCT, NULLs, string and date functions, INSERT/UPDATE/DELETE — with the safety habits.
 
-**Resources:** [SQLBolt](https://sqlbolt.com/) lessons 1-12 (free, interactive) · CS50 SQL Lecture 1 · [Mahara-Tech Database Fundamentals](https://maharatech.gov.eg/course/view.php?id=740) (listed on Mahara-Tech; check the course page for cost, language and certificate - not verified here)
+**Resources:** [SQLBolt](https://sqlbolt.com/) lessons 1-12 (free, interactive) · CS50 SQL Lecture 1 · [Mahara-Tech Database Fundamentals](https://maharatech.gov.eg/course/view.php?id=740) (free with a completion certificate listed, as stated on its course page on November 29, 2026; see [certificates](certificates.html))
 
 **Practice:** sql-practice exercises 00, 04, 07, 16, 39, 40, 41, 46, 56.
 
@@ -82,7 +82,7 @@ This is the whole path on one page. Each level: goal, resources (all free), prac
 
 **Goal:** move between SQLite, SQL Server (T-SQL) and PostgreSQL; interview gotchas; honest CV and LinkedIn wording; the capstone.
 
-**Resources:** [Microsoft Learn: Query and modify data with Transact-SQL](https://learn.microsoft.com/en-us/training/paths/get-started-querying-with-transact-sql/) (free; gives badges, **not** a certificate) · [Mahara-Tech Microsoft SQL Developer](https://maharatech.gov.eg/course/view.php?id=2306) (listed on Mahara-Tech; check the course page for cost, language and certificate - not verified here) · `notes/sql_server_vs_sqlite.md` · `notes/sql_quiz_gotchas.md`
+**Resources:** [Microsoft Learn: Query and modify data with Transact-SQL](https://learn.microsoft.com/en-us/training/paths/get-started-querying-with-transact-sql/) (free; gives badges, **not** a certificate) · [Mahara-Tech Microsoft SQL Developer](https://maharatech.gov.eg/course/view.php?id=2306) (free with a completion certificate listed, as stated on its course page on November 29, 2026; see [certificates](certificates.html)) · `notes/sql_server_vs_sqlite.md` · `notes/sql_quiz_gotchas.md`
 
 **Checkpoint:** the **capstone**: design, build and document a complete small database project — schema with constraints, made-up seed data, 20 answered questions with real output, an optimization pass, and a README with the ERD. Published as its own repo.
 
@@ -103,7 +103,7 @@ This is the whole path on one page. Each level: goal, resources (all free), prac
 ## After the path
 
 - Keep the chain alive: one new sql-practice exercise at a time, each linked to the ones before it.
-- CS50 SQL's seven weeks map roughly onto Levels 0-5 — finishing it earns CS50's own free certificate. Details: [certificates](certificates.html).
+- CS50 SQL's seven weeks map roughly onto Levels 0-5. Certificate details: [certificates](certificates.html).
 - The capstone plus the sql-practice log is the honest portfolio for entry-level data/records roles.
 
 Practice by level: the [problem bank](bank.html) lists every auto-checked challenge.
