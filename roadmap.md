@@ -86,6 +86,18 @@ This is the whole path on one page. Each level: goal, resources (all free), prac
 
 **Checkpoint:** the **capstone**: design, build and document a complete small database project — schema with constraints, made-up seed data, 20 answered questions with real output, an optimization pass, and a README with the ERD. Published as its own repo.
 
+**Also for Level 8:** the [T-SQL page](tsql.html) for the SQL Server side, and [dbfiddle.uk](https://dbfiddle.uk/) as a free place to run real SQL Server without signing up (I ran a T-SQL script there to confirm).
+
+---
+
+## Extras along the way
+
+- [Micro-lessons](micro.html): eight 2-3 minute warm-ups.
+- [Story lab](story.html): a made-up case solved with SQL.
+- [Interview mode](playground.html#interview) and [today's challenge](playground.html#daily) in the playground.
+- [My progress](progress.html): streak, badges, printable progress card (not a certificate).
+- [Arabic start page](ar.html): a short intro; the lessons are in English.
+
 ---
 
 ## After the path
