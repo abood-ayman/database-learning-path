@@ -1410,8 +1410,13 @@
     return null;
   }
 
+  function resetDb() {
+    return ready.then(function (b) { return (b && b.ok !== false && seedText) ? call({ op: 'reset', seed: seedText }) : null; });
+  }
+
   function refreshChallengeUI() {
     var ch = currentChallenge();
+    resetDb();
     document.getElementById('challenge-prompt').textContent = ch ? ch.prompt : '';
     if (ch) {
       sqlEl.value = ch.starter;
@@ -1457,7 +1462,8 @@
     var code = sqlEl.value;
     if (!code.trim()) { statusEl.innerHTML = ' <span class="status-bad">Type a query first.</span>'; return; }
     out.innerHTML = '<p class="note">Running...</p>';
-    runSql(code).then(function (r) {
+    hideChallengeHelp();
+    resetDb().then(function () { return runSql(code); }).then(function (r) {
       if (r.stopped) { out.innerHTML = stopMsg(r.stopped); statusEl.innerHTML = ''; return; }
       if (r.error) {
         out.innerHTML = '<p class="err">' + esc(r.error) + '</p>' + dialectHint(code, r.error);
@@ -1476,6 +1482,7 @@
       }
       okP.then(function (ok) {
         if (ok && window.DBLP && DBLP.load('rev:' + ch.id) === '1' && !DBLP.isDone('chal:' + ch.id)) {
+          hideChallengeHelp();
           statusEl.innerHTML = ' <span class="status-ok">✓ Correct, but you looked at the answer first, so it does not count as solved. Try the next challenge.</span>';
         } else if (ok) {
           if (window.DBLP) DBLP.save('chal:' + ch.id, '1');
@@ -1620,4 +1627,4 @@
 })();
 </script>
 </body>
-</html>
+    </html>
