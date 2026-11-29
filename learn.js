@@ -11,7 +11,7 @@
   var LEVELS = [
     { n: 0, title: 'Foundations',  url: 'level-0.html',
       checks: ['l0-done-1', 'l0-done-2', 'l0-done-3', 'l0-done-4'],
-      quizzes: ['l0q1', 'l0q2', 'l0q3', 'l0q4', 'l0q5'],
+      quizzes: ['l0q1', 'l0q2', 'l0q3', 'l0q4', 'l0q5', 'l0q6'],
       challenges: ['c0-1', 'c0-2', 'c0-3', 'c0-4', 'c0-5', 'c0-6', 'c0-7', 'c0-8', 'c0-9', 'c0-10', 'c0-11'] },
     { n: 1, title: 'SQL basics',   url: 'level-1.html',
       checks: ['l1-done-1', 'l1-done-2', 'l1-done-3', 'l1-done-4', 'l1-done-5'],
@@ -95,7 +95,7 @@
     LEVELS.forEach(function (L) {
       L.checks.forEach(function (k) { ks.push('check:' + k); });
       L.quizzes.forEach(function (k) { ks.push('quiz:' + k); });
-      L.challenges.forEach(function (k) { ks.push('chal:' + k); ks.push('rev:' + k); });
+      L.challenges.forEach(function (k) { ks.push('chal:' + k); ks.push('rev:' + k); ks.push('shown:' + k); });
     });
     activeDays().forEach(function (d) { ks.push('day:' + d); });
     [1, 2, 3].forEach(function (i) { ks.push('story:1-' + i); });
