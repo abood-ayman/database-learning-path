@@ -73,6 +73,7 @@
   </details>
 </div>
 
+<div id="engine-msg"></div>
 <div class="panel">
   <label for="challenge"><strong>Challenge:</strong></label>
   <select id="challenge">
@@ -82,6 +83,7 @@
   <textarea id="sql" spellcheck="false">SELECT * FROM sites ORDER BY id;</textarea>
   <div style="margin-top:10px">
     <button class="primary" id="run">Run (Ctrl+Enter)</button>
+    <button id="stop" hidden style="border-color:#cf222e;color:#cf222e">Stop</button>
     <button id="check">Check my answer</button>
     <button id="reset">Reset data</button>
     <span id="challenge-status"></span>
@@ -117,7 +119,6 @@
 
 </main>
 
-<script src="https://cdn.jsdelivr.net/npm/sql.js@1.13.0/dist/sql-wasm.js"></script>
 <script src="learn.js"></script>
 <script>
 (function () {
@@ -125,7 +126,7 @@
 
   /* ---- challenges: expected outputs verified in SQLite on Nov 29, 2026 ---- */
   var CHALLENGES = [
-    { id: 'c0-1', level: 0, title: 'L0-1: All the sites',
+    { id: 'c0-1', colnames: ["id", "name", "city", "opened_date"], level: 0, title: 'L0-1: All the sites',
       prompt: 'Show every column of every row in sites, ordered by id.',
       hint: 'SELECT * means every column; ORDER BY id sorts the rows.',
       hint2: 'You need two clauses only: SELECT ... FROM and ORDER BY.',
@@ -142,7 +143,7 @@
           [4, 'West Depot', 'Port Said', '2025-09-10']
         ]
       } },
-    { id: 'c0-2', level: 0, title: 'L0-2: Only Suez',
+    { id: 'c0-2', colnames: ["name", "city"], level: 0, title: 'L0-2: Only Suez',
       prompt: 'Show just the name and city of the sites in Suez (two columns, in any order).',
       hint: 'Filter with WHERE city = \'Suez\' - text values need single quotes.',
       hint2: 'The column list goes after SELECT; the filter is WHERE city = \'Suez\'.',
@@ -157,7 +158,7 @@
           ['South Terminal', 'Suez']
         ]
       } },
-    { id: 'c0-3', level: 0, title: 'L0-3: Count the reports',
+    { id: 'c0-3', colnames: ["COUNT(*)"], level: 0, title: 'L0-3: Count the reports',
       prompt: 'How many rows are in daily_reports? (One number.)',
       hint: 'COUNT(*) counts rows.',
       hint2: 'One aggregate over the whole table.',
@@ -166,7 +167,7 @@
       starter: 'SELECT COUNT(*) FROM daily_reports;',
       ordered: true,
       expected: { cols: 1, rows: [[25]] } },
-    { id: 'c1-1', level: 1, title: 'L1-1: Who works at site 1?',
+    { id: 'c1-1', colnames: ["name", "role"], level: 1, title: 'L1-1: Who works at site 1?',
       prompt: 'Show the name and role of workers whose site_id is 1, ordered by name A to Z.',
       hint: 'Two clauses: WHERE for the filter, ORDER BY for the sort.',
       hint2: 'WHERE site_id = 1 keeps the site; ORDER BY name sorts.',
@@ -182,7 +183,7 @@
           ['Sara Adel', 'inspector']
         ]
       } },
-    { id: 'c1-2', level: 1, title: 'L1-2: The roles',
+    { id: 'c1-2', colnames: ["role"], level: 1, title: 'L1-2: The roles',
       prompt: 'List each different role once, sorted A to Z.',
       hint: 'SELECT DISTINCT role removes duplicate roles.',
       hint2: 'DISTINCT goes right after SELECT.',
@@ -191,7 +192,7 @@
       starter: 'SELECT DISTINCT role FROM workers ORDER BY role;',
       ordered: true,
       expected: { cols: 1, rows: [['clerk'], ['inspector'], ['welder']] } },
-    { id: 'c1-3', level: 1, title: 'L1-3: Busy days at site 2',
+    { id: 'c1-3', colnames: ["report_date", "units"], level: 1, title: 'L1-3: Busy days at site 2',
       prompt: 'Show report_date and units for site 2 reports with 15 units or more, busiest first.',
       hint: 'Combine conditions with AND; DESC sorts biggest first.',
       hint2: 'Both conditions in one WHERE with AND, then ORDER BY units DESC.',
@@ -206,7 +207,7 @@
           ['2025-10-10', 20], ['2025-10-07', 19], ['2025-10-02', 18]
         ]
       } },
-    { id: 'c1-4', level: 1, title: 'L1-4: No empty notes',
+    { id: 'c1-4', colnames: ["report_date", "note"], level: 1, title: 'L1-4: No empty notes',
       prompt: "Show report_date and note for reports with id 1 to 6, ordered by id, but show '(no note)' wherever notes is empty. (Hint: COALESCE.)",
       hint: 'COALESCE(notes, \'(no note)\') shows a stand-in when notes is NULL.',
       hint2: 'Wrap the notes column: COALESCE(notes, \'(no note)\') and give it an alias.',
@@ -221,7 +222,7 @@
           ['2025-10-01', '(no note)'], ['2025-10-02', 'normal day'], ['2025-10-01', 'late start']
         ]
       } },
-    { id: 'c1-5', level: 1, title: 'L1-5: Add a site',
+    { id: 'c1-5', colnames: ["COUNT(*)"], level: 1, title: 'L1-5: Add a site',
       prompt: "INSERT a new site: id 5, any name you like, city 'Cairo', any opened_date. The checker counts the sites.",
       hint: 'INSERT INTO sites (id, name, city, opened_date) VALUES (...); the checker then counts 5 sites.',
       hint2: 'One INSERT with the four columns in table order.',
@@ -230,7 +231,7 @@
       starter: "INSERT INTO sites (id, name, city, opened_date) VALUES (5, 'My New Site', 'Cairo', '2025-11-01');",
       script: true,
       validate: { sql: 'SELECT COUNT(*) FROM sites;', cols: 1, rows: [[5]] } },
-    { id: 'c2-1', level: 2, title: 'L2-1: Welders and their sites',
+    { id: 'c2-1', colnames: ["name", "site"], level: 2, title: 'L2-1: Welders and their sites',
       prompt: 'Show each welder\'s name and their site\'s name (use a JOIN), ordered by the welder\'s name A to Z.',
       hint: 'JOIN sites ON s.id = w.site_id, then WHERE w.role = \'welder\'.',
       hint2: 'FROM workers w JOIN sites s ON s.id = w.site_id, then filter role.',
@@ -245,7 +246,7 @@
           ['Laila Gamal', 'West Depot'], ['Omar Hassan', 'North Dock']
         ]
       } },
-    { id: 'c2-2', level: 2, title: 'L2-2: Reports with no weld check',
+    { id: 'c2-2', colnames: ["id", "report_date"], level: 2, title: 'L2-2: Reports with no weld check',
       prompt: 'List the id and report_date of daily reports that have NO welding record (anti-join), ordered by id.',
       hint: 'LEFT JOIN welding_records, then WHERE w.id IS NULL keeps reports with no match.',
       hint2: 'LEFT JOIN the records, then keep rows where the record id IS NULL.',
@@ -260,7 +261,7 @@
           [24, '2025-10-10'], [25, '2025-10-10']
         ]
       } },
-    { id: 'c2-3', level: 2, title: 'L2-3: Who takes SQL Basics?',
+    { id: 'c2-3', colnames: ["name"], level: 2, title: 'L2-3: Who takes SQL Basics?',
       prompt: 'Run the setup, then write the final SELECT: names of students enrolled in SQL Basics, ordered A to Z, using the junction table.',
       hint: 'Three tables, a junction table enrolls with a two-column PRIMARY KEY, then a two-JOIN query.',
       hint2: 'enrolls needs PRIMARY KEY (student_id, course_id); then join both ways through it.',
@@ -269,7 +270,7 @@
       starter: "CREATE TEMP TABLE students (id INTEGER PRIMARY KEY, name TEXT);\nCREATE TEMP TABLE courses (id INTEGER PRIMARY KEY, title TEXT);\nCREATE TEMP TABLE enrolls (student_id INTEGER, course_id INTEGER, PRIMARY KEY (student_id, course_id));\nINSERT INTO students VALUES (1,'Nour'),(2,'Ali'),(3,'Salma');\nINSERT INTO courses VALUES (1,'SQL Basics'),(2,'Excel'),(3,'Design');\nINSERT INTO enrolls VALUES (1,1),(1,2),(2,1),(3,3);\nSELECT s.name FROM enrolls e JOIN students s ON s.id = e.student_id JOIN courses c ON c.id = e.course_id WHERE c.title = 'SQL Basics' ORDER BY s.name;",
       ordered: true,
       expected: { cols: 1, rows: [['Ali'], ['Nour']] } },
-    { id: 'c3-1', level: 3, title: 'L3-1: Units per site',
+    { id: 'c3-1', colnames: ["name", "units"], level: 3, title: 'L3-1: Units per site',
       prompt: 'Total units per site (site name + total), most units first.',
       hint: 'GROUP BY s.name with SUM(r.units).',
       hint2: 'FROM sites JOIN daily_reports, GROUP BY s.name, SUM(r.units).',
@@ -283,7 +284,7 @@
           ['Canal Yard', 143], ['North Dock', 111], ['South Terminal', 68], ['West Depot', 46]
         ]
       } },
-    { id: 'c3-2', level: 3, title: 'L3-2: Busy days per site',
+    { id: 'c3-2', colnames: ["name", "busy_days", "days"], level: 3, title: 'L3-2: Busy days per site',
       prompt: 'Per site: how many reports had 15 units or more, beside the total report count. Three columns, ordered by site name.',
       hint: 'SUM(CASE WHEN r.units >= 15 THEN 1 ELSE 0 END) counts busy days inside each group.',
       hint2: 'Two aggregates side by side: SUM(CASE...) and COUNT(*).',
@@ -297,7 +298,7 @@
           ['Canal Yard', 7, 7], ['North Dock', 4, 8], ['South Terminal', 1, 6], ['West Depot', 0, 4]
         ]
       } },
-    { id: 'c3-3', level: 3, title: 'L3-3: HAVING filter',
+    { id: 'c3-3', colnames: ["name"], level: 3, title: 'L3-3: HAVING filter',
       prompt: 'List only the sites whose AVERAGE units per report is over 13, ordered by name. (Hint: HAVING.)',
       hint: 'HAVING filters groups; WHERE cannot use AVG.',
       hint2: 'Same join and group; the filter on AVG goes in HAVING.',
@@ -306,7 +307,7 @@
       starter: 'SELECT s.name FROM sites s JOIN daily_reports r ON r.site_id = s.id GROUP BY s.name HAVING AVG(r.units) > 13 ORDER BY s.name;',
       ordered: true,
       expected: { cols: 1, rows: [['Canal Yard'], ['North Dock']] } },
-    { id: 'c4-1', level: 4, title: 'L4-1: Build a guarded table',
+    { id: 'c4-1', colnames: ["COUNT(*)"], level: 4, title: 'L4-1: Build a guarded table',
       prompt: 'Create table my_courses (id INTEGER PRIMARY KEY, title TEXT NOT NULL UNIQUE, hours INTEGER CHECK (hours > 0)) and insert one valid row. The checker counts valid rows.',
       hint: 'One CREATE TABLE with PRIMARY KEY, UNIQUE and CHECK, then one INSERT.',
       hint2: 'Constraints go inside the column list: id INTEGER PRIMARY KEY, title TEXT NOT NULL UNIQUE, hours INTEGER CHECK (hours > 0).',
@@ -315,7 +316,7 @@
       starter: "CREATE TABLE my_courses (id INTEGER PRIMARY KEY, title TEXT NOT NULL UNIQUE, hours INTEGER CHECK (hours > 0));\nINSERT INTO my_courses VALUES (1, 'My Course', 10);",
       script: true,
       validate: { sql: 'SELECT COUNT(*) FROM my_courses;', cols: 1, rows: [[1]] } },
-    { id: 'c4-2', level: 4, title: 'L4-2: Make a view',
+    { id: 'c4-2', colnames: ["COUNT(*)"], level: 4, title: 'L4-2: Make a view',
       prompt: 'Create a VIEW my_site_totals that shows each site name with its total units (from sites + daily_reports). The checker reads 4 rows from it.',
       hint: 'CREATE VIEW my_site_totals AS SELECT ... GROUP BY s.name.',
       hint2: 'CREATE VIEW name AS, then the grouped join query.',
@@ -324,7 +325,7 @@
       starter: 'CREATE VIEW my_site_totals AS SELECT s.name, SUM(r.units) AS units FROM sites s JOIN daily_reports r ON r.site_id = s.id GROUP BY s.name;',
       script: true,
       validate: { sql: 'SELECT COUNT(*) FROM my_site_totals;', cols: 1, rows: [[4]] } },
-    { id: 'c4-3', level: 4, title: 'L4-3: Fire a trigger',
+    { id: 'c4-3', colnames: ["COUNT(*)"], level: 4, title: 'L4-3: Fire a trigger',
       prompt: 'Create an audit table my_audit (id INTEGER PRIMARY KEY, report_id INTEGER, old_units INTEGER, new_units INTEGER) and a trigger that logs every UPDATE of units on daily_reports into it. Then UPDATE report 1 to a new units value. The checker counts the audit rows.',
       hint: 'Audit table first, then CREATE TRIGGER ... AFTER UPDATE OF units ... BEGIN INSERT ... END; then one UPDATE.',
       hint2: 'Three statements: CREATE TABLE my_audit, CREATE TRIGGER with WHEN OLD.units <> NEW.units, then the UPDATE.',
@@ -333,7 +334,7 @@
       starter: "CREATE TABLE my_audit (id INTEGER PRIMARY KEY, report_id INTEGER, old_units INTEGER, new_units INTEGER);\nCREATE TRIGGER my_log AFTER UPDATE OF units ON daily_reports WHEN OLD.units <> NEW.units BEGIN INSERT INTO my_audit (report_id, old_units, new_units) VALUES (OLD.id, OLD.units, NEW.units); END;\nUPDATE daily_reports SET units = 99 WHERE id = 1;",
       script: true,
       validate: { sql: 'SELECT COUNT(*) FROM my_audit;', cols: 1, rows: [[1]] } },
-    { id: 'c5-1', level: 5, title: 'L5-1: Top 3 reports',
+    { id: 'c5-1', colnames: ["name", "report_date", "units"], level: 5, title: 'L5-1: Top 3 reports',
       prompt: 'Show site name, report_date and units for the 3 biggest reports overall, biggest first.',
       hint: 'ORDER BY units DESC LIMIT 3, with a join to sites for the name.',
       hint2: 'Join for the name, sort by units DESC, LIMIT 3.',
@@ -347,7 +348,7 @@
           ['Canal Yard', '2025-10-09', 23], ['Canal Yard', '2025-10-06', 22], ['Canal Yard', '2025-10-08', 21]
         ]
       } },
-    { id: 'c5-2', level: 5, title: 'L5-2: Best day per site',
+    { id: 'c5-2', colnames: ["name", "report_date", "units"], level: 5, title: 'L5-2: Best day per site',
       prompt: 'Each site\'s single best day: site name, report_date, units. One row per site, ordered by site name. (Hint: ROW_NUMBER with PARTITION BY.)',
       hint: 'ROW_NUMBER() OVER (PARTITION BY site ORDER BY units DESC), keep rn = 1.',
       hint2: 'ROW_NUMBER() OVER (PARTITION BY s.name ORDER BY r.units DESC, r.id) in a CTE, then WHERE rn = 1.',
@@ -362,7 +363,7 @@
           ['South Terminal', '2025-10-06', 15], ['West Depot', '2025-10-09', 13]
         ]
       } },
-    { id: 'c5-3', level: 5, title: 'L5-3: Running total',
+    { id: 'c5-3', colnames: ["report_date", "units", "running_total"], level: 5, title: 'L5-3: Running total',
       prompt: 'For site 1\'s first 5 reports (by date): report_date, units, and the running total of units. (Hint: SUM OVER.)',
       hint: 'SUM(units) OVER (ORDER BY report_date, id) for site 1, first 5 rows.',
       hint2: 'WHERE site_id = 1, window SUM over date order, LIMIT 5.',
@@ -377,7 +378,7 @@
           ['2025-10-06', 16, 52], ['2025-10-07', 14, 66]
         ]
       } },
-    { id: 'c6-1', level: 6, title: 'L6-1: Count the unknowns',
+    { id: 'c6-1', colnames: ["unknown_qty"], level: 6, title: 'L6-1: Count the unknowns',
       prompt: 'How many rows in supplier_feed have an unknown quantity (qty IS NULL)?',
       hint: 'WHERE qty IS NULL, then COUNT(*).',
       hint2: 'IS NULL in the WHERE of a COUNT(*).',
@@ -386,7 +387,7 @@
       starter: 'SELECT COUNT(*) AS unknown_qty FROM supplier_feed WHERE qty IS NULL;',
       ordered: false,
       expected: { cols: 1, rows: [[2]] } },
-    { id: 'c6-2', level: 6, title: 'L6-2: Find the duplicate',
+    { id: 'c6-2', colnames: ["site", "qty", "delivered_on", "copies"], level: 6, title: 'L6-2: Find the duplicate',
       prompt: 'Find the shipment that appears twice: group supplier_feed by site, qty and delivered_on, and show only groups with more than one copy (columns site, qty, delivered_on, copies).',
       hint: 'GROUP BY site, qty, delivered_on and keep groups with HAVING COUNT(*) > 1.',
       hint2: 'GROUP BY the three columns that should be unique; HAVING COUNT(*) > 1.',
@@ -398,7 +399,7 @@
         cols: 4,
         rows: [['Canal Yard', 15, '2025-10-15', 2]]
       } },
-    { id: 'c6-3', level: 6, title: 'L6-3: Clean totals in one query',
+    { id: 'c6-3', colnames: ["site", "total_qty"], level: 6, title: 'L6-3: Clean totals in one query',
       prompt: 'Total known quantity per site after removing duplicate rows and normalizing site names, biggest total first. Do it in one query: dedupe with DISTINCT in a CTE, normalize names with TRIM + REPLACE + CASE.',
       hint: 'A CTE with SELECT DISTINCT to dedupe, CASE to normalize names, then GROUP BY.',
       hint2: 'CTE: SELECT DISTINCT site, qty, delivered_on. Outer: CASE-normalized site, SUM(qty), GROUP BY 1.',
@@ -412,7 +413,7 @@
           ['South Terminal', 57], ['North Dock', 56], ['Canal Yard', 54], ['West Depot', 26]
         ]
       } },
-    { id: 'c7-1', level: 7, title: 'L7-1: Add the right index',
+    { id: 'c7-1', colnames: ["COUNT(*)"], level: 7, title: 'L7-1: Add the right index',
       prompt: 'Create an index named idx_readings_machine_ts on readings(machine_id, ts) so the machine+date filter becomes a SEARCH.',
       hint: 'CREATE INDEX idx_readings_machine_ts ON readings(machine_id, ts) - column order matters.',
       hint2: 'Column order in the index must match the filter: machine_id first, then ts.',
@@ -421,7 +422,7 @@
       script: true,
       starter: 'CREATE INDEX idx_readings_machine_ts ON readings(machine_id, ts);',
       validate: { sql: "SELECT COUNT(*) FROM sqlite_master WHERE type='index' AND name='idx_readings_machine_ts';", cols: 1, rows: [[1]] } },
-    { id: 'c7-2', level: 7, title: 'L7-2: Longest streak',
+    { id: 'c7-2', colnames: ["streak_start", "streak_end", "days"], level: 7, title: 'L7-2: Longest streak',
       prompt: 'Site 1\'s longest consecutive-day reporting streak: show streak_start, streak_end, days. (Hint: the date-minus-row_number trick.)',
       hint: 'date(report_date, \'-\' || ROW_NUMBER() || \' days\') stays constant inside one streak.',
       hint2: 'In a CTE, add date(report_date, \'-\' || ROW_NUMBER() OVER (PARTITION BY site_id ORDER BY report_date) || \' days\') AS grp.',
@@ -430,7 +431,7 @@
       starter: 'WITH d AS (SELECT site_id, report_date, date(report_date, \'-\' || (ROW_NUMBER() OVER (PARTITION BY site_id ORDER BY report_date)) || \' days\') AS grp FROM daily_reports WHERE site_id = 1) SELECT MIN(report_date) AS streak_start, MAX(report_date) AS streak_end, COUNT(*) AS days FROM d GROUP BY grp ORDER BY days DESC LIMIT 1;',
       ordered: false,
       expected: { cols: 3, rows: [['2025-10-06', '2025-10-10', 5]] } },
-    { id: 'c7-3', level: 7, title: 'L7-3: Sessionize',
+    { id: 'c7-3', colnames: ["session_no", "started", "ended", "logins"], level: 7, title: 'L7-3: Sessionize',
       prompt: 'Split mariam\'s logins into sessions with the 30-minute gap rule: show session_no, started, ended, logins, ordered by session_no.',
       hint: 'LAG for the gap, CASE for new-session flags, running SUM for session numbers.',
       hint2: 'CTE 1: LAG gap in seconds with strftime(\'%s\',...), CASE >1800. CTE 2: running SUM of the flag.',
@@ -445,7 +446,7 @@
           [1, '2025-10-06 11:10:00', '2025-10-06 11:25:00', 2]
         ]
       } },
-    { id: 'c8-1', level: 8, title: 'L8-1: Monthly rollup',
+    { id: 'c8-1', colnames: ["month", "total_units"], level: 8, title: 'L8-1: Monthly rollup',
       prompt: 'Total units per calendar month from daily_reports, one row per month (columns month, total_units). Use strftime for the month key.',
       hint: 'strftime(\'%Y-%m\', report_date) makes the month key; GROUP BY it.',
       hint2: 'strftime(\'%Y-%m\', report_date) AS month, SUM(units), GROUP BY month.',
@@ -454,7 +455,7 @@
       starter: "SELECT strftime('%Y-%m', report_date) AS month, SUM(units) AS total_units FROM daily_reports GROUP BY month ORDER BY month;",
       ordered: false,
       expected: { cols: 2, rows: [['2025-10', 368]] } },
-    { id: 'c8-2', level: 8, title: 'L8-2: Labeled best days',
+    { id: 'c8-2', colnames: ["sentence"], level: 8, title: 'L8-2: Labeled best days',
       prompt: 'Each site\'s best day as one sentence: "Canal Yard moved 23 units on 2025-10-09". One row per site, ordered by site name. (Hint: ROW_NUMBER + string join.)',
       hint: 'ROW_NUMBER for each site\'s best day, then || to build the sentence.',
       hint2: 'ROW_NUMBER CTE for the best day, then name || \' moved \' || units || \' units on \' || report_date.',
@@ -471,7 +472,7 @@
           ['West Depot moved 13 units on 2025-10-09']
         ]
       } },
-    { id: 'c8-3', level: 8, title: 'L8-3: Summary with average',
+    { id: 'c8-3', colnames: ["name", "total", "avg_units"], level: 8, title: 'L8-3: Summary with average',
       prompt: 'Per-site summary: name, total units, average units rounded to 1 decimal. Ordered by total, biggest first.',
       hint: 'SUM and ROUND(AVG(...), 1) per site, ORDER BY total DESC.',
       hint2: 'GROUP BY s.name with SUM(r.units) and ROUND(AVG(r.units), 1).',
@@ -506,23 +507,132 @@
     var html = '';
     results.forEach(function (r) {
       html += '<table><tr>' + r.columns.map(function (c) { return '<th>' + esc(c) + '</th>'; }).join('') + '</tr>';
-      r.values.forEach(function (row) {
+      r.values.slice(0, 500).forEach(function (row) {
         html += '<tr>' + row.map(function (v) { return '<td>' + (v === null ? '<em>NULL</em>' : esc(v)) + '</td>'; }).join('') + '</tr>';
       });
-      html += '</table><p class="note">' + r.values.length + ' row(s)</p>';
+      html += '</table><p class="note">' + r.values.length + ' row(s)' + (r.values.length > 500 ? ' (showing the first 500)' : '') + '</p>';
     });
     out.innerHTML = html;
   }
 
-  function runSql(code) {
-    /* returns {results:[{columns,values}...], error:null|string} - every statement is executed */
-    var results = [];
-    try {
-      results = db.exec(code);
-      return { results: results, error: null };
-    } catch (e) {
-      return { results: results, error: String(e) };
+  /* ---- SQL engine: sql.js runs in a Web Worker so a runaway query can be stopped ---- */
+  function workerMain() {
+    var SQLLib = null, db = null;
+    var BASES = ['https://cdn.jsdelivr.net/npm/sql.js@1.13.0/dist/', 'https://unpkg.com/sql.js@1.13.0/dist/'];
+    function tryBase(i) {
+      if (i >= BASES.length) return Promise.reject(new Error('could not download the SQL engine from any source'));
+      var base = BASES[i];
+      try { importScripts(base + 'sql-wasm.js'); } catch (e) { return tryBase(i + 1); }
+      return initSqlJs({ locateFile: function (f) { return base + f; } }).then(
+        function (L) { SQLLib = L; },
+        function () { return tryBase(i + 1); });
     }
+    onmessage = function (e) {
+      var m = e.data;
+      if (m.op === 'boot') {
+        tryBase(0).then(function () { postMessage({ id: m.id, ok: true }); },
+                        function (err) { postMessage({ id: m.id, ok: false, error: String(err) }); });
+      } else if (m.op === 'reset') {
+        try { if (db) db.close(); db = new SQLLib.Database(); db.exec(m.seed); postMessage({ id: m.id, ok: true }); }
+        catch (err) { postMessage({ id: m.id, ok: false, error: String(err) }); }
+      } else if (m.op === 'exec') {
+        try { postMessage({ id: m.id, ok: true, results: db.exec(m.code) }); }
+        catch (err) { postMessage({ id: m.id, ok: true, results: [], error: String(err) }); }
+      }
+    };
+  }
+
+  var worker = null, pending = {}, seq = 0, ready = null, seedText = null;
+  var RUN_LIMIT_MS = 8000;
+  var stopBtn = document.getElementById('stop');
+  var engineMsg = document.getElementById('engine-msg');
+
+  function startWorker() {
+    var blob = new Blob(['(' + workerMain.toString() + ')()'], { type: 'text/javascript' });
+    worker = new Worker(URL.createObjectURL(blob));
+    worker.onmessage = function (e) {
+      var p = pending[e.data.id];
+      if (p) { delete pending[e.data.id]; p(e.data); }
+    };
+    worker.onerror = function () {};
+  }
+
+  function call(msg) {
+    return new Promise(function (res) {
+      var id = ++seq; msg.id = id; pending[id] = res; worker.postMessage(msg);
+    });
+  }
+
+  function showEngineError(why) {
+    engineMsg.innerHTML = '<div class="panel" style="border-color:#cf222e"><p class="err" style="margin-top:0">' +
+      'The SQL engine failed to load (' + esc(why) + ').</p><p>It needs an internet connection the first time. ' +
+      'Check your connection, then <button type="button" onclick="location.reload()">reload the page</button>. ' +
+      'Your saved progress is not affected.</p></div>';
+  }
+
+  function bootEngine() {
+    ready = new Promise(function (resolve) {
+      startWorker();
+      var t = setTimeout(function () { resolve({ ok: false, error: 'timed out after 40 seconds' }); }, 40000);
+      call({ op: 'boot' }).then(function (m) {
+        if (!m.ok) { clearTimeout(t); return resolve(m); }
+        var seedP = seedText !== null ? Promise.resolve(seedText) :
+          fetch('seed.sql').then(function (r) { if (!r.ok) throw new Error('seed.sql missing'); return r.text(); });
+        return seedP.then(function (seed) { seedText = seed; return call({ op: 'reset', seed: seed }); })
+          .then(function (m2) { clearTimeout(t); resolve(m2); })
+          .catch(function (e) { clearTimeout(t); resolve({ ok: false, error: String(e) }); });
+      });
+    }).then(function (m) {
+      if (m.ok) engineMsg.innerHTML = ''; else showEngineError(m.error);
+      return m;
+    });
+  }
+
+  function restartEngine() {
+    try { worker.terminate(); } catch (e) {}
+    Object.keys(pending).forEach(function (id) { var p = pending[id]; delete pending[id]; p({ ok: false, stopped: true }); });
+    bootEngine();
+    return ready;
+  }
+
+  function runSql(code) {
+    /* resolves {results, error, stopped?}; every statement is executed */
+    return ready.then(function (b) {
+      if (!b.ok) return { results: [], error: 'The SQL engine is not available - see the red message above.' };
+      stopBtn.hidden = false;
+      var timedOut = false;
+      var timer = setTimeout(function () { timedOut = true; restartEngine(); }, RUN_LIMIT_MS);
+      return call({ op: 'exec', code: code }).then(function (m) {
+        clearTimeout(timer);
+        stopBtn.hidden = true;
+        if (m.stopped) return { results: [], error: null, stopped: timedOut ? 'timeout' : 'user' };
+        return { results: m.results || [], error: m.error || null };
+      });
+    });
+  }
+
+  stopBtn.addEventListener('click', function () { restartEngine(); });
+
+  function stopMsg(why) {
+    return '<p class="err">' + (why === 'timeout'
+      ? 'Stopped: that query ran longer than ' + (RUN_LIMIT_MS / 1000) + ' seconds. Usually this is a recursive CTE with no end condition or a join with no ON clause.'
+      : 'Stopped.') + '</p><p class="note">The engine restarted, so the practice data was reset to its starting state.</p>';
+  }
+
+  function dialectHint(code, err) {
+    var c = String(code).replace(/'[^']*'/g, "''");
+    var tips = [];
+    if (/\bTOP\s*\(?\s*\d+/i.test(c)) tips.push('<code>SELECT TOP n</code> is SQL Server. In SQLite put <code>LIMIT n</code> at the end of the query.');
+    if (/\bISNULL\s*\(/i.test(c)) tips.push('<code>ISNULL(a, b)</code> is SQL Server. In SQLite use <code>IFNULL(a, b)</code> or <code>COALESCE(a, b)</code>.');
+    if (/\bGETDATE\s*\(/i.test(c)) tips.push('<code>GETDATE()</code> is SQL Server. In SQLite use <code>date(\'now\')</code> or <code>datetime(\'now\')</code>.');
+    if (/\bDATEADD\s*\(/i.test(c)) tips.push('<code>DATEADD</code> is SQL Server. In SQLite use <code>date(\'now\', \'+7 days\')</code>.');
+    if (/\bDATEDIFF\s*\(/i.test(c)) tips.push('<code>DATEDIFF</code> is SQL Server. In SQLite use <code>julianday(a) - julianday(b)</code> for days.');
+    if (/\bLEN\s*\(/i.test(c)) tips.push('<code>LEN()</code> is SQL Server. In SQLite use <code>LENGTH()</code>.');
+    if (/\bCONVERT\s*\(/i.test(c)) tips.push('<code>CONVERT()</code> is SQL Server. In SQLite use <code>CAST(x AS type)</code>.');
+    if (/\[[A-Za-z_][A-Za-z_ ]*\]/.test(c) && /no such column|syntax error/i.test(err)) tips.push('Square brackets around names are SQL Server. In SQLite use plain names or "double quotes".');
+    if (!tips.length) return '';
+    return '<p class="hint-box"><strong>This looks like SQL Server (T-SQL).</strong> The playground runs SQLite, so these differ:<br>' +
+      tips.join('<br>') + '<br>See <a href="level-8.html">Level 8 - Dialects</a> for the full translation table.</p>';
   }
 
   function norm(v) { return v === null ? 'NULL' : String(v); }
@@ -565,13 +675,16 @@
     document.getElementById('challenge-help').hidden = true;
   }
 
+  function showRun(r, code) {
+    if (r.stopped) { out.innerHTML = stopMsg(r.stopped); return; }
+    if (r.error) { out.innerHTML = '<p class="err">' + esc(r.error) + '</p>' + dialectHint(code, r.error); return; }
+    renderResults(r.results, []);
+  }
+
   document.getElementById('run').addEventListener('click', function () {
-    var r = runSql(sqlEl.value);
-    if (r.error) {
-      out.innerHTML = '<p class="err">' + esc(r.error) + '</p>';
-    } else {
-      renderResults(r.results, []);
-    }
+    var code = sqlEl.value;
+    if (!code.trim()) { out.innerHTML = '<p class="note">Type a query first, then press Run.</p>'; return; }
+    runSql(code).then(function (r) { showRun(r, code); });
   });
 
   sqlEl.addEventListener('keydown', function (e) {
@@ -584,30 +697,39 @@
   document.getElementById('check').addEventListener('click', function () {
     var ch = currentChallenge();
     if (!ch) { statusEl.innerHTML = ' <span class="note">Pick a challenge first.</span>'; return; }
-    var r = runSql(sqlEl.value);
-    if (r.error) {
-      out.innerHTML = '<p class="err">' + esc(r.error) + '</p>';
-      statusEl.innerHTML = ' <span class="status-bad">✗ SQL error - read the message, it names the line.</span>';
-      return;
-    }
-    renderResults(r.results, []);
-    var ok;
-    if (ch.script) {
-      var v = runSql(ch.validate.sql);
-      ok = !v.error && v.results.length && rowsMatch(ch.validate.rows, v.results[0].values, true);
-    } else {
-      var last = r.results.length ? r.results[r.results.length - 1] : null;
-      ok = !!last && last.columns.length === ch.expected.cols && rowsMatch(ch.expected.rows, last.values, ch.ordered);
-    }
-    if (ok) {
-      if (window.DBLP) DBLP.save('chal:' + ch.id, '1');
-      statusEl.innerHTML = ' <span class="status-ok">✓ Correct - saved.</span>';
-      hideChallengeHelp();
-      paintChallengeStatus(ch);
-    } else {
-      statusEl.innerHTML = ' <span class="status-bad">✗ Not yet - see the hint and the expected result below.</span>';
-      showChallengeHelp(ch, diagnose(ch, r));
-    }
+    var code = sqlEl.value;
+    if (!code.trim()) { statusEl.innerHTML = ' <span class="status-bad">Type a query first.</span>'; return; }
+    runSql(code).then(function (r) {
+      if (r.stopped) { out.innerHTML = stopMsg(r.stopped); statusEl.innerHTML = ''; return; }
+      if (r.error) {
+        out.innerHTML = '<p class="err">' + esc(r.error) + '</p>' + dialectHint(code, r.error);
+        statusEl.innerHTML = ' <span class="status-bad">✗ SQL error - read the message, it names the problem.</span>';
+        return;
+      }
+      renderResults(r.results, []);
+      var okP;
+      if (ch.script) {
+        okP = runSql(ch.validate.sql).then(function (v) {
+          return !v.error && v.results.length > 0 && rowsMatch(ch.validate.rows, v.results[0].values, true);
+        });
+      } else {
+        var last = r.results.length ? r.results[r.results.length - 1] : null;
+        okP = Promise.resolve(!!last && last.columns.length === ch.expected.cols && rowsMatch(ch.expected.rows, last.values, ch.ordered));
+      }
+      okP.then(function (ok) {
+        if (ok) {
+          if (window.DBLP) DBLP.save('chal:' + ch.id, '1');
+          statusEl.innerHTML = ' <span class="status-ok">✓ Correct - saved.</span>';
+          hideChallengeHelp();
+          paintChallengeStatus(ch);
+        } else {
+          diagnose(ch, r).then(function (d) {
+            statusEl.innerHTML = ' <span class="status-bad">✗ Not yet - see the hint and the expected result below.</span>';
+            showChallengeHelp(ch, d);
+          });
+        }
+      });
+    });
   });
 
   var helpEl = document.getElementById('challenge-help');
@@ -621,7 +743,7 @@
       ? 'The checker runs <code>' + esc(ch.validate.sql) + '</code> and expects:'
       : 'Expected result (' + exp.rows.length + ' row' + (exp.rows.length === 1 ? '' : 's') + '):';
     var html = '<p class="note">' + label + '</p><table><tr>';
-    for (var c = 0; c < exp.cols; c++) html += '<th>col ' + (c + 1) + '</th>';
+    for (var c = 0; c < exp.cols; c++) html += '<th>' + esc(ch.colnames && ch.colnames[c] ? ch.colnames[c] : 'col ' + (c + 1)) + '</th>';
     html += '</tr>';
     exp.rows.forEach(function (row) {
       html += '<tr>' + row.map(function (v) { return '<td>' + (v === null ? '<em>NULL</em>' : esc(v)) + '</td>'; }).join('') + '</tr>';
@@ -661,21 +783,24 @@
 
   function diagnose(ch, r) {
     if (ch.script) {
-      var v = runSql(ch.validate.sql);
-      if (v.error) return 'The checker query failed. The object it expects is missing or has a different name - check the exact name in the prompt.';
-      var got = v.results.length && v.results[0].values.length;
-      if (!got) return 'The checker ran but found nothing. Did your statements actually create or change what the prompt asks?';
-      return 'The checker ran but got ' + v.results[0].values.length + ' row(s), expected ' + ch.validate.rows.length + '. Re-read what the checker counts.';
+      return runSql(ch.validate.sql).then(function (v) {
+        if (v.error) return 'The checker query failed. The object it expects is missing or has a different name - check the exact name in the prompt.';
+        var got = v.results.length && v.results[0].values.length;
+        if (!got) return 'The checker ran but found nothing. Did your statements actually create or change what the prompt asks?';
+        return 'The checker ran but got ' + v.results[0].values.length + ' row(s), expected ' + ch.validate.rows.length + '. Re-read what the checker counts.';
+      });
     }
     var last = r.results.length ? r.results[r.results.length - 1] : null;
-    if (!last) return 'Your SQL returned no result set. The last statement must be the SELECT the prompt asks for.';
-    if (last.columns.length !== ch.expected.cols)
-      return 'Wrong columns: yours returns ' + last.columns.length + ', expected ' + ch.expected.cols + '. Check the exact columns the prompt asks for.';
-    if (last.values.length !== ch.expected.rows.length)
-      return 'Row count differs: yours returns ' + last.values.length + ', expected ' + ch.expected.rows.length + '. Re-check the filter or grouping.';
-    if (ch.ordered && rowsMatch(ch.expected.rows, last.values, false))
-      return 'You have exactly the right rows, but in the wrong order - check ORDER BY.';
-    return 'Same shape, different values - compare your result with the expected table cell by cell.';
+    var msg;
+    if (!last) msg = 'Your SQL returned no result set. The last statement must be the SELECT the prompt asks for.';
+    else if (last.columns.length !== ch.expected.cols)
+      msg = 'Wrong columns: yours returns ' + last.columns.length + ', expected ' + ch.expected.cols + '. Check the exact columns the prompt asks for.';
+    else if (last.values.length !== ch.expected.rows.length)
+      msg = 'Row count differs: yours returns ' + last.values.length + ', expected ' + ch.expected.rows.length + '. Re-check the filter or grouping.';
+    else if (ch.ordered && rowsMatch(ch.expected.rows, last.values, false))
+      msg = 'You have exactly the right rows, but in the wrong order - check ORDER BY.';
+    else msg = 'Same shape, different values - compare your result with the expected table cell by cell.';
+    return Promise.resolve(msg);
   }
 
   revealBtn.addEventListener('click', function () {
@@ -690,14 +815,20 @@
   sel.addEventListener('change', refreshChallengeUI);
 
   function loadSeed(announce) {
-    fetch('seed.sql').then(function (r) {
-      if (!r.ok) throw new Error('seed.sql missing');
-      return r.text();
-    }).then(function (seed) {
-      if (db) db.close();
-      db = new SQL.Database();
-      db.exec(seed);
-      if (announce) out.innerHTML = '<p class="note">Data reset. ' + db.exec('SELECT COUNT(*) AS n FROM daily_reports;')[0].values[0][0] + ' daily reports loaded.</p>';
+    ready.then(function (b) {
+      if (!b.ok) return;
+      return fetch('seed.sql').then(function (r) {
+        if (!r.ok) throw new Error('seed.sql missing');
+        return r.text();
+      }).then(function (seed) {
+        seedText = seed;
+        return call({ op: 'reset', seed: seed });
+      }).then(function (m) {
+        if (!m.ok) throw new Error(m.error);
+        if (announce) return call({ op: 'exec', code: 'SELECT COUNT(*) AS n FROM daily_reports;' }).then(function (q) {
+          out.innerHTML = '<p class="note">Data reset. ' + q.results[0].values[0][0] + ' daily reports loaded.</p>';
+        });
+      });
     }).catch(function (e) {
       out.innerHTML = '<p class="err">Could not load the practice data: ' + esc(e) + '</p>';
     });
@@ -712,25 +843,18 @@
     });
   }
 
-  initSqlJs({
-    locateFile: function (f) { return 'https://cdn.jsdelivr.net/npm/sql.js@1.13.0/dist/' + f; }
-  }).then(function (SQLLib) {
-    window.SQL = SQLLib;
-    buildChallengeMenu();
-    if (location.hash) {
-      var hid = location.hash.slice(1);
-      for (var hi = 0; hi < CHALLENGES.length; hi++) {
-        if (CHALLENGES[hi].id === hid) {
-          sel.value = hid;
-          sel.dispatchEvent(new Event('change'));
-          break;
-        }
+  buildChallengeMenu();
+  if (location.hash) {
+    var hid = location.hash.slice(1);
+    for (var hi = 0; hi < CHALLENGES.length; hi++) {
+      if (CHALLENGES[hi].id === hid) {
+        sel.value = hid;
+        sel.dispatchEvent(new Event('change'));
+        break;
       }
     }
-    loadSeed(true);
-  }).catch(function (e) {
-    out.innerHTML = '<p class="err">Could not load the SQL engine (needs internet the first time): ' + esc(e) + '</p>';
-  });
+  }
+  bootEngine();
 })();
 </script>
 </body>
