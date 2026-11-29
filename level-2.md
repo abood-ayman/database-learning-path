@@ -304,46 +304,46 @@ Auto-checked challenges for this level, with hints and a solved counter: [Level 
 <p class="mcq-why" hidden>LEFT JOIN never drops a left-side row; missing right-side columns come back as NULL.</p>
 </div>
 
-<div class="mcq" data-key="l2q2" data-answer="c">
+<div class="mcq" data-key="l2q2" data-answer="a">
 <p class="mcq-q">2. The clean way to find reports with NO welding record is...</p>
-<button class="mcq-opt" data-opt="a">INNER JOIN then WHERE weld_id = NULL</button>
-<button class="mcq-opt" data-opt="b">WHERE report_id NOT IN (SELECT id FROM welding_records)</button>
-<button class="mcq-opt" data-opt="c">LEFT JOIN welding_records then WHERE w.id IS NULL</button>
+<button class="mcq-opt" data-opt="a">LEFT JOIN welding_records then WHERE w.id IS NULL</button>
+<button class="mcq-opt" data-opt="b">INNER JOIN then WHERE weld_id = NULL</button>
+<button class="mcq-opt" data-opt="c">WHERE report_id NOT IN (SELECT id FROM welding_records)</button>
 <button class="mcq-opt" data-opt="d">COUNT the welding_records table</button>
 <p class="mcq-why" hidden>The anti-join: LEFT JOIN + IS NULL. (= NULL never matches anything, and NOT IN breaks if the subquery contains a NULL — exercise 27 shows it.)</p>
 </div>
 
-<div class="mcq" data-key="l2q3" data-answer="a">
+<div class="mcq" data-key="l2q3" data-answer="b">
 <p class="mcq-q">3. UNION (without ALL) between two SELECTs...</p>
-<button class="mcq-opt" data-opt="a">stacks the results and removes duplicate rows</button>
-<button class="mcq-opt" data-opt="b">stacks the results and keeps duplicates</button>
+<button class="mcq-opt" data-opt="a">stacks the results and keeps duplicates</button>
+<button class="mcq-opt" data-opt="b">stacks the results and removes duplicate rows</button>
 <button class="mcq-opt" data-opt="c">keeps only rows appearing in both</button>
 <button class="mcq-opt" data-opt="d">joins the two tables on their keys</button>
 <p class="mcq-why" hidden>UNION dedupes; UNION ALL keeps everything and is faster; INTERSECT is "in both".</p>
 </div>
 
-<div class="mcq" data-key="l2q4" data-answer="b">
+<div class="mcq" data-key="l2q4" data-answer="d">
 <p class="mcq-q">4. Students take many courses and courses have many students. The link lives in...</p>
 <button class="mcq-opt" data-opt="a">a column on students listing course ids</button>
-<button class="mcq-opt" data-opt="b">a junction table with one row per (student, course) pair</button>
-<button class="mcq-opt" data-opt="c">a column on courses with the main student</button>
-<button class="mcq-opt" data-opt="d">a text field with comma-separated names</button>
+<button class="mcq-opt" data-opt="b">a column on courses with the main student</button>
+<button class="mcq-opt" data-opt="c">a text field with comma-separated names</button>
+<button class="mcq-opt" data-opt="d">a junction table with one row per (student, course) pair</button>
 <p class="mcq-why" hidden>Many-to-many needs a third table. A list stuffed in one cell cannot be joined or checked (exercise 26 shows why that is a trap).</p>
 </div>
 
-<div class="mcq" data-key="l2q5" data-answer="c">
+<div class="mcq" data-key="l2q5" data-answer="d">
 <p class="mcq-q">5. After joining sites to reports AND workers, SUM(units) doubled. Why?</p>
 <button class="mcq-opt" data-opt="a">SQLite summed wrong</button>
 <button class="mcq-opt" data-opt="b">The units column has duplicates in storage</button>
-<button class="mcq-opt" data-opt="c">Each report row repeated once per worker, so the sum counted reports multiple times</button>
-<button class="mcq-opt" data-opt="d">GROUP BY grouped wrongly</button>
+<button class="mcq-opt" data-opt="c">GROUP BY grouped wrongly</button>
+<button class="mcq-opt" data-opt="d">Each report row repeated once per worker, so the sum counted reports multiple times</button>
 <p class="mcq-why" hidden>Fan-out: two one-to-many joins multiply rows. Fix: aggregate each side first, then join the small results.</p>
 </div>
 
-<div class="mcq" data-key="l2q6" data-answer="a">
+<div class="mcq" data-key="l2q6" data-answer="b">
 <p class="mcq-q">6. In ON vs WHERE for a LEFT JOIN: a filter on the right table placed in WHERE...</p>
-<button class="mcq-opt" data-opt="a">can silently drop the unmatched rows, acting like an INNER JOIN</button>
-<button class="mcq-opt" data-opt="b">is always identical to placing it in ON</button>
+<button class="mcq-opt" data-opt="a">is always identical to placing it in ON</button>
+<button class="mcq-opt" data-opt="b">can silently drop the unmatched rows, acting like an INNER JOIN</button>
 <button class="mcq-opt" data-opt="c">is a syntax error</button>
 <button class="mcq-opt" data-opt="d">makes the query slower but identical</button>
 <p class="mcq-why" hidden>WHERE runs after the join, so it throws away the NULL rows the LEFT JOIN kept. Filters that should keep unmatched rows belong in ON. Exercise 45 proves it with output.</p>
