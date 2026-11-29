@@ -153,6 +153,10 @@ A pivot is conditional aggregation where each CASE is one column. (Deep dive: ex
 12. [`67_subtotals_grand_total.sql`](https://github.com/abood-ayman/sql-practice/blob/main/exercises/67_subtotals_grand_total.sql) — subtotals and grand totals.
 13. [`69_weighted_average.sql`](https://github.com/abood-ayman/sql-practice/blob/main/exercises/69_weighted_average.sql) — the weighted average.
 
+## Practice challenges
+
+Auto-checked challenges for this level, with hints and a solved counter: [Level 3 in the problem bank](bank.html#level=3). Or browse [all challenges](bank.html).
+
 ## Quiz
 
 <div class="mcq" data-key="l3q1" data-answer="c">
