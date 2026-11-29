@@ -226,6 +226,7 @@ Challenges **c7-1** to **c7-3** in the [playground](playground.html) check you a
 <button class="mcq-opt" data-opt="b">SEARCH</button>
 <button class="mcq-opt" data-opt="c">COVERING</button>
 <button class="mcq-opt" data-opt="d">USING</button>
+<p class="mcq-why" hidden>SCAN reads the whole structure. SEARCH uses an index to jump directly to matching rows.</p>
 </div>
 <div class="mcq" data-key="l7q2" data-answer="c">
 <p class="mcq-q">2. An index on (machine_id, ts) can be SEARCHED by a query filtering on...</p>
@@ -233,6 +234,7 @@ Challenges **c7-1** to **c7-3** in the [playground](playground.html) check you a
 <button class="mcq-opt" data-opt="b">date(ts)</button>
 <button class="mcq-opt" data-opt="c">machine_id alone, or machine_id + ts together</button>
 <button class="mcq-opt" data-opt="d">rpm</button>
+<p class="mcq-why" hidden>The index is sorted by machine_id first. Searching by ts alone is like finding a first name in a phone book sorted by last name: you must read everything.</p>
 </div>
 <div class="mcq" data-key="l7q3" data-answer="b">
 <p class="mcq-q">3. Why does WHERE date(ts) = '2025-10-03' ignore an index on ts?</p>
@@ -240,6 +242,7 @@ Challenges **c7-1** to **c7-3** in the [playground](playground.html) check you a
 <button class="mcq-opt" data-opt="b">SQLite must compute date(ts) for every row before comparing, so it cannot look values up in the sorted index</button>
 <button class="mcq-opt" data-opt="c">Indexes never work with dates</button>
 <button class="mcq-opt" data-opt="d">The index is dropped when the query runs</button>
+<p class="mcq-why" hidden>The index stores raw ts values in sorted order. date(ts) is a computed value that exists nowhere in the index, so every row must be computed and checked.</p>
 </div>
 <div class="mcq" data-key="l7q4" data-answer="d">
 <p class="mcq-q">4. Keyset pagination beats OFFSET for deep pages because...</p>
@@ -247,6 +250,7 @@ Challenges **c7-1** to **c7-3** in the [playground](playground.html) check you a
 <button class="mcq-opt" data-opt="b">keyset uses less memory on the client</button>
 <button class="mcq-opt" data-opt="c">OFFSET only works without indexes</button>
 <button class="mcq-opt" data-opt="d">OFFSET must count past every skipped row; keyset jumps straight to the last seen value via the index</button>
+<p class="mcq-why" hidden>OFFSET 9990 still visits all 9,990 skipped rows. The keyset WHERE clause uses the index to start exactly where the last page stopped.</p>
 </div>
 <div class="mcq" data-key="l7q5" data-answer="a">
 <p class="mcq-q">5. In the streaks query, why is date - row_number constant inside one unbroken streak?</p>
@@ -254,6 +258,7 @@ Challenges **c7-1** to **c7-3** in the [playground](playground.html) check you a
 <button class="mcq-opt" data-opt="b">SQLite caches the first date</button>
 <button class="mcq-opt" data-opt="c">ROW_NUMBER always restarts at streak boundaries</button>
 <button class="mcq-opt" data-opt="d">It is not constant; the GROUP BY fixes the errors</button>
+<p class="mcq-why" hidden>Dates advance by 1 per day and row numbers advance by 1 per row; a gap in dates breaks the lockstep and changes the difference, marking a new island.</p>
 </div>
 <div class="mcq" data-key="l7q6" data-answer="c">
 <p class="mcq-q">6. Two time windows overlap exactly when...</p>
@@ -261,6 +266,7 @@ Challenges **c7-1** to **c7-3** in the [playground](playground.html) check you a
 <button class="mcq-opt" data-opt="b">their durations add up to more than a day</button>
 <button class="mcq-opt" data-opt="c">each one starts before the other ends (a.start &lt; b.end AND b.start &lt; a.end)</button>
 <button class="mcq-opt" data-opt="d">they have the same site_id</button>
+<p class="mcq-why" hidden>If a starts before b ends, and b starts before a ends, neither can be entirely before or after the other. That single pair of comparisons covers every overlap shape.</p>
 </div>
 
 ---
