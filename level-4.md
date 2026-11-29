@@ -43,6 +43,27 @@ INSERT INTO reports_wide VALUES
 
 The result is exactly the design our seed data uses: `sites`, `workers`, `daily_reports`, `welding_records`, connected by keys. (Deep dive with before/after: `notes/database_design_basics.md`.)
 
+<figure class="diagram">
+<svg viewBox="0 0 560 190" role="img" aria-label="Normalization: one wide table with repeated site names is split into a sites table and a reports table linked by site_id" style="max-width:100%;height:auto;font-family:sans-serif;font-size:13px">
+<text x="10" y="18" font-weight="bold">One wide table (site text repeated)</text>
+<rect x="10" y="26" width="200" height="22" fill="#ffe3e3" stroke="#c0392b"/><text x="16" y="42">North Dock | zone A | 12</text>
+<rect x="10" y="52" width="200" height="22" fill="#ffe3e3" stroke="#c0392b"/><text x="16" y="68">North Dock | zone A | 9</text>
+<rect x="10" y="78" width="200" height="22" fill="#ffe3e3" stroke="#c0392b"/><text x="16" y="94">Canal Yard | zone B | 7</text>
+<text x="10" y="125" fill="#c0392b">A typo in a name = edit many rows.</text>
+<text x="235" y="68" font-size="22">&#8594;</text>
+<text x="290" y="18" font-weight="bold">sites</text>
+<rect x="290" y="26" width="110" height="22" fill="#ddf4e4" stroke="#2a7d46"/><text x="296" y="42">1 | North Dock</text>
+<rect x="290" y="52" width="110" height="22" fill="#ddf4e4" stroke="#2a7d46"/><text x="296" y="68">2 | Canal Yard</text>
+<text x="430" y="18" font-weight="bold">reports</text>
+<rect x="430" y="26" width="120" height="22" fill="#e8f0fe" stroke="#2563eb"/><text x="436" y="42">site_id 1 | 12</text>
+<rect x="430" y="52" width="120" height="22" fill="#e8f0fe" stroke="#2563eb"/><text x="436" y="68">site_id 1 | 9</text>
+<rect x="430" y="78" width="120" height="22" fill="#e8f0fe" stroke="#2563eb"/><text x="436" y="94">site_id 2 | 7</text>
+<text x="290" y="125" fill="#2a7d46">Fix a name once.</text>
+<text x="10" y="170">Illustrative rows (not the exact site data). The reports point to a site by id.</text>
+</svg>
+<figcaption>Normalization: store each fact once and point to it with a key.</figcaption>
+</figure>
+
 ## 2. Constraints — rules the database enforces forever
 
 ```sql
