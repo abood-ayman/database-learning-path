@@ -24,9 +24,9 @@ Nine levels. Each one builds on the one before and ends with a quiz and a small 
 | 5 | [Intermediate SQL](level-5.html) | subqueries, CTEs, window functions | top-N per group, running totals |
 | 6 | [Real-world data](level-6.html) | NULLs, duplicates, staged cleaning, transactions, upserts, CSV import | turning a messy feed into trustworthy totals |
 | 7 | [Performance](level-7.html) | EXPLAIN QUERY PLAN, indexes, keyset pagination, streaks/sessions/overlaps | turning a SCAN into a SEARCH |
-| 8 | Dialects and job-ready | SQL Server, PostgreSQL, interviews, portfolio | the capstone project *(in build)* |
+| 8 | [Dialects and job-ready](level-8.html) | SQLite vs PostgreSQL/MySQL/SQL Server, interviews, portfolio | translating one query into four dialects |
+| 9 | [Capstone](capstone.html) | every level in one project | your portfolio piece |
 
-Levels marked *in build* are being written now and published in order — the chain grows level by level, and each new level is checked the same way before it goes live.
 
 ## The tools
 
@@ -35,6 +35,7 @@ Levels marked *in build* are being written now and published in order — the ch
 - **[The playground](playground.html)** — run SQL in your browser on made-up practice data. No install, no account.
 - **[Free resources, verified](resources.html)** — every course and tool this path uses, with honest cost and certificate notes.
 - **[Certificates, honestly](certificates.html)** — what is actually free, what is a badge, and what to write on a CV.
+- **[Glossary](glossary.html)** — every term used in the program, in plain words.
 - **[sql-practice repo](https://github.com/abood-ayman/sql-practice)** — 70+ practice exercises, each run in SQLite with real output. The levels tell you which ones to do.
 
 ## How to use this
