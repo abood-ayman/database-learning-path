@@ -1,0 +1,49 @@
+---
+title: Home
+---
+
+# Database Learning Path
+
+A complete, free program that takes you from **"what is a database?"** to **advanced SQL and real database work** — in one connected chain, with nothing skipped.
+
+Built by **Abdullah (Abood) Ayman**, Management Information Systems student at Suez Institute, **with his AI assistant (Rafeeq)**. Abood studies the material; the assistant structures it, writes the drills with him, and checks every claim. Every SQL example on this site was **actually run in SQLite** before publishing, and all practice data is **made up**.
+
+<div id="resume-banner"></div>
+
+## The chain
+
+Nine levels. Each one builds on the one before and ends with a quiz and a small project. You do not move on by watching — you move on by doing.
+
+| | Level | You learn | You prove it by |
+| --- | --- | --- | --- |
+| 0 | [Foundations](level-0.html) | what data, tables, keys and relationships are | explaining an Excel sheet as database tables |
+| 1 | [SQL basics](level-1.html) | SELECT, WHERE, ORDER BY, INSERT/UPDATE/DELETE | building and querying your own table |
+| 2 | Many tables | JOINs, set operations, many-to-many | a two-table report *(in build)* |
+| 3 | Reports | GROUP BY, pivots, monthly reports, cohorts | a monthly report from raw rows *(in build)* |
+| 4 | Design | keys, normalization 1NF-3NF, ERDs, constraints | designing a real small database *(in build)* |
+| 5 | Intermediate SQL | subqueries, CTEs, window functions | rewriting joins as windows and back *(in build)* |
+| 6 | Real-world data | data quality, duplicates, upserts, transactions | finding the planted mistakes in a dirty table *(in build)* |
+| 7 | Speed and advanced patterns | indexes, EXPLAIN, time patterns | making a slow query fast, with proof *(in build)* |
+| 8 | Dialects and job-ready | SQL Server, PostgreSQL, interviews, portfolio | the capstone project *(in build)* |
+
+Levels marked *in build* are being written now and published in order — the chain grows level by level, and each new level is checked the same way before it goes live.
+
+## The tools
+
+- **[The roadmap](roadmap.html)** — the full map: every level's resources, practice files and checkpoints.
+- **[My progress](progress.html)** — saved on your device, with export/import. No account needed.
+- **[The playground](playground.html)** — run SQL in your browser on made-up practice data. No install, no account.
+- **[Free resources, verified](resources.html)** — every course and tool this path uses, with honest cost and certificate notes.
+- **[Certificates, honestly](certificates.html)** — what is actually free, what is a badge, and what to write on a CV.
+- **[sql-practice repo](https://github.com/abood-ayman/sql-practice)** — 70+ practice exercises, each run in SQLite with real output. The levels tell you which ones to do.
+
+## How to use this
+
+1. 30-60 minutes a day. Daily beats long weekend sessions.
+2. Always with your hands: every query you read, you also run — in the [playground](playground.html) or in SQLite.
+3. Finish the level quiz and project before the next level. The chain only works if each link holds.
+4. Stuck? Re-run the level's practice files in [sql-practice](https://github.com/abood-ayman/sql-practice) — each one shows the real output.
+5. Questions or a found mistake? Use the repo's [Discussions](https://github.com/abood-ayman/database-learning-path/discussions) or [Issues](https://github.com/abood-ayman/database-learning-path/issues) (free GitHub account).
+
+<link rel="stylesheet" href="site.css">
+<script src="learn.js"></script>
