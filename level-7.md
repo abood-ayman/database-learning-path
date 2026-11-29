@@ -1,11 +1,12 @@
 ---
-layout: default
 title: Level 7 - Performance
 ---
 
 # Level 7: Performance and Advanced Patterns
 
-**Time:** 2-3 weeks &nbsp;·&nbsp; **Prerequisite:** [Level 6](level-6.html) &nbsp;·&nbsp; <span class="lvl-status" data-level="7">not started</span>
+**Builds on:** [Level 6 - Real-world data](level-6.html)
+**Time:** about 6-8 hours total, split over days.
+**Next:** [Level 8 - Dialects and job-ready](level-8.html)
 
 A query that is correct can still be slow. This level teaches you to see *why*: how SQLite (and every other database) actually finds your rows, how indexes change that, and the advanced time patterns interviews love: streaks, sessions, and overlaps.
 
@@ -207,57 +208,59 @@ Do not add indexes "just in case": every index is a table SQLite must update on 
 
 ## Your turn
 
-<div class="checklist" data-checklist="l7">
-  <label><input type="checkbox" id="l7-done-1"> Run EXPLAIN QUERY PLAN on a readings query, add the right index, and watch SCAN become SEARCH</label>
-  <label><input type="checkbox" id="l7-done-2"> Show that a ts-only filter cannot search the (machine_id, ts) index, then fix it</label>
-  <label><input type="checkbox" id="l7-done-3"> Rewrite date(ts) = '2025-10-03' as a range and confirm the plan improves</label>
-  <label><input type="checkbox" id="l7-done-4"> Compute each site's longest reporting streak</label>
-  <label><input type="checkbox" id="l7-done-5"> Build the sessions query and the overlap query, and explain both join/group tricks out loud</label>
-</div>
+<label class="task"><input type="checkbox" class="save-check" data-key="l7-done-1"> Run EXPLAIN QUERY PLAN on a readings query, add the right index, and watch SCAN become SEARCH</label>
+
+<label class="task"><input type="checkbox" class="save-check" data-key="l7-done-2"> Show that a ts-only filter cannot search the (machine_id, ts) index, then fix it</label>
+
+<label class="task"><input type="checkbox" class="save-check" data-key="l7-done-3"> Rewrite date(ts) = '2025-10-03' as a range and confirm the plan improves</label>
+
+<label class="task"><input type="checkbox" class="save-check" data-key="l7-done-4"> Compute each site's longest reporting streak</label>
+
+<label class="task"><input type="checkbox" class="save-check" data-key="l7-done-5"> Build the sessions query and the overlap query, and explain both join/group tricks out loud</label>
 
 Challenges **c7-1** to **c7-3** in the [playground](playground.html) check you automatically.
 
-<div class="quiz" data-quiz="l7q1" data-answer="0">
-  <p class="q">1. In EXPLAIN QUERY PLAN output, the word that tells you every row will be read is...</p>
-  <label><input type="radio" name="l7q1" value="0"> SCAN</label>
-  <label><input type="radio" name="l7q1" value="1"> SEARCH</label>
-  <label><input type="radio" name="l7q1" value="2"> COVERING</label>
-  <label><input type="radio" name="l7q1" value="3"> USING</label>
+<div class="mcq" data-key="l7q1" data-answer="a">
+<p class="mcq-q">1. In EXPLAIN QUERY PLAN output, the word that tells you every row will be read is...</p>
+<button class="mcq-opt" data-opt="a">SCAN</button>
+<button class="mcq-opt" data-opt="b">SEARCH</button>
+<button class="mcq-opt" data-opt="c">COVERING</button>
+<button class="mcq-opt" data-opt="d">USING</button>
 </div>
-<div class="quiz" data-quiz="l7q2" data-answer="2">
-  <p class="q">2. An index on (machine_id, ts) can be SEARCHED by a query filtering on...</p>
-  <label><input type="radio" name="l7q2" value="0"> ts alone</label>
-  <label><input type="radio" name="l7q2" value="1"> date(ts)</label>
-  <label><input type="radio" name="l7q2" value="2"> machine_id alone, or machine_id + ts together</label>
-  <label><input type="radio" name="l7q2" value="3"> rpm</label>
+<div class="mcq" data-key="l7q2" data-answer="c">
+<p class="mcq-q">2. An index on (machine_id, ts) can be SEARCHED by a query filtering on...</p>
+<button class="mcq-opt" data-opt="a">ts alone</button>
+<button class="mcq-opt" data-opt="b">date(ts)</button>
+<button class="mcq-opt" data-opt="c">machine_id alone, or machine_id + ts together</button>
+<button class="mcq-opt" data-opt="d">rpm</button>
 </div>
-<div class="quiz" data-quiz="l7q3" data-answer="1">
-  <p class="q">3. Why does WHERE date(ts) = '2025-10-03' ignore an index on ts?</p>
-  <label><input type="radio" name="l7q3" value="0"> date() is not a real SQL function</label>
-  <label><input type="radio" name="l7q3" value="1"> SQLite must compute date(ts) for every row before comparing, so it cannot look values up in the sorted index</label>
-  <label><input type="radio" name="l7q3" value="2"> Indexes never work with dates</label>
-  <label><input type="radio" name="l7q3" value="3"> The index is dropped when the query runs</label>
+<div class="mcq" data-key="l7q3" data-answer="b">
+<p class="mcq-q">3. Why does WHERE date(ts) = '2025-10-03' ignore an index on ts?</p>
+<button class="mcq-opt" data-opt="a">date() is not a real SQL function</button>
+<button class="mcq-opt" data-opt="b">SQLite must compute date(ts) for every row before comparing, so it cannot look values up in the sorted index</button>
+<button class="mcq-opt" data-opt="c">Indexes never work with dates</button>
+<button class="mcq-opt" data-opt="d">The index is dropped when the query runs</button>
 </div>
-<div class="quiz" data-quiz="l7q4" data-answer="3">
-  <p class="q">4. Keyset pagination beats OFFSET for deep pages because...</p>
-  <label><input type="radio" name="l7q4" value="0"> OFFSET is deprecated</label>
-  <label><input type="radio" name="l7q4" value="1"> keyset uses less memory on the client</label>
-  <label><input type="radio" name="l7q4" value="2"> OFFSET only works without indexes</label>
-  <label><input type="radio" name="l7q4" value="3"> OFFSET must count past every skipped row; keyset jumps straight to the last seen value via the index</label>
+<div class="mcq" data-key="l7q4" data-answer="d">
+<p class="mcq-q">4. Keyset pagination beats OFFSET for deep pages because...</p>
+<button class="mcq-opt" data-opt="a">OFFSET is deprecated</button>
+<button class="mcq-opt" data-opt="b">keyset uses less memory on the client</button>
+<button class="mcq-opt" data-opt="c">OFFSET only works without indexes</button>
+<button class="mcq-opt" data-opt="d">OFFSET must count past every skipped row; keyset jumps straight to the last seen value via the index</button>
 </div>
-<div class="quiz" data-quiz="l7q5" data-answer="0">
-  <p class="q">5. In the streaks query, why is date - row_number constant inside one unbroken streak?</p>
-  <label><input type="radio" name="l7q5" value="0"> Consecutive dates and consecutive row numbers both advance by exactly 1 per row, so their difference stays the same</label>
-  <label><input type="radio" name="l7q5" value="1"> SQLite caches the first date</label>
-  <label><input type="radio" name="l7q5" value="2"> ROW_NUMBER always restarts at streak boundaries</label>
-  <label><input type="radio" name="l7q5" value="3"> It is not constant; the GROUP BY fixes the errors</label>
+<div class="mcq" data-key="l7q5" data-answer="a">
+<p class="mcq-q">5. In the streaks query, why is date - row_number constant inside one unbroken streak?</p>
+<button class="mcq-opt" data-opt="a">Consecutive dates and consecutive row numbers both advance by exactly 1 per row, so their difference stays the same</button>
+<button class="mcq-opt" data-opt="b">SQLite caches the first date</button>
+<button class="mcq-opt" data-opt="c">ROW_NUMBER always restarts at streak boundaries</button>
+<button class="mcq-opt" data-opt="d">It is not constant; the GROUP BY fixes the errors</button>
 </div>
-<div class="quiz" data-quiz="l7q6" data-answer="2">
-  <p class="q">6. Two time windows overlap exactly when...</p>
-  <label><input type="radio" name="l7q6" value="0"> they share at least one calendar day</label>
-  <label><input type="radio" name="l7q6" value="1"> their durations add up to more than a day</label>
-  <label><input type="radio" name="l7q6" value="2"> each one starts before the other ends (a.start &lt; b.end AND b.start &lt; a.end)</label>
-  <label><input type="radio" name="l7q6" value="3"> they have the same site_id</label>
+<div class="mcq" data-key="l7q6" data-answer="c">
+<p class="mcq-q">6. Two time windows overlap exactly when...</p>
+<button class="mcq-opt" data-opt="a">they share at least one calendar day</button>
+<button class="mcq-opt" data-opt="b">their durations add up to more than a day</button>
+<button class="mcq-opt" data-opt="c">each one starts before the other ends (a.start &lt; b.end AND b.start &lt; a.end)</button>
+<button class="mcq-opt" data-opt="d">they have the same site_id</button>
 </div>
 
 ---
@@ -271,10 +274,5 @@ Challenges **c7-1** to **c7-3** in the [playground](playground.html) check you a
 
 **Next:** [Level 8 - Dialects and Job-Ready](level-8.html)
 
+<link rel="stylesheet" href="site.css">
 <script src="learn.js"></script>
-<script>
-  renderLevelStatus(7);
-  initChecklist('l7');
-  initQuizzes(['l7q1', 'l7q2', 'l7q3', 'l7q4', 'l7q5', 'l7q6']);
-  document.querySelectorAll('pre code').forEach(addCopyButton);
-</script>
