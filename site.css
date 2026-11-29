@@ -36,3 +36,6 @@ img { max-width: 100%; height: auto; }
 .tryit table { border-collapse: collapse; font-size: 13px; margin: 8px 0; }
 .tryit th, .tryit td { border: 1px solid #d0d7de; padding: 3px 8px; text-align: left; }
 .tryit .err { color: #cf222e; font-family: ui-monospace, monospace; white-space: pre-wrap; }
+
+figure.diagram { margin: 1em 0; padding: 10px; border: 1px solid #d0d7de; border-radius: 8px; background: #fff; overflow-x: auto; }
+figure.diagram figcaption { font-size: 0.9em; color: #57606a; margin-top: 6px; }
