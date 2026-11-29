@@ -109,6 +109,25 @@ id  report_date  weld_id
 
 **The anti-join** — "which reports have NO weld check?" — is a LEFT JOIN plus `IS NULL`:
 
+<figure class="diagram">
+<svg viewBox="0 0 560 250" role="img" aria-label="Anti-join diagram: report 20 has a weld check, reports 21 to 25 have none, so the LEFT JOIN gives NULL for them and the filter keeps those rows" style="max-width:100%;height:auto;font-family:sans-serif;font-size:13px">
+<text x="20" y="20" font-weight="bold">daily_reports</text><text x="330" y="20" font-weight="bold">welding_records</text>
+<rect x="20" y="30" width="110" height="26" fill="#ddf4e4" stroke="#2a7d46"/><text x="30" y="48">report 20</text>
+<rect x="20" y="66" width="110" height="26" fill="#ffe3e3" stroke="#c0392b"/><text x="30" y="84">report 21</text>
+<rect x="20" y="102" width="110" height="26" fill="#ffe3e3" stroke="#c0392b"/><text x="30" y="120">report 22</text>
+<rect x="20" y="138" width="110" height="26" fill="#ffe3e3" stroke="#c0392b"/><text x="30" y="156">report 23</text>
+<rect x="20" y="174" width="110" height="26" fill="#ffe3e3" stroke="#c0392b"/><text x="30" y="192">report 24</text>
+<rect x="20" y="210" width="110" height="26" fill="#ffe3e3" stroke="#c0392b"/><text x="30" y="228">report 25</text>
+<rect x="330" y="30" width="200" height="26" fill="#ddf4e4" stroke="#2a7d46"/><text x="340" y="48">weld check (report 20)</text>
+<line x1="130" y1="43" x2="330" y2="43" stroke="#2a7d46" stroke-width="2"/>
+<g stroke="#c0392b" stroke-dasharray="4 4"><line x1="130" y1="79" x2="250" y2="79"/><line x1="130" y1="115" x2="250" y2="115"/><line x1="130" y1="151" x2="250" y2="151"/><line x1="130" y1="187" x2="250" y2="187"/><line x1="130" y1="223" x2="250" y2="223"/></g>
+<g fill="#c0392b"><text x="256" y="83">NULL</text><text x="256" y="119">NULL</text><text x="256" y="155">NULL</text><text x="256" y="191">NULL</text><text x="256" y="227">NULL</text></g>
+<text x="310" y="120" fill="#333">WHERE w.id IS NULL</text><text x="310" y="138" fill="#333">keeps only the red rows:</text><text x="310" y="156" fill="#333">reports with no weld check.</text>
+</svg>
+<figcaption>Anti-join: green has a match, red has none (NULL on the right). Matches the output below (reports 21 to 25).</figcaption>
+</figure>
+
+
 ```sql
 SELECT r.id, r.report_date
 FROM daily_reports r LEFT JOIN welding_records w ON w.report_id = r.id
@@ -189,6 +208,22 @@ The junction table `enrolls` has one row per (student, course) pair, and its pri
 ## 5. The fan-out trap — the join that lies about totals
 
 Join two one-to-many relationships at once and rows multiply. Sites have many reports AND many workers:
+
+<figure class="diagram">
+<svg viewBox="0 0 540 230" role="img" aria-label="Fan-out diagram: one report of 20 units joined to two workers becomes two rows, so SUM gives 40 instead of 20" style="max-width:100%;height:auto;font-family:sans-serif;font-size:13px">
+<text x="10" y="20" font-weight="bold">Before the second join</text>
+<rect x="10" y="30" width="170" height="26" fill="#e8f0fe" stroke="#2563eb"/><text x="20" y="48">report A: 20 units</text>
+<text x="200" y="48">SUM = 20 (true)</text>
+<text x="10" y="95" font-weight="bold">After JOIN workers (site has 2 workers)</text>
+<rect x="10" y="105" width="230" height="26" fill="#ffe3e3" stroke="#c0392b"/><text x="20" y="123">report A: 20 units + worker 1</text>
+<rect x="10" y="137" width="230" height="26" fill="#ffe3e3" stroke="#c0392b"/><text x="20" y="155">report A: 20 units + worker 2</text>
+<text x="260" y="135" fill="#c0392b" font-weight="bold">SUM = 40 (wrong, doubled)</text>
+<text x="10" y="200">Each report is copied once per worker. Simplified picture: the real Canal Yard</text>
+<text x="10" y="218">has 7 reports and 2 workers, so its 143 units showed as 286 (7 x 2 = 14 rows).</text>
+</svg>
+<figcaption>Fan-out: joining two one-to-many tables multiplies rows before SUM or COUNT sees them.</figcaption>
+</figure>
+
 
 ```sql
 SELECT s.name, SUM(r.units) AS units, COUNT(w.id) AS workers
