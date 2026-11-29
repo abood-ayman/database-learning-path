@@ -80,7 +80,13 @@
   <select id="challenge">
     <option value="">— free practice (no challenge) —</option>
   </select>
-  <button id="daily" type="button">Today's challenge</button> <span class="note" id="daily-note"></span>
+  <button id="daily" type="button">Today's challenge</button> <button id="interview-start" type="button">Interview mode</button> <span class="note" id="daily-note"></span>
+  <div id="interview-bar" hidden style="border:2px solid #2563eb;background:#e8f0fe;border-radius:8px;padding:8px 12px;margin:8px 0">
+    <strong id="iv-title"></strong> <span id="iv-timer" style="font-variant-numeric:tabular-nums;font-weight:bold"></span>
+    <button id="iv-next" type="button">Next question</button> <button id="iv-end" type="button">End interview</button>
+    <div id="iv-result"></div>
+    <p class="note" style="margin:4px 0 0">Practice, not a real interview. 5 random SQL questions from Levels 1-8, 20 minutes in total. Hints and the answer are still available here, but in a real interview you would not have them, so try without. Questions run on SQLite; SQL Server interviews use T-SQL (see <a href="tsql.html">T-SQL page</a>, not runnable here). Passes after a revealed answer do not count.</p>
+  </div>
   <p id="challenge-prompt"></p>
   <textarea id="sql" spellcheck="false">SELECT * FROM sites ORDER BY id;</textarea>
   <div style="margin-top:10px">
@@ -1327,6 +1333,10 @@
       'Your saved progress is not affected.</p></div>';
   }
 
+  var engineUp = false;
+  function runningMsg() {
+    return '<p class="note">' + (engineUp ? 'Running...' : 'Loading the SQL engine (it downloads once, a few seconds), then running...') + '</p>';
+  }
   function bootEngine() {
     ready = new Promise(function (resolve) {
       startWorker();
@@ -1340,6 +1350,7 @@
           .catch(function (e) { clearTimeout(t); resolve({ ok: false, error: String(e) }); });
       });
     }).then(function (m) {
+      engineUp = !!m.ok;
       if (m.ok) engineMsg.innerHTML = ''; else showEngineError(m.error);
       return m;
     });
@@ -1354,6 +1365,7 @@
 
   function runSql(code) {
     /* resolves {results, error, stopped?}; every statement is executed */
+    if (!ready) bootEngine();
     return ready.then(function (b) {
       if (!b.ok) return { results: [], error: 'The SQL engine is not available - see the red message above.' };
       stopBtn.hidden = false;
@@ -1448,7 +1460,7 @@
   document.getElementById('run').addEventListener('click', function () {
     var code = sqlEl.value;
     if (!code.trim()) { out.innerHTML = '<p class="note">Type a query first, then press Run.</p>'; return; }
-    out.innerHTML = '<p class="note">Running...</p>';
+    out.innerHTML = runningMsg();
     runSql(code).then(function (r) { showRun(r, code); });
   });
 
@@ -1465,7 +1477,7 @@
     var chId = ch.id;
     var code = sqlEl.value;
     if (!code.trim()) { statusEl.innerHTML = ' <span class="status-bad">Type a query first.</span>'; return; }
-    out.innerHTML = '<p class="note">Running...</p>';
+    out.innerHTML = runningMsg();
     hideChallengeHelp();
     resetDb().then(function () { return runSql(code); }).then(function (r) {
       if (currentChallenge() !== ch) return; /* learner switched challenge while this ran */
@@ -1492,6 +1504,7 @@
           statusEl.innerHTML = ' <span class="status-ok">✓ Correct, but you looked at the answer first, so it does not count as solved. Try the next challenge.</span>';
         } else if (ok) {
           if (window.DBLP) DBLP.save('chal:' + ch.id, '1');
+          if (window.ivHook) window.ivHook(ch.id);
           statusEl.innerHTML = ' <span class="status-ok">✓ Correct - saved.</span>';
           hideChallengeHelp();
           paintChallengeStatus(ch);
@@ -1643,8 +1656,47 @@
       }
     }
   }
+  /* ---- interview mode ---- */
+  (function () {
+    var bar = document.getElementById('interview-bar');
+    var start = document.getElementById('interview-start');
+    if (!bar || !start) return;
+    var N = 5, TOTAL = 20 * 60, list = [], pos = 0, passed = {}, left = 0, tm = null, active = false;
+    var seen = {};
+    document.getElementById('reveal').addEventListener('click', function () { seen[sel.value] = 1; });
+    var title = document.getElementById('iv-title'), timer = document.getElementById('iv-timer'), res = document.getElementById('iv-result');
+    function fmt(s) { return ('0' + Math.floor(s / 60)).slice(-2) + ':' + ('0' + (s % 60)).slice(-2); }
+    function show() {
+      title.textContent = 'Interview: question ' + (pos + 1) + ' of ' + N + '.';
+      sel.value = list[pos]; sel.dispatchEvent(new Event('change'));
+      document.getElementById('iv-next').textContent = pos === N - 1 ? 'Finish' : 'Next question';
+    }
+    function finish(why) {
+      active = false; clearInterval(tm); window.ivHook = null;
+      var n = Object.keys(passed).length;
+      res.innerHTML = '<p><strong>' + why + ' You passed ' + n + ' of ' + N + ' questions on the first try without looking at the answer.</strong> ' +
+        'Questions: ' + list.join(', ') + '. Passed: ' + (Object.keys(passed).join(', ') || 'none') + '. Review the rest in the <a href="bank.html">problem bank</a>.</p>';
+      timer.textContent = '';
+    }
+    start.addEventListener('click', function () {
+      var pool = CHALLENGES.filter(function (c) { return c.level >= 1; }).map(function (c) { return c.id; });
+      list = []; while (list.length < N && pool.length) list.push(pool.splice(Math.floor(Math.random() * pool.length), 1)[0]);
+      pos = 0; passed = {}; seen = {}; left = TOTAL; active = true; res.innerHTML = ''; bar.hidden = false;
+      window.ivHook = function (id) { if (active && list.indexOf(id) !== -1 && !seen[id]) { passed[id] = 1; } };
+      clearInterval(tm); timer.textContent = fmt(left);
+      tm = setInterval(function () { left--; timer.textContent = fmt(left); if (left <= 0) finish("Time's up."); }, 1000);
+      show();
+    });
+    document.getElementById('iv-next').addEventListener('click', function () {
+      if (!active) return;
+      if (pos >= N - 1) { finish('Done.'); return; }
+      pos++; show();
+    });
+    document.getElementById('iv-end').addEventListener('click', function () { if (active) finish('Ended.'); else bar.hidden = true; });
+    if (location.hash === '#interview') start.click();
+  })();
   bootEngine();
 })();
 </script>
 </body>
-          </html>
+                                                                </html>
