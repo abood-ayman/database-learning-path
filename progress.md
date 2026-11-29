@@ -10,6 +10,18 @@ Everything on this page is saved **on your own device** (in this browser). No ac
 
 <div id="progress-root"></div>
 
+## Streak and badges
+
+<p id="progress-streak"></p>
+
+<div id="progress-badges"></div>
+
+## Print a progress card
+
+A one-page summary made from your saved progress. Type a name if you want it on the card (the name is not saved anywhere). It is **not a certificate** and nobody verifies it.
+
+<label>Name (optional): <input type="text" id="card-name" maxlength="60"></label> <button id="progress-card-btn">Print progress card</button>
+
 ## Your copy of your progress
 
 <button id="progress-export">Export progress (JSON file)</button>
