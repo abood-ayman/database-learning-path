@@ -50,6 +50,20 @@ Honest note on timing: at 20,000 rows the difference is about half a millisecond
 
 ---
 
+<figure class="diagram">
+<svg viewBox="0 0 560 190" role="img" aria-label="Without an index the database scans every row; with an index it jumps straight to the matching rows" style="max-width:100%;height:auto;font-family:sans-serif;font-size:13px">
+<text x="10" y="18" font-weight="bold">SCAN: no index</text>
+<g fill="#ffe3e3" stroke="#c0392b"><rect x="10" y="28" width="40" height="26"/><rect x="54" y="28" width="40" height="26"/><rect x="98" y="28" width="40" height="26"/><rect x="142" y="28" width="40" height="26"/><rect x="186" y="28" width="40" height="26"/><rect x="230" y="28" width="40" height="26"/><rect x="274" y="28" width="40" height="26"/><rect x="318" y="28" width="40" height="26"/></g>
+<text x="370" y="46" fill="#c0392b">reads every row</text>
+<text x="10" y="100" font-weight="bold">SEARCH: with an index</text>
+<g fill="#f6f8fa" stroke="#888"><rect x="10" y="110" width="40" height="26"/><rect x="54" y="110" width="40" height="26"/><rect x="142" y="110" width="40" height="26"/><rect x="186" y="110" width="40" height="26"/><rect x="230" y="110" width="40" height="26"/><rect x="274" y="110" width="40" height="26"/><rect x="318" y="110" width="40" height="26"/></g>
+<rect x="98" y="110" width="40" height="26" fill="#ddf4e4" stroke="#2a7d46"/>
+<path d="M118 150 L118 138" stroke="#2a7d46" stroke-width="2"/><text x="40" y="168" fill="#2a7d46">index jumps to the matching row</text>
+<text x="370" y="128" fill="#2a7d46">reads only matches</text>
+</svg>
+<figcaption>What EXPLAIN QUERY PLAN means when it says SCAN vs SEARCH. Schematic, not measured timings.</figcaption>
+</figure>
+
 ## The leftmost prefix rule
 
 A composite index `(machine_id, ts)` is sorted by machine_id first, then ts inside each machine. So:
