@@ -98,6 +98,7 @@
       L.challenges.forEach(function (k) { ks.push('chal:' + k); ks.push('rev:' + k); });
     });
     activeDays().forEach(function (d) { ks.push('day:' + d); });
+    [1, 2, 3].forEach(function (i) { ks.push('story:1-' + i); });
     return ks;
   }
 
