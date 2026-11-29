@@ -26,7 +26,7 @@ Before writing any SQL, understand what a database actually is. After this level
 
 **A DBMS** (database management system — SQLite, SQL Server, PostgreSQL, MySQL) is the software that stores the tables and answers queries. **SQL** is the language you talk to it with.
 
-**Why not just Excel?** Excel is one person's grid. A database adds: rules that reject bad data (a report for a site that does not exist), many tables connected without copy-paste, many users at once, and questions answered in one query instead of an afternoon of filtering. Abood kept site records in Excel during his training — this program's practice data is the same kind of records, done the database way.
+**Why not just Excel?** Excel is one person's grid. A database adds: rules that reject bad data (for example a report for a site that does not exist, once the database is set up to enforce it), many tables connected without copy-paste, many users at once, and questions answered in one query instead of an afternoon of filtering. Many people (the author included) start from Excel. This program's practice data is a made-up records tracker, the kind of thing people keep in a spreadsheet, done the database way.
 
 ## If you know Excel: the same ideas, new names
 
