@@ -94,5 +94,7 @@ This is the whole path on one page. Each level: goal, resources (all free), prac
 - CS50 SQL's seven weeks map roughly onto Levels 0-5 — finishing it earns CS50's own free certificate. Details: [certificates](certificates.html).
 - The capstone plus the sql-practice log is the honest portfolio for entry-level data/records roles.
 
+Practice by level: the [problem bank](bank.html) lists every auto-checked challenge.
+
 <link rel="stylesheet" href="site.css">
 <script src="learn.js"></script>
