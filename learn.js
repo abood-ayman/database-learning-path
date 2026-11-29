@@ -33,7 +33,10 @@
       checks: ['l5-done-1', 'l5-done-2', 'l5-done-3', 'l5-done-4', 'l5-done-5'],
       quizzes: ['l5q1', 'l5q2', 'l5q3', 'l5q4', 'l5q5', 'l5q6'],
       challenges: ['c5-1', 'c5-2', 'c5-3'] },
-    { n: 6, title: 'Real-world data',        url: null, checks: [], quizzes: [], challenges: [] },
+    { n: 6, title: 'Real-world data',        url: 'level-6.html',
+      checks: ['l6-done-1', 'l6-done-2', 'l6-done-3', 'l6-done-4', 'l6-done-5'],
+      quizzes: ['l6q1', 'l6q2', 'l6q3', 'l6q4', 'l6q5', 'l6q6'],
+      challenges: ['c6-1', 'c6-2', 'c6-3'] },
     { n: 7, title: 'Speed and patterns',     url: null, checks: [], quizzes: [], challenges: [] },
     { n: 8, title: 'Dialects + job-ready',   url: null, checks: [], quizzes: [], challenges: [] }
   ];
