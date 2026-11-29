@@ -14,6 +14,26 @@ Read and change data in one table with confidence: SELECT with filters, sorting 
 
 Everything here is **SQLite** (what the playground runs). Differences in SQL Server and PostgreSQL come in Level 8.
 
+## 0. Two ways to run every query
+
+1. **The [playground](playground.html)** — zero setup, already loaded with the practice data. Good for everything in Levels 1-5.
+2. **SQLite on your own machine** — free, no account:
+   - *Windows:* download the `sqlite-tools` bundle from [sqlite.org/download.html](https://sqlite.org/download.html), unzip, run `sqlite3.exe`.
+   - *macOS:* already installed (open Terminal, type `sqlite3`). Newer version: `brew install sqlite3`.
+   - *Linux:* `sudo apt install sqlite3` (Debian/Ubuntu) or your distro's package manager.
+
+   Then open a database file and load this site's practice data:
+
+   ```
+   sqlite3 tracker.db
+   sqlite> .read seed.sql
+   sqlite> .tables
+   ```
+
+   (`seed.sql` is in [the repo](https://github.com/abood-ayman/database-learning-path/blob/main/seed.sql) — download it first. It creates and fills all 8 tables.)
+
+A habit that pays off immediately: when SQLite prints an error, read the **first line** — it names the line and the exact word it choked on (`near "FORM": syntax error` almost always means a typo a few characters before that word). Errors are the compiler talking, not failing you.
+
 ## 1. Pick columns, name the table, filter rows
 
 ```sql
