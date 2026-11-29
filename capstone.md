@@ -39,6 +39,81 @@ You may extend the playground's made-up data or invent your own (label it made u
 
 **7. Write-up (Level 8).** A README: what you built, the decisions you made (and why), what the data showed, and what you would do with more time. Honest labels: what is made up, what tools you used.
 
+## Warm-up checkpoints (run these first)
+
+Before you start the real project, run these four queries on the practice data. They are the same moves the project needs: a trusted total, an anti-join, a top-per-group, and a plan check. Each runs in the box under it. The output shown is what SQLite printed when I ran them. Then change them: add a column, change the filter, break one on purpose and read the error.
+
+### 1. Totals you can trust (Levels 2-3)
+
+Units and distinct reporting days per site, with the site name. Watch for fan-out: only join what you need.
+
+```sql
+SELECT s.name, SUM(r.units) AS units, COUNT(DISTINCT r.report_date) AS days
+FROM sites s JOIN daily_reports r ON r.site_id = s.id
+GROUP BY s.name ORDER BY s.name;
+```
+
+```
+name            units  days
+--------------  -----  ----
+Canal Yard      143    7
+North Dock      111    8
+South Terminal  68     6
+West Depot      46     4
+```
+
+### 2. What is missing (Level 2, anti-join)
+
+Reports that have no welding check.
+
+```sql
+SELECT COUNT(*) AS reports_without_check
+FROM daily_reports r LEFT JOIN welding_records w ON w.report_id = r.id
+WHERE w.id IS NULL;
+```
+
+```
+reports_without_check
+---------------------
+5
+```
+
+### 3. Best report per site (Level 5, window)
+
+The highest-units report at each site.
+
+```sql
+SELECT name, report_date, units FROM (
+  SELECT s.name, r.report_date, r.units,
+         ROW_NUMBER() OVER (PARTITION BY s.id ORDER BY r.units DESC, r.report_date) AS rn
+  FROM daily_reports r JOIN sites s ON s.id = r.site_id
+)
+WHERE rn = 1 ORDER BY name;
+```
+
+```
+name            report_date  units
+--------------  -----------  -----
+Canal Yard      2025-10-09   23
+North Dock      2025-10-09   17
+South Terminal  2025-10-06   15
+West Depot      2025-10-09   13
+```
+
+### 4. Read the plan (Level 7)
+
+Ask SQLite how it finds one worker by id.
+
+```sql
+EXPLAIN QUERY PLAN SELECT * FROM workers WHERE id = 3;
+```
+
+```
+detail
+------
+SEARCH workers USING INTEGER PRIMARY KEY (rowid=?)
+```
+
 ## How to know you are done
 
 <label class="task"><input type="checkbox" class="save-check" data-key="cap-1"> Schema built with keys and constraints; ERD sketched</label>
@@ -71,3 +146,4 @@ Stuck is part of the work. In order: re-read the level page for the pattern you 
 
 <link rel="stylesheet" href="site.css">
 <script src="learn.js"></script>
+<script src="tryit.js"></script>
