@@ -270,6 +270,18 @@
   }
 
   /* ---- export / import ---- */
+  function wireStatus() {
+    var box = document.getElementById('status-text');
+    if (!box) return;
+    box.textContent = statusText();
+    var b = document.getElementById('status-copy');
+    if (b) b.addEventListener('click', function () {
+      var t = statusText();
+      if (navigator.clipboard && navigator.clipboard.writeText) navigator.clipboard.writeText(t).then(function () { b.textContent = 'Copied'; }, function () { b.textContent = 'Select the text and copy it'; });
+      else b.textContent = 'Select the text and copy it';
+    });
+  }
+
   function wireExportImport() {
     var ex = document.getElementById('progress-export');
     var im = document.getElementById('progress-import');
@@ -337,25 +349,64 @@
   }
 
   /* ---- resume banner on the home page ---- */
-  function resumeBanner() {
-    var el = document.getElementById('resume-banner');
-    if (!el) return;
-    var started = allKeys().some(isDone);
-    var target = null;
+  /* current level = first level (with a page) whose auto-checked items are not all done */
+  function currentLevel() {
     for (var i = 0; i < LEVELS.length; i++) {
       var L = LEVELS[i];
       if (L.url === null) break;
       var s = levelStats(L);
-      if (s.done < s.total) { target = L; break; }
+      if (s.total > 0 && s.done < s.total) return L;
     }
+    return null;
+  }
+  /* the next unfinished thing: a challenge first (hands-on), then a quiz on the level page */
+  function nextStep(L) {
+    if (!L) return null;
+    for (var i = 0; i < L.challenges.length; i++)
+      if (!isDone('chal:' + L.challenges[i])) return { kind: 'challenge', id: L.challenges[i], url: 'playground.html#' + L.challenges[i], label: 'challenge ' + L.challenges[i] };
+    for (var q = 0; q < L.quizzes.length; q++)
+      if (!isDone('quiz:' + L.quizzes[q])) return { kind: 'quiz', id: L.quizzes[q], url: L.url, label: 'the quiz questions on the Level ' + L.n + ' page' };
+    return null;
+  }
+  function statusText() {
+    var c = counts(), st = streaks(), L = currentLevel(), ns = nextStep(L);
+    var started = allKeys().some(isDone);
+    var lines = ['Database Learning Path - status on ' + today() + ' (from this device only)'];
+    if (!started) lines.push('Not started yet. First step: Level 0 page, then challenge c0-1.');
+    else if (!L) lines.push('Every level with a page is complete.');
+    else {
+      var s = levelStats(L);
+      lines.push('Current level: ' + L.n + ' - ' + L.title + ' (' + s.done + ' / ' + s.total + ' auto-checked items)');
+      if (ns) lines.push('Next: ' + ns.label + ' (' + ns.url + ')');
+    }
+    lines.push('Challenges passed: ' + c.chal + ' / ' + c.chalTotal + '. Quiz questions correct: ' + c.quiz + '.');
+    lines.push('Streak: ' + st.current + ' day(s), best ' + st.best + '. Passed a challenge today: ' + (st.doneToday ? 'yes' : 'no') + '.');
+    return lines.join('\n');
+  }
+  function resumeBanner() {
+    var el = document.getElementById('resume-banner');
+    if (!el) return;
+    var started = allKeys().some(isDone), L = currentLevel(), ns = nextStep(L), st = streaks();
+    var box = 'border:2px solid #0969da;background:#ddf4ff;border-radius:8px;padding:12px 16px;margin:12px 0';
+    var h;
     if (!started) {
-      el.innerHTML = 'New here? Start with <a href="level-0.html">Level 0 - Foundations</a>.';
-    } else if (target) {
-      el.innerHTML = 'Welcome back. Continue: <a href="' + target.url + '">Level ' + target.n +
-        ' - ' + target.title + '</a> · <a href="progress.html">my progress</a>';
+      h = '<strong>Start here today (about 10 minutes)</strong><ol style="margin:6px 0">' +
+        '<li>3 min: read the first part of <a href="level-0.html">Level 0 - Foundations</a>, "The ideas, in plain words".</li>' +
+        '<li>4 min: open <a href="playground.html#c0-1">challenge c0-1</a> and run your first query. The hints and the expected result are right there.</li>' +
+        '<li>3 min: answer the first two quiz questions at the bottom of the Level 0 page. Wrong answers just let you retry.</li></ol>' +
+        '<span class="note">That is the whole first session. Come back tomorrow for the next ten minutes; this box will say where you are.</span>';
+    } else if (L) {
+      var s = levelStats(L);
+      h = '<strong>Welcome back. Today (about 10 minutes)</strong><br>You are on <a href="' + L.url + '">Level ' + L.n + ' - ' + L.title + '</a> (' + s.done + ' / ' + s.total + ' done).' +
+        '<ol style="margin:6px 0">' +
+        (ns ? '<li>Next up: <a href="' + ns.url + '">' + ns.label + '</a>.</li>' : '') +
+        '<li>' + (st.doneToday ? 'You already passed a challenge today. One more keeps you sharp.' : 'Pass one challenge today to ' + (st.current > 0 ? 'keep your ' + st.current + '-day streak.' : 'start a streak.')) + '</li>' +
+        '<li>If you are stuck, read the matching part of the <a href="' + L.url + '">level page</a>, then try again.</li></ol>' +
+        '<a href="progress.html">my progress</a>';
     } else {
-      el.innerHTML = 'Every level is complete. Keep sharp with <a href="playground.html#interview">interview mode</a> or the <a href="story.html">story lab</a> · <a href="progress.html">my progress</a>';
+      h = '<strong>Every level is complete.</strong> Keep sharp with <a href="playground.html#interview">interview mode</a> or the <a href="story.html">story lab</a> · <a href="progress.html">my progress</a>';
     }
+    el.innerHTML = '<div style="' + box + '">' + h + '</div>';
   }
 
   document.addEventListener('DOMContentLoaded', function () {
@@ -363,11 +414,12 @@
     wireQuizzes();
     renderProgress();
     wireExportImport();
+    wireStatus();
     resumeBanner();
     challengeBadge();
     renderExtras();
     levelBanner();
   });
 
-  window.DBLP = { save: save, load: load, isDone: isDone, LEVELS: LEVELS, levelStats: levelStats, streaks: streaks, dailyId: dailyId, badges: badges };
+  window.DBLP = { statusText: statusText, currentLevel: currentLevel, save: save, load: load, isDone: isDone, LEVELS: LEVELS, levelStats: levelStats, streaks: streaks, dailyId: dailyId, badges: badges };
 })();
