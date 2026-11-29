@@ -31,6 +31,32 @@ Most of what you have learned (SELECT, WHERE, JOIN, GROUP BY, HAVING, ORDER BY, 
 | Show the plan | `EXPLAIN QUERY PLAN` | `EXPLAIN (ANALYZE)` | `EXPLAIN ANALYZE` | execution plan in SSMS / `SET STATISTICS ...` |
 | Case-insensitive match | `LIKE` is case-insensitive for ASCII | `ILIKE` | `LIKE` (collation-dependent) | `LIKE` (collation-dependent) |
 
+### Subtotals: ROLLUP is not in SQLite
+
+A report with a grand-total row is common. PostgreSQL and SQL Server write `GROUP BY ROLLUP (col)`, and MySQL writes `GROUP BY col WITH ROLLUP` (all three confirmed in their official docs: [PostgreSQL](https://www.postgresql.org/docs/current/queries-table-expressions.html), [MySQL](https://dev.mysql.com/doc/refman/8.4/en/group-by-modifiers.html), [SQL Server](https://learn.microsoft.com/en-us/sql/t-sql/queries/select-group-by-transact-sql)). I tried both spellings in SQLite and it rejects them, so the playground needs the portable way: add the total with `UNION ALL`.
+
+```sql
+SELECT site, units
+FROM (
+  SELECT s.name AS site, SUM(r.units) AS units, 0 AS o
+  FROM sites s JOIN daily_reports r ON r.site_id = s.id
+  GROUP BY s.name
+  UNION ALL
+  SELECT 'TOTAL', SUM(units), 1 FROM daily_reports
+)
+ORDER BY o, site;
+```
+
+```
+site            units
+--------------  -----
+Canal Yard      143
+North Dock      111
+South Terminal  68
+West Depot      46
+TOTAL           368
+```
+
 ### One query, four dialects
 
 The monthly rollup you wrote in Level 5/6:
