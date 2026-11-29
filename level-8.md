@@ -14,7 +14,7 @@ You have learned SQL on SQLite, because it runs anywhere with zero setup. Real j
 
 ## What transfers and what changes
 
-About 90% of what you know is the SQL standard: SELECT, WHERE, JOIN, GROUP BY, HAVING, ORDER BY, subqueries, CTEs, window functions, transactions, indexes. The other 10% is dialect: each database has its own spelling for the same ideas.
+Most of what you have learned (SELECT, WHERE, JOIN, GROUP BY, HAVING, ORDER BY, subqueries, CTEs, window functions, transactions, indexes) exists in every major database. What changes is the dialect: each database has its own spelling for some of the same ideas, plus its own extra features. (No percentage claimed: nobody publishes a reliable one.)
 
 ### The translation table
 
@@ -73,11 +73,15 @@ Same idea, four spellings. When you meet a new database, you do not relearn SQL 
 
 SQLite is dynamically typed: a column declared INTEGER can hold text (it tries to convert, and stores what fits). PostgreSQL and SQL Server are strict: inserting text into an integer column fails. MySQL sits in between and historically coerced silently in ways that surprise people. This is why Level 6's validation queries matter more in strict databases: the database rejects bad rows instead of storing them, and your import pipeline must handle the rejections.
 
+### SQL Server in depth
+
+The job ads name SQL Server, so there is a dedicated page: [Level 8b - T-SQL for SQL Server jobs](tsql.html) (clustered vs nonclustered indexes, temp tables, CROSS APPLY, TRY...CATCH, stored procedures, STRING_AGG, the NOLOCK caveat, and 6 more quiz questions). Its code is T-SQL and is not runnable in this site's SQLite playground.
+
 ### Practice the other dialects free
 
 - **PostgreSQL:** the free interactive tutorial at [pgexercises.com](https://pgexercises.com/) runs real PostgreSQL in the browser, no account needed for the basics. Its join, aggregate, and window sections map one-to-one onto Levels 2-5.
 - **MySQL:** [MySQL Tutorial's tryit editor](https://www.mysqltutorial.org/tryit/) runs queries in the browser.
-- **SQL Server / T-SQL:** the [Microsoft Learn path](https://learn.microsoft.com/en-us/training/paths/get-started-querying-with-transact-sql) has free browser-based exercises (a Microsoft account is needed for the sandbox; the account is free).
+- **SQL Server / T-SQL:** see [Level 8b](tsql.html) for free setup options (Developer edition, VS Code with the MSSQL extension; Azure Data Studio is retired). The [Microsoft Learn path](https://learn.microsoft.com/en-us/training/paths/get-started-querying-with-transact-sql) has free browser-based exercises (a Microsoft account is needed for the sandbox; the account is free).
 - **All of them:** [db-fiddle.com](https://www.db-fiddle.com/) lets you paste a schema and query it as PostgreSQL or MySQL in the browser, no signup.
 
 Honest note: browser playgrounds cover querying. Installing and administering a real server (backups, users, tuning) is a separate skill; the free tiers of the big cloud providers and the official docs are the honest way to explore it when you are ready.
@@ -185,7 +189,7 @@ Auto-checked challenges for this level: [Level 8 in the problem bank](bank.html#
 - [pgexercises.com](https://pgexercises.com/) - real PostgreSQL practice in the browser
 - [Mode SQL tutorial: advanced](https://mode.com/sql-tutorial/) - analytics-flavored SQL with a second engine's flavor
 - [SQL Server T-SQL path on Microsoft Learn](https://learn.microsoft.com/en-us/training/paths/get-started-querying-with-transact-sql) - free; remember these are completion badges, not certificates
-- [MaharaTech SQL Developer track](https://www.maharatech.gov.eg) - free courses with completion certificates (courses 740, 2276, 2306)
+- [MaharaTech SQL Developer track](https://www.maharatech.gov.eg) - course pages for Database Fundamentals (740), Database Developer (2276) and Microsoft SQL Developer (2306). I confirmed these three pages exist by title; I did not verify the language, enrolment rules or certificate, so check each course page before relying on a certificate
 
 **Next:** [The Capstone](capstone.html)
 
