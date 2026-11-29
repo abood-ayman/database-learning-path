@@ -52,6 +52,40 @@ Canal Yard  2025-10-01   20
 Canal Yard  2025-10-10   20
 ```
 
+### Coming from Excel? This is VLOOKUP
+
+In Excel you might have a `Workers` sheet with a `site_id` column and a `Sites` sheet with `id`, `name`, `city`. To pull each worker's city across you would write:
+
+`=VLOOKUP(B2, Sites!A:C, 3, FALSE)`  (look up the id in B2, return column 3 = city)
+
+The SQL version does the same for every worker at once:
+
+```sql
+SELECT w.name, s.city
+FROM workers w
+LEFT JOIN sites s ON s.id = w.site_id
+ORDER BY w.id;
+```
+
+```
+name           city
+Omar Hassan    Suez
+Sara Adel      Suez
+Karim Nabil    Ismailia
+Mona Fathy     Suez
+Hassan Ali     Suez
+Dina Samir     Ismailia
+Tarek Mostafa  Suez
+Laila Gamal    Port Said
+```
+
+(Output from a real SQLite run on the practice data.) How the pieces map:
+
+- `VLOOKUP(..., FALSE)` (exact match) is the `ON s.id = w.site_id` condition.
+- A `#N/A` in Excel is a row with `NULL` in the looked-up column. That is why this uses `LEFT JOIN`: it keeps a worker even when no site matches, just like the row stays in Excel with `#N/A`. A plain `JOIN` would silently drop that worker.
+- Excel copies the formula down by dragging; SQL needs no drag, the query covers every row.
+- If the lookup table had two matching rows, `VLOOKUP` would return only the first, but `JOIN` returns both. Section 5 shows what that does to totals.
+
 ## 2. LEFT JOIN — keep the rows with no match
 
 Reports 21-25 have no welding records yet. INNER JOIN would hide them; LEFT JOIN keeps them, with NULLs where the other table has nothing:
