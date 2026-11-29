@@ -2,3 +2,8 @@ title: Database Learning Path
 description: A complete, free path from zero to advanced SQL and databases, built and curated with AI assistance.
 theme: jekyll-theme-minimal
 show_downloads: false
+lang: en
+plugins:
+  - jekyll-sitemap
+url: https://abood-ayman.github.io
+baseurl: /database-learning-path
