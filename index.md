@@ -22,7 +22,7 @@ Nine levels. Each one builds on the one before and ends with a quiz and a small 
 | 3 | [Reports](level-3.html) | GROUP BY, pivots, monthly reports, cohorts | a monthly report from raw rows |
 | 4 | [Design](level-4.html) | keys, normalization 1NF-3NF, ERDs, constraints | designing a real small database |
 | 5 | [Intermediate SQL](level-5.html) | subqueries, CTEs, window functions | top-N per group, running totals |
-| 6 | Real-world data | data quality, duplicates, upserts, transactions | finding the planted mistakes in a dirty table *(in build)* |
+| 6 | [Real-world data](level-6.html) | NULLs, duplicates, staged cleaning, transactions, upserts, CSV import | turning a messy feed into trustworthy totals |
 | 7 | Speed and advanced patterns | indexes, EXPLAIN, time patterns | making a slow query fast, with proof *(in build)* |
 | 8 | Dialects and job-ready | SQL Server, PostgreSQL, interviews, portfolio | the capstone project *(in build)* |
 
