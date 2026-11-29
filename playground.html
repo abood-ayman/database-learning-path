@@ -28,6 +28,8 @@
   .note { color: #57606a; font-size: 13px; }
   .status-ok { color: var(--ok); font-weight: 600; }
   .status-bad { color: var(--bad); font-weight: 600; }
+  .bank-btn { display: inline-block; padding: 8px 12px; border: 1px solid #0969da; border-radius: 6px; color: #0969da; text-decoration: none; font-weight: 600; }
+  @media (max-width: 640px) { .bank-btn { display: block; text-align: center; padding: 12px; font-size: 16px; } #challenge { width: 100%; margin-top: 4px; } }
   .hint-box { background: #fff8c5; border: 1px solid #bf8700; border-radius: 8px; padding: 10px 14px; }
   #expected-box table { margin: 8px 0; }
   #expected-box td, #expected-box th { border: 1px solid #d0d7de; padding: 4px 10px; text-align: left; }
@@ -76,6 +78,7 @@
 
 <div id="engine-msg"></div>
 <div class="panel">
+  <p id="bank-route" style="margin:0 0 8px"><a class="bank-btn" href="bank.html">Browse the problem bank (filter by level, topic and difficulty) &rarr;</a> <span class="note" id="bank-back" hidden>Opened from the bank? Use the link to go back and pick the next one.</span></p>
   <label for="challenge"><strong>Challenge:</strong></label>
   <select id="challenge">
     <option value="">— free practice (no challenge) —</option>
@@ -100,7 +103,7 @@
       <p class="hint-box"><strong>Hint:</strong> <span id="hint-text"></span>
         <button id="more-hint" type="button" style="margin-left:8px">Show another hint</button></p>
       <div id="expected-box"></div>
-      <button id="reveal" type="button">Show the answer</button>
+      <button id="reveal" type="button">Show the answer (the challenge will then be marked "answer shown", not solved)</button>
       <div id="solution-box" hidden>
         <p><strong>One correct way:</strong></p>
         <pre><code id="solution-sql"></code></pre>
@@ -1404,6 +1407,11 @@
       tips.join('<br>') + '<br>See <a href="level-8.html">Level 8 - Dialects</a> for the full translation table.</p>';
   }
 
+  var MUTATION = "INSERT INTO sites VALUES (9,'Mutant Site','Cairo','2025-12-01');" +
+    "INSERT INTO workers VALUES (90,'Zed Tester','welder',9,'2025-12-02'),(91,'Yara Test','clerk',NULL,'2025-12-03');" +
+    "INSERT INTO daily_reports VALUES (900,1,'2025-12-05',97,7.5,NULL),(901,9,'2025-12-06',3,2.5,'mut note');" +
+    "INSERT INTO welding_records VALUES (900,900,11,0);";
+
   function norm(v) { return v === null ? 'NULL' : String(v); }
 
   function rowsMatch(expectedRows, actualRows, ordered) {
@@ -1488,7 +1496,7 @@
         return;
       }
       renderResults(r.results, []);
-      var okP;
+      var okP, firstOk = false;
       if (ch.script) {
         okP = runSql(ch.validate.sql).then(function (v) {
           return !v.error && v.results.length > 0 && rowsMatch(ch.validate.rows, v.results[0].values, true);
@@ -1497,11 +1505,33 @@
         var last = r.results.length ? r.results[r.results.length - 1] : null;
         okP = Promise.resolve(!!last && last.columns.length === ch.expected.cols && rowsMatch(ch.expected.rows, last.values, ch.ordered));
       }
+      if (!ch.script && ch.solution && /^\s*(select|with)\b/i.test(ch.solution)) {
+        /* Second check: change the data, run the model answer and the learner's SQL again, and compare.
+           This catches answers that only match today's rows, such as SELECT 25. */
+        okP = okP.then(function (ok1) {
+          if (!ok1) return false;
+          firstOk = true;
+          var mine, model;
+          return resetDb().then(function () { return runSql(MUTATION); })
+            .then(function () { return runSql(ch.solution); })
+            .then(function (m) { model = m; return resetDb(); })
+            .then(function () { return runSql(MUTATION); })
+            .then(function () { return runSql(code); })
+            .then(function (m2) { mine = m2; return resetDb(); })
+            .then(function () {
+              if (!model || model.error || !model.results.length) return true;
+              if (!mine || mine.error || !mine.results.length) return false;
+              var a = model.results[model.results.length - 1], b = mine.results[mine.results.length - 1];
+              return a.columns.length === b.columns.length && rowsMatch(a.values, b.values, ch.ordered);
+            });
+        });
+      }
       okP.then(function (ok) {
         if (currentChallenge() !== ch) return;
         if (ok && window.DBLP && DBLP.load('rev:' + ch.id) === '1' && !DBLP.isDone('chal:' + ch.id)) {
           hideChallengeHelp();
-          statusEl.innerHTML = ' <span class="status-ok">✓ Correct, but you looked at the answer first, so it does not count as solved. Try the next challenge.</span>';
+          DBLP.save('shown:' + ch.id, '1');
+          statusEl.innerHTML = ' <span class="status-ok">✓ Correct, marked as <strong>solved with answer shown</strong>. It does not count toward your solved total. Try the next challenge.</span>';
         } else if (ok) {
           if (window.DBLP) DBLP.save('chal:' + ch.id, '1');
           if (window.ivHook) window.ivHook(ch.id);
@@ -1509,7 +1539,7 @@
           hideChallengeHelp();
           paintChallengeStatus(ch);
         } else {
-          diagnose(ch, r).then(function (d) {
+          (firstOk ? Promise.resolve('Your result matches the rows today, but not after the data changes (the checker adds rows and runs your SQL again). Build the answer from the tables with a query, not from typed-in values.') : diagnose(ch, r)).then(function (d) {
             if (currentChallenge() !== ch) return;
             statusEl.innerHTML = ' <span class="status-bad">✗ Not yet - see the hint and the expected result below.</span>';
             showChallengeHelp(ch, d);
@@ -1542,30 +1572,31 @@
   var moreHintBtn = document.getElementById('more-hint');
 
   function currentHintText(ch) {
-    return [ch.hint, ch.hint2, ch.hint3].filter(Boolean)[hintStep] || '';
+    return hintsOf(ch)[hintStep] || '';
   }
+  /* Only hints 1 and 2 are shown as hints. The third text is the full answer and is only shown by "Show the answer". */
+  function hintsOf(ch) { return [ch.hint, ch.hint2].filter(Boolean); }
 
   function showChallengeHelp(ch, diagnosis) {
     hintStep = 0;
     document.getElementById('diagnosis-text').textContent = diagnosis || '';
     document.getElementById('hint-text').textContent = currentHintText(ch);
-    moreHintBtn.hidden = !(ch.hint2 || ch.hint3);
-    moreHintBtn.textContent = 'Show another hint (1 of 3)';
+    moreHintBtn.hidden = hintsOf(ch).length < 2;
+    moreHintBtn.textContent = 'Show another hint (1 of 2)';
     document.getElementById('expected-box').innerHTML = expectedTable(ch);
     document.getElementById('solution-sql').textContent = ch.solution;
     document.getElementById('solution-why').textContent = ch.explain || '';
     solutionBox.hidden = true;
-    revealBtn.hidden = false;
+    revealBtn.hidden = hintsOf(ch).length >= 2; /* the answer button appears after the last hint */
     helpEl.hidden = false;
   }
 
   moreHintBtn.addEventListener('click', function () {
     var ch = currentChallenge();
     if (!ch) return;
-    if (hintStep < 2 && [ch.hint, ch.hint2, ch.hint3].filter(Boolean)[hintStep + 1]) hintStep++;
+    if (hintStep + 1 < hintsOf(ch).length) hintStep++;
     document.getElementById('hint-text').textContent = currentHintText(ch);
-    moreHintBtn.textContent = hintStep >= 2 ? 'No more hints - the answer is below' : 'Show another hint (' + (hintStep + 1) + ' of 3)';
-    if (hintStep >= 2) moreHintBtn.hidden = true;
+    if (hintStep + 1 >= hintsOf(ch).length) { moreHintBtn.hidden = true; revealBtn.hidden = false; }
   });
 
   function diagnose(ch, r) {
@@ -1648,6 +1679,7 @@
 
   if (location.hash) {
     var hid = location.hash.slice(1);
+    if (/^c\d+-\d+$/.test(hid)) document.getElementById('bank-back').hidden = false;
     for (var hi = 0; hi < CHALLENGES.length; hi++) {
       if (CHALLENGES[hi].id === hid) {
         sel.value = hid;
@@ -1656,6 +1688,7 @@
       }
     }
   }
+  window.addEventListener('hashchange', function () { location.reload(); });
   /* ---- interview mode ---- */
   (function () {
     var bar = document.getElementById('interview-bar');
@@ -1699,4 +1732,4 @@
 })();
 </script>
 </body>
-                                                                </html>
+</html>
