@@ -13,11 +13,11 @@ Every resource this path uses. All links checked on **November 29, 2026**. All f
 - **SQLBolt** · <https://sqlbolt.com/>
   Free interactive lessons that run in the browser. Best for Level 1: short exercises, instant feedback, no setup.
 - **Mahara-Tech — Database Fundamentals** · <https://maharatech.gov.eg/course/view.php?id=740>
-  Listed on Egypt's Mahara-Tech platform. Cost, language and certificate are as the course page states; I re-confirmed only that this page exists (title), so check it before relying on a certificate.
+  Egypt's Mahara-Tech platform. As stated on the course page on November 29, 2026: shown as free (an old price of 750 is crossed out), 44 videos over 2 hours 47 minutes, and a completion certificate listed. I did not enroll, so check how the certificate is earned.
 - **Mahara-Tech — Database Developer** · <https://maharatech.gov.eg/course/view.php?id=2276>
-  A wider developer track. Check the course page for cost, language and certificate.
+  A wider developer track. As stated on the course page on November 29, 2026: shown as free (an old price of 4000 is crossed out), Arabic and English, completion certificate listed. I did not enroll.
 - **Mahara-Tech — Microsoft SQL Developer** · <https://maharatech.gov.eg/course/view.php?id=2306>
-  SQL Server (T-SQL) focus, Level 8 material. Check the course page for cost, language and certificate.
+  SQL Server (T-SQL) focus, Level 8 material. As stated on the course page on November 29, 2026: shown as free (an old price of 2000 is crossed out), 3 courses, about 31 hours 46 minutes, Arabic and English, completion certificate listed. I did not enroll.
 - **Microsoft Learn — Query and modify data with Transact-SQL** · <https://learn.microsoft.com/en-us/training/paths/get-started-querying-with-transact-sql/>
   Free official Microsoft path for T-SQL. Gives **badges/trophies, not a certificate** — word it that way on a CV.
 
