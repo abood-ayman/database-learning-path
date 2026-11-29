@@ -1,8 +1,8 @@
 ---
-title: Level 8b - T-SQL for SQL Server jobs
+title: T-SQL for SQL Server jobs
 ---
 
-# Level 8b: T-SQL for SQL Server jobs
+# T-SQL for SQL Server jobs
 
 **Honest label first.** Every query on this page is **T-SQL (SQL Server)**. The playground on this site runs **SQLite**, so **none of these blocks are runnable here, and I did not run these exact blocks.** (Separately, I ran one small T-SQL script with the same features on a real SQL Server 2022 at dbfiddle.uk, see the last section.) The syntax follows the official Microsoft Learn pages linked in each section. Practice them on a real SQL Server (see the last section). The site's data tables are reused so the examples read like the earlier levels.
 
