@@ -82,7 +82,7 @@ The job ads name SQL Server, so there is a dedicated page: [Level 8b - T-SQL for
 - **PostgreSQL:** the free interactive tutorial at [pgexercises.com](https://pgexercises.com/) runs real PostgreSQL in the browser, no account needed for the basics. Its join, aggregate, and window sections map one-to-one onto Levels 2-5.
 - **MySQL:** [MySQL Tutorial's tryit editor](https://www.mysqltutorial.org/tryit/) runs queries in the browser.
 - **SQL Server / T-SQL:** see [Level 8b](tsql.html) for free setup options (Developer edition, VS Code with the MSSQL extension; Azure Data Studio is retired). The [Microsoft Learn path](https://learn.microsoft.com/en-us/training/paths/get-started-querying-with-transact-sql) has free browser-based exercises (a Microsoft account is needed for the sandbox; the account is free).
-- **All of them:** [db-fiddle.com](https://www.db-fiddle.com/) lets you paste a schema and query it as PostgreSQL or MySQL in the browser, no signup.
+- **All of them:** [db-fiddle.com](https://www.db-fiddle.com/) lets you paste a schema and query it as PostgreSQL or MySQL in the browser, no signup. It does **not** offer SQL Server. For SQL Server use [dbfiddle.uk](https://dbfiddle.uk/) (a different site; I ran a T-SQL script there on SQL Server 2022 with no sign-up).
 
 Honest note: browser playgrounds cover querying. Installing and administering a real server (backups, users, tuning) is a separate skill; the free tiers of the big cloud providers and the official docs are the honest way to explore it when you are ready.
 
@@ -110,7 +110,7 @@ Be honest about how it was built: with your AI assistant (Rafeeq) as teacher and
 ### The routine that finishes the job
 
 - **Daily:** 3 sql-practice exercises (20-30 minutes). Redo the ones you get wrong the next day.
-- **Weekly:** one query in a second dialect on db-fiddle. Translate by hand before running.
+- **Weekly:** one query in a second dialect on db-fiddle.com (PostgreSQL/MySQL) or dbfiddle.uk (SQL Server). Translate by hand before running.
 - **Before interviews:** redo challenges c5-2 (top-N per group), c7-2 (streaks), and c7-3 (sessions) from a blank editor, and explain each one out loud in two minutes. If you can teach it, you pass it.
 
 ---
