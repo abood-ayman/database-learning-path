@@ -4,7 +4,7 @@ title: Level 8b - T-SQL for SQL Server jobs
 
 # Level 8b: T-SQL for SQL Server jobs
 
-**Honest label first.** Every query on this page is **T-SQL (SQL Server)**. The playground on this site runs **SQLite**, so **none of these blocks are runnable here, and I did not run them.** The syntax follows the official Microsoft Learn pages linked in each section. Practice them on a real SQL Server (see the last section). The site's data tables are reused so the examples read like the earlier levels.
+**Honest label first.** Every query on this page is **T-SQL (SQL Server)**. The playground on this site runs **SQLite**, so **none of these blocks are runnable here, and I did not run these exact blocks.** (Separately, I ran one small T-SQL script with the same features on a real SQL Server 2022 at dbfiddle.uk, see the last section.) The syntax follows the official Microsoft Learn pages linked in each section. Practice them on a real SQL Server (see the last section). The site's data tables are reused so the examples read like the earlier levels.
 
 Why this page exists: the junior data/records job ads Abood collected name SQL Server. Everything in Levels 0-7 transfers; this page covers what is different or extra.
 
@@ -56,7 +56,7 @@ FROM sites s JOIN workers w ON w.site_id = s.id
 GROUP BY s.name;
 ```
 
-Sources: [ISNULL](https://learn.microsoft.com/en-us/sql/t-sql/functions/isnull-transact-sql), [STRING_AGG](https://learn.microsoft.com/en-us/sql/t-sql/functions/string-agg-transact-sql). `COALESCE` is standard and works in both; prefer it when you want one spelling everywhere.
+**Version note:** `STRING_AGG` needs SQL Server 2017 or newer (older versions use `FOR XML PATH`). Sources: [ISNULL](https://learn.microsoft.com/en-us/sql/t-sql/functions/isnull-transact-sql), [STRING_AGG](https://learn.microsoft.com/en-us/sql/t-sql/functions/string-agg-transact-sql). `COALESCE` is standard and works in both; prefer it when you want one spelling everywhere.
 
 ## 4. CROSS APPLY
 
@@ -82,6 +82,7 @@ In SQLite you do the same with `ROW_NUMBER()` (Level 5, challenge c5-2).
 Sources: [BEGIN TRANSACTION](https://learn.microsoft.com/en-us/sql/t-sql/language-elements/begin-transaction-transact-sql), [TRY...CATCH](https://learn.microsoft.com/en-us/sql/t-sql/language-elements/try-catch-transact-sql).
 
 ```
+SET XACT_ABORT ON;   -- any run-time error rolls the whole transaction back
 BEGIN TRY
     BEGIN TRAN;
     UPDATE daily_reports SET units = units + 1 WHERE id = 1;
@@ -94,7 +95,7 @@ BEGIN CATCH
 END CATCH;
 ```
 
-Same idea as Level 6 transactions: all changes happen or none do. T-SQL adds the error handling around it.
+Same idea as Level 6 transactions: all changes happen or none do. T-SQL adds the error handling around it. `SET XACT_ABORT ON` makes SQL Server roll the transaction back by itself on most run-time errors, which is the safer default inside TRY...CATCH. Use `THROW;` in the CATCH block if you want the error to reach the caller instead of only reading `ERROR_MESSAGE()`.
 
 ## 6. Stored procedures
 
@@ -121,6 +122,8 @@ Source: [Table hints](https://learn.microsoft.com/en-us/sql/t-sql/queries/hints-
 `SELECT ... FROM daily_reports WITH (NOLOCK)` lets a query read rows other transactions have not committed yet (a "dirty read"). You may see it in old code and be told it makes queries faster. Treat it as a trade: you can read data that is later rolled back, or see rows twice or miss rows. Do not copy it by habit; know why it is there.
 
 ## 8. Free ways to practice real T-SQL
+
+- **dbfiddle.uk, no sign-up:** [dbfiddle.uk](https://dbfiddle.uk/) runs real SQL Server (the site lists 2012 to 2025) in the browser. I opened it and ran a small T-SQL script there (a `#temp` table, `SET XACT_ABORT ON`, `BEGIN TRY`/`BEGIN CATCH`, `ISNULL`, `STRING_AGG`); it returned the expected result on SQL Server 2022 Express ([my test run](https://dbfiddle.uk/CpOSTQi4)). Pick the version in the drop-down at the top; the examples on this page use tables from this site's seed data, so create your own small tables first. Fiddles are public: do not paste anything private.
 
 - **Microsoft Learn:** [Query and modify data with Transact-SQL](https://learn.microsoft.com/en-us/training/paths/get-started-querying-with-transact-sql/) has free browser exercises (a free Microsoft account is needed for the sandbox). It gives badges, not a certificate.
 - **SQL Server Developer edition** is the free-licensed edition for development and testing, per Microsoft's [pricing guidance](https://learn.microsoft.com/en-us/azure/azure-sql/virtual-machines/windows/pricing-guidance). Downloads: [microsoft.com/sql-server/sql-server-downloads](https://www.microsoft.com/en-us/sql-server/sql-server-downloads). Check that page for the current Express and Developer links and system requirements.
