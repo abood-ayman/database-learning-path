@@ -362,6 +362,10 @@ Challenges **c6-1** to **c6-3** in the playground check you automatically (clean
 
 ---
 
+## Practice challenges
+
+Auto-checked challenges for this level: [Level 6 in the problem bank](bank.html#level=6). Or browse [all challenges](bank.html).
+
 ## Go deeper (free)
 
 - [sqlite3 command-line docs](https://sqlite.org/cli.html) - `.import`, `.mode`, `.dump`, and the other shell commands used here
