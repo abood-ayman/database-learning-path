@@ -43,7 +43,7 @@
       challenges: ['c7-1', 'c7-2', 'c7-3'] },
     { n: 8, title: 'Dialects + job-ready',   url: 'level-8.html',
       checks: ['l8-done-1', 'l8-done-2', 'l8-done-3', 'l8-done-4', 'l8-done-5'],
-      quizzes: ['l8q1', 'l8q2', 'l8q3', 'l8q4', 'l8q5', 'l8q6'],
+      quizzes: ['l8q1', 'l8q2', 'l8q3', 'l8q4', 'l8q5', 'l8q6', 'l8q7', 'l8q8', 'l8q9', 'l8q10', 'l8q11', 'l8q12'],
       challenges: ['c8-1', 'c8-2', 'c8-3'] },
     { n: 9, title: 'Capstone',               url: 'capstone.html',
       checks: ['cap-1', 'cap-2', 'cap-3', 'cap-4', 'cap-5', 'cap-6', 'cap-7'],
