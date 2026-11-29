@@ -101,7 +101,7 @@ SQLite is dynamically typed: a column declared INTEGER can hold text (it tries t
 
 ### SQL Server in depth
 
-The job ads name SQL Server, so there is a dedicated page: [Level 8b - T-SQL for SQL Server jobs](tsql.html) (clustered vs nonclustered indexes, temp tables, CROSS APPLY, TRY...CATCH, stored procedures, STRING_AGG, the NOLOCK caveat, and 6 more quiz questions). Its code is T-SQL and is not runnable in this site's SQLite playground.
+The job ads name SQL Server, so there is a dedicated page: [T-SQL for SQL Server jobs](tsql.html) (clustered vs nonclustered indexes, temp tables, CROSS APPLY, TRY...CATCH, stored procedures, STRING_AGG, the NOLOCK caveat, and 6 more quiz questions). Its code is T-SQL and is not runnable in this site's SQLite playground.
 
 ### Practice the other dialects free
 
