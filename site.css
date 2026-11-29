@@ -27,3 +27,12 @@ img { max-width: 100%; height: auto; }
   .mcq { padding: 10px 12px; }
   .bar { width: 110px; }
 }
+
+.tryit { margin: -6px 0 16px; }
+.tryit button { padding: 4px 12px; border: 1px solid #d0d7de; border-radius: 6px; background: #f6f8fa; cursor: pointer; font-size: 13px; margin-right: 4px; }
+.tryit .ti-run { background: #1f6feb; color: #fff; border-color: #1f6feb; }
+.tryit .ti-area { display: block; width: 100%; margin-top: 8px; font-family: ui-monospace, Menlo, monospace; font-size: 13px; padding: 8px; border: 1px solid #d0d7de; border-radius: 6px; box-sizing: border-box; }
+.tryit .ti-out { overflow-x: auto; }
+.tryit table { border-collapse: collapse; font-size: 13px; margin: 8px 0; }
+.tryit th, .tryit td { border: 1px solid #d0d7de; padding: 3px 8px; text-align: left; }
+.tryit .err { color: #cf222e; font-family: ui-monospace, monospace; white-space: pre-wrap; }
