@@ -176,6 +176,10 @@ Challenges **c8-1** to **c8-3** in the [playground](playground.html) check the S
 
 ---
 
+## Practice challenges
+
+Auto-checked challenges for this level: [Level 8 in the problem bank](bank.html#level=8). Or browse [all challenges](bank.html).
+
 ## Go deeper (free)
 
 - [pgexercises.com](https://pgexercises.com/) - real PostgreSQL practice in the browser
