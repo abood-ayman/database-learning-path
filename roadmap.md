@@ -62,13 +62,13 @@ This is the whole path on one page. Each level: goal, resources (all free), prac
 
 **Checkpoint:** quiz + the tracker analytics project. → [Level 5 page](level-5.html)
 
-## Level 6 — Real-world data 🚧 in build
+## Level 6 — Real-world data ✅ published
 
 **Goal:** data quality checks, duplicates, upserts, transactions and savepoints, safe archiving, JSON in SQL, types and collations, proving a copy is right.
 
 **Practice:** sql-practice exercises 14, 18, 29, 31, 42, 54, 57, 63, 65, 66, 72 + `notes/null_handling.md`, `notes/transactions_acid.md`.
 
-**Checkpoint:** a dirty-table exercise: find all planted mistakes with queries, then fix them inside one transaction.
+**Checkpoint:** quiz + clean the messy supplier feed (NULLs, dupes, four date formats) inside a transaction. → [Level 6 page](level-6.html)
 
 ## Level 7 — Speed and advanced patterns 🚧 in build
 
