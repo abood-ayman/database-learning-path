@@ -1,0 +1,195 @@
+/* learn.js - progress engine for the Database Learning Path.
+ * Everything is stored on the learner's own device (localStorage).
+ * No accounts, no servers, nothing is sent anywhere.
+ * Keys are prefixed "dblp:". Export/import moves progress as a JSON file.
+ */
+(function () {
+  'use strict';
+  var PFX = 'dblp:';
+
+  /* ---- level registry: every persistable item on the site ---- */
+  var LEVELS = [
+    { n: 0, title: 'Foundations',  url: 'level-0.html',
+      checks: ['l0-done-1', 'l0-done-2', 'l0-done-3', 'l0-done-4'],
+      quizzes: ['l0q1', 'l0q2', 'l0q3', 'l0q4', 'l0q5'],
+      challenges: ['c0-1', 'c0-2', 'c0-3'] },
+    { n: 1, title: 'SQL basics',   url: 'level-1.html',
+      checks: ['l1-done-1', 'l1-done-2', 'l1-done-3', 'l1-done-4', 'l1-done-5'],
+      quizzes: ['l1q1', 'l1q2', 'l1q3', 'l1q4', 'l1q5', 'l1q6'],
+      challenges: ['c1-1', 'c1-2', 'c1-3', 'c1-4', 'c1-5'] },
+    { n: 2, title: 'Many tables',            url: null, checks: [], quizzes: [], challenges: [] },
+    { n: 3, title: 'Reports',                url: null, checks: [], quizzes: [], challenges: [] },
+    { n: 4, title: 'Design',                 url: null, checks: [], quizzes: [], challenges: [] },
+    { n: 5, title: 'Intermediate SQL',       url: null, checks: [], quizzes: [], challenges: [] },
+    { n: 6, title: 'Real-world data',        url: null, checks: [], quizzes: [], challenges: [] },
+    { n: 7, title: 'Speed and patterns',     url: null, checks: [], quizzes: [], challenges: [] },
+    { n: 8, title: 'Dialects + job-ready',   url: null, checks: [], quizzes: [], challenges: [] }
+  ];
+
+  function save(k, v) { try { localStorage.setItem(PFX + k, String(v)); } catch (e) {} }
+  function load(k) { try { return localStorage.getItem(PFX + k); } catch (e) { return null; } }
+  function isDone(k) { return load(k) === '1' || load(k) === 'correct'; }
+
+  function allKeys() {
+    var ks = [];
+    LEVELS.forEach(function (L) {
+      L.checks.forEach(function (k) { ks.push('check:' + k); });
+      L.quizzes.forEach(function (k) { ks.push('quiz:' + k); });
+      L.challenges.forEach(function (k) { ks.push('chal:' + k); });
+    });
+    return ks;
+  }
+
+  function levelStats(L) {
+    var keys = [];
+    L.checks.forEach(function (k) { keys.push('check:' + k); });
+    L.quizzes.forEach(function (k) { keys.push('quiz:' + k); });
+    L.challenges.forEach(function (k) { keys.push('chal:' + k); });
+    var total = keys.length, done = 0;
+    keys.forEach(function (k) { if (isDone(k)) done++; });
+    return { done: done, total: total, pct: total ? Math.round(100 * done / total) : 0 };
+  }
+
+  /* ---- interactive checkboxes ---- */
+  function wireChecks() {
+    Array.prototype.forEach.call(document.querySelectorAll('input.save-check'), function (box) {
+      var key = 'check:' + box.getAttribute('data-key');
+      box.checked = isDone(key);
+      box.addEventListener('change', function () {
+        save(key, box.checked ? '1' : '0');
+      });
+    });
+  }
+
+  /* ---- multiple-choice quizzes ---- */
+  function wireQuizzes() {
+    Array.prototype.forEach.call(document.querySelectorAll('.mcq'), function (q) {
+      var key = 'quiz:' + q.getAttribute('data-key');
+      var answer = q.getAttribute('data-answer');
+      var why = q.querySelector('.mcq-why');
+      var opts = q.querySelectorAll('.mcq-opt');
+      function paint(state, chosen) {
+        Array.prototype.forEach.call(opts, function (b) {
+          b.classList.remove('mcq-right', 'mcq-wrong');
+          if (state === 'correct' && b.getAttribute('data-opt') === answer) b.classList.add('mcq-right');
+          if (state === 'wrong' && b === chosen) b.classList.add('mcq-wrong');
+        });
+        if (why) why.hidden = (state !== 'correct');
+      }
+      if (isDone(key)) paint('correct');
+      Array.prototype.forEach.call(opts, function (b) {
+        b.addEventListener('click', function () {
+          if (b.getAttribute('data-opt') === answer) {
+            save(key, 'correct');
+            paint('correct');
+          } else {
+            paint('wrong', b);
+          }
+        });
+      });
+    });
+  }
+
+  /* ---- progress page ---- */
+  function renderProgress() {
+    var root = document.getElementById('progress-root');
+    if (!root) return;
+    var html = '';
+    var doneAll = 0, totalAll = 0;
+    LEVELS.forEach(function (L) {
+      var s = levelStats(L);
+      doneAll += s.done; totalAll += s.total;
+      var status;
+      if (L.url === null) {
+        status = '<em>in build</em>';
+      } else if (s.total === 0) {
+        status = '<em>nothing saved yet</em>';
+      } else {
+        status = '<div class="bar"><div class="bar-fill" style="width:' + s.pct + '%"></div></div> ' +
+                 s.done + ' / ' + s.total + ' (' + s.pct + '%)';
+      }
+      var link = L.url ? '<a href="' + L.url + '">Level ' + L.n + ' - ' + L.title + '</a>'
+                       : 'Level ' + L.n + ' - ' + L.title;
+      html += '<div class="progress-row"><div class="progress-name">' + link + '</div>' +
+              '<div class="progress-stat">' + status + '</div></div>';
+    });
+    var pctAll = totalAll ? Math.round(100 * doneAll / totalAll) : 0;
+    document.getElementById('progress-overall').textContent =
+      'Overall: ' + doneAll + ' / ' + totalAll + ' items (' + pctAll + '%)';
+    root.innerHTML = html;
+  }
+
+  /* ---- export / import ---- */
+  function wireExportImport() {
+    var ex = document.getElementById('progress-export');
+    var im = document.getElementById('progress-import');
+    if (ex) {
+      ex.addEventListener('click', function () {
+        var data = {};
+        allKeys().forEach(function (k) {
+          var v = load(k);
+          if (v !== null) data[k] = v;
+        });
+        var blob = new Blob([JSON.stringify({ program: 'database-learning-path', saved: new Date().toISOString(), progress: data }, null, 2)],
+          { type: 'application/json' });
+        var a = document.createElement('a');
+        a.href = URL.createObjectURL(blob);
+        a.download = 'database-learning-path-progress.json';
+        a.click();
+        URL.revokeObjectURL(a.href);
+      });
+    }
+    if (im) {
+      im.addEventListener('change', function () {
+        var f = im.files && im.files[0];
+        if (!f) return;
+        var r = new FileReader();
+        r.onload = function () {
+          try {
+            var parsed = JSON.parse(r.result);
+            var data = parsed.progress || parsed;
+            Object.keys(data).forEach(function (k) {
+              if (typeof data[k] === 'string') save(k, data[k]);
+            });
+            location.reload();
+          } catch (e) {
+            alert('Could not read that file. Use the JSON file this site exports.');
+          }
+        };
+        r.readAsText(f);
+      });
+    }
+  }
+
+  /* ---- resume banner on the home page ---- */
+  function resumeBanner() {
+    var el = document.getElementById('resume-banner');
+    if (!el) return;
+    var started = allKeys().some(isDone);
+    var target = null;
+    for (var i = 0; i < LEVELS.length; i++) {
+      var L = LEVELS[i];
+      if (L.url === null) break;
+      var s = levelStats(L);
+      if (s.done < s.total) { target = L; break; }
+    }
+    if (!started) {
+      el.innerHTML = 'New here? Start with <a href="level-0.html">Level 0 - Foundations</a>.';
+    } else if (target) {
+      el.innerHTML = 'Welcome back. Continue: <a href="' + target.url + '">Level ' + target.n +
+        ' - ' + target.title + '</a> · <a href="progress.html">my progress</a>';
+    } else {
+      el.innerHTML = 'All published levels complete. The next level publishes soon · <a href="progress.html">my progress</a>';
+    }
+  }
+
+  document.addEventListener('DOMContentLoaded', function () {
+    wireChecks();
+    wireQuizzes();
+    renderProgress();
+    wireExportImport();
+    resumeBanner();
+  });
+
+  window.DBLP = { save: save, load: load, isDone: isDone, LEVELS: LEVELS, levelStats: levelStats };
+})();
