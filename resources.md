@@ -32,6 +32,15 @@ Every resource this path uses. All links checked on **November 29, 2026**. All f
 - **SQLite documentation** · <https://www.sqlite.org/docs.html> — the exact rules for the engine the playground uses.
 - **Microsoft T-SQL reference** · <https://learn.microsoft.com/en-us/sql/t-sql/> — for Level 8 and job ads that name SQL Server.
 
+## Free video courses (links checked)
+
+I opened these pages and confirmed what is written here. I did not watch them end to end, so judge the quality yourself.
+
+- **SQL Tutorial - Full Database Course for Beginners** on YouTube, from the freeCodeCamp channel, taught by Mike Dane: [watch](https://www.youtube.com/watch?v=HXV3zeQKqGY). It is about 4 hours 20 minutes (per its listing on [Class Central](https://www.classcentral.com/course/freecodecamp-sql-tutorial-full-database-course-for-beginners-104803), which marks it free) and it installs and uses **MySQL**, while this site's playground is SQLite. The basics carry over; Level 8 lists the differences. Good for Levels 0 to 3.
+- **CS50's Introduction to Databases with SQL** (Harvard): [course page](https://cs50.harvard.edu/sql/). The page exists and carries the course materials; check it for the current lecture videos and whether certificates cost money before you rely on one.
+
+Not listed: Khan Academy's SQL course, because its page would not load for me (a bot check), so I could not confirm it.
+
 ## How these were chosen
 
 Abood prefers established free providers over ad-hoc teaching, and cares whether a course gives a certificate. This list keeps to official or widely used sources, all free, and labels certificates and badges exactly as they are.
