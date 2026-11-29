@@ -78,7 +78,7 @@ This is the whole path on one page. Each level: goal, resources (all free), prac
 
 **Checkpoint:** quiz + turn a SCAN into a SEARCH on the 20k-row readings table, then compute streaks and sessions. → [Level 7 page](level-7.html)
 
-## Level 8 — Dialects and job-ready 🚧 in build
+## Level 8 — Dialects and job-ready ✅ published
 
 **Goal:** move between SQLite, SQL Server (T-SQL) and PostgreSQL; interview gotchas; honest CV and LinkedIn wording; the capstone.
 
