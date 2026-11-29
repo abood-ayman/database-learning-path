@@ -30,21 +30,21 @@ This is the whole path on one page. Each level: goal, resources (all free), prac
 
 **Checkpoint:** quiz + the one-table tracker project. → [Level 1 page](level-1.html)
 
-## Level 2 — Many tables 🚧 in build
+## Level 2 — Many tables ✅ published
 
 **Goal:** relationships in practice: INNER/LEFT JOIN, set operations (UNION/INTERSECT/EXCEPT), many-to-many with junction tables, and the fan-out trap.
 
 **Practice:** sql-practice exercises 01, 08, 13, 24, 27, 36, 43, 45, 48 + `notes/joins_cheat_sheet.md`.
 
-**Checkpoint:** a two-table report with a JOIN that keeps empty rows, and one query proving you avoided fan-out double counting.
+**Checkpoint:** quiz + the tracker-v2 project. → [Level 2 page](level-2.html)
 
-## Level 3 — Reports 🚧 in build
+## Level 3 — Reports ✅ published
 
 **Goal:** GROUP BY and HAVING, conditional aggregation with CASE and FILTER, pivots, monthly reports, new-vs-returning, cohorts, weighted averages.
 
 **Practice:** sql-practice exercises 05, 09, 21, 28, 32, 33, 34, 37, 47, 53, 60, 67, 69 + `notes/clause_order_notes.md`.
 
-**Checkpoint:** a monthly report built from raw daily rows, with subtotals and a totals check.
+**Checkpoint:** quiz + the monthly report project. → [Level 3 page](level-3.html)
 
 ## Level 4 — Design 🚧 in build
 
