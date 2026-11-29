@@ -50,6 +50,21 @@
   <code>maintenance_windows</code> (4). Nothing you type leaves your device.</p>
   <p class="note">Passed challenges are saved on your device and count toward
   <a href="progress.html">your progress</a>.</p>
+  <details>
+    <summary><strong>Show the tables and columns</strong></summary>
+    <ul style="margin-bottom:0">
+      <li><code>sites</code> — id, name, city, opened_date</li>
+      <li><code>workers</code> — id, name, role, site_id, hired_date</li>
+      <li><code>daily_reports</code> — id, site_id, report_date, units, hours, notes</li>
+      <li><code>welding_records</code> — id, report_id, weld_count, passed</li>
+      <li><code>supplier_feed</code> — shipment_id, site, qty, delivered_on, supplier <em>(messy on purpose, Level 6)</em></li>
+      <li><code>readings</code> — id, machine_id, ts, temp, rpm <em>(20,000 rows, Level 7)</em></li>
+      <li><code>logins</code> — id, user_name, login_ts</li>
+      <li><code>maintenance_windows</code> — id, site_id, start_ts, end_ts, job</li>
+    </ul>
+    <p class="note">You can also ask SQLite directly: <code>SELECT name FROM sqlite_master WHERE type='table';</code>
+    and <code>PRAGMA table_info(daily_reports);</code></p>
+  </details>
 </div>
 
 <div class="panel">
