@@ -219,9 +219,9 @@ EXPLAIN QUERY PLAN SELECT * FROM workers WHERE id = 3;
 ```
 
 ```
-detail
-------
-SEARCH workers USING INTEGER PRIMARY KEY (rowid=?)
+id  parent  notused  detail
+--  ------  -------  ------
+2   0       0       SEARCH workers USING INTEGER PRIMARY KEY (rowid=?)
 ```
 
 **Your turn:** Same query, filtering on a column with no index, e.g. `name`: does it SCAN or SEARCH? Try it.
