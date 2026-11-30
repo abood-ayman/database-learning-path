@@ -392,7 +392,7 @@ Auto-checked challenges for this level, with hints and a solved counter: [Level 
 <button class="mcq-opt" data-opt="b">a trigger to stop it</button>
 <button class="mcq-opt" data-opt="c">at least two tables</button>
 <button class="mcq-opt" data-opt="d">a window function</button>
-<p class="mcq-why" hidden>Without the stop condition (WHERE x &lt; 5) it would never end - SQLite caps it, but never rely on that.</p>
+<p class="mcq-why" hidden>Without the stop condition (WHERE x &lt; 5) it would never end on its own. SQLite does not stop it for you (it runs until you add a LIMIT, a stop condition, or the program is killed), so always write the stop.</p>
 </div>
 
 <div class="mcq" data-key="l5q6" data-answer="d">
