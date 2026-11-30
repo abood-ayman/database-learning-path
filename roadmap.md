@@ -58,7 +58,7 @@ This is the whole path on one page. Each level: goal, resources (all free), prac
 
 **Goal:** subqueries and correlated subqueries, CTEs including recursive ones, window functions and frames, top-N per group, pagination.
 
-**Practice:** sql-practice exercises 02, 06, 11, 15, 17, 19, 20, 22, 23, 26, 30, 35, 38, 44, 50, 51, 52, 58, 59, 61, 62.
+**Practice:** sql-practice exercises 02, 06, 11, 15, 17, 19, 20, 22, 23, 26, 30, 35, 38, 44, 50, 52, 59, 61, 62 (optional extras: 51, 58).
 
 **Checkpoint:** quiz + the tracker analytics project. → [Level 5 page](level-5.html)
 
