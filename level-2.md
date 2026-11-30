@@ -371,7 +371,7 @@ The third query is the interview favorite: "show everything, even what has no ma
 
 <label class="task"><input type="checkbox" class="save-check" data-key="l2-done-4"> I can spot fan-out and fix it by aggregating before joining</label>
 
-<label class="task"><input type="checkbox" class="save-check" data-key="l2-done-5"> I finished the tracker v2 project and the 10 practice files</label>
+<label class="task"><input type="checkbox" class="save-check" data-key="l2-done-5"> I finished the tracker v2 project and the 9 practice files</label>
 
 **Next:** [Level 3 - Reports](level-3.html)
 
