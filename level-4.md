@@ -38,7 +38,7 @@ INSERT INTO reports_wide VALUES
 **Normalization** is the cure, in three steps:
 
 - **1NF — atomic values, no repeating groups:** one fact per cell (no "Omar, Sara" in one worker cell).
-- **2NF — every non-key column depends on the whole key:** `site_city` depends on the site, not on the report → it leaves this table.
+- **2NF — when the key has several columns, every non-key column depends on the whole key, not just part of it:** e.g. in a table keyed by (report_id, worker_id), a worker's role depends only on the worker → it moves to `workers`. (With a one-column key, 2NF holds automatically.)
 - **3NF — no column depends on another non-key column:** city depends on site_name, not on the report id → it lives only in `sites`.
 
 The result is exactly the design our seed data uses: `sites`, `workers`, `daily_reports`, `welding_records`, connected by keys. (Deep dive with before/after: `notes/database_design_basics.md`.)
@@ -67,6 +67,7 @@ The result is exactly the design our seed data uses: `sites`, `workers`, `daily_
 ## 2. Constraints — rules the database enforces forever
 
 ```sql
+PRAGMA foreign_keys = ON;   -- SQLite only: foreign keys are OFF until you turn them on
 CREATE TABLE courses_ok (
   id INTEGER PRIMARY KEY,
   title TEXT NOT NULL UNIQUE,
@@ -91,7 +92,7 @@ id  title  hours  site_id
 1   SQL    10     1
 ```
 
-Note: in SQLite, foreign key enforcement needs `PRAGMA foreign_keys = ON;` per connection (the playground runs it for its seed; remember it in your own files). SQL Server and PostgreSQL enforce by default. (Deep dive: exercises 03, 25, 49.)
+Note: in SQLite, foreign key enforcement needs `PRAGMA foreign_keys = ON;` per connection (it is OFF by default, in the playground too, so the block above turns it on first; remember to do the same in your own files). SQL Server and PostgreSQL enforce by default. (Deep dive: exercises 03, 25, 49.)
 
 ## 3. Draw it first — the ERD
 
@@ -246,7 +247,7 @@ Pick one: a clinic (patients, visits, treatments), a small shop (products, order
 
 <label class="task"><input type="checkbox" class="save-check" data-key="l4-done-4"> I can write a view and a trigger and say what each is for</label>
 
-<label class="task"><input type="checkbox" class="save-check" data-key="l4-done-5"> I finished the design project and the 8 practice files</label>
+<label class="task"><input type="checkbox" class="save-check" data-key="l4-done-5"> I finished the design project and the 6 practice files, the design notes and the case study</label>
 
 **Next:** [Level 5 - Intermediate SQL](level-5.html)
 
