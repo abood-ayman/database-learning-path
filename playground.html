@@ -30,6 +30,11 @@
   .status-bad { color: var(--bad); font-weight: 600; }
   .bank-btn { display: inline-block; padding: 8px 12px; border: 1px solid #0969da; border-radius: 6px; color: #0969da; text-decoration: none; font-weight: 600; }
   @media (max-width: 640px) { .bank-btn { display: block; text-align: center; padding: 12px; font-size: 16px; } #challenge { width: 100%; margin-top: 4px; } }
+  /* mobile overflow: wide result tables and code scroll inside their box instead of the page */
+  #out, #expected-box { overflow-x: auto; max-width: 100%; }
+  pre { overflow-x: auto; max-width: 100%; }
+  .panel, .hint-box, #solution-box { overflow-wrap: anywhere; }
+  @media (max-width: 480px) { main { padding: 0 10px 40px; } .panel { padding: 12px; } table { font-size: 13px; } th, td { padding: 4px 6px; } button { padding: 10px 14px; } }
   .hint-box { background: #fff8c5; border: 1px solid #bf8700; border-radius: 8px; padding: 10px 14px; }
   #expected-box table { margin: 8px 0; }
   #expected-box td, #expected-box th { border: 1px solid #d0d7de; padding: 4px 10px; text-align: left; }
@@ -1745,4 +1750,4 @@
 })();
 </script>
 </body>
-        </html>
+</html>
