@@ -93,8 +93,10 @@ SQLite must run `date()` on every row before it can compare, so no SEARCH is pos
 ```sql
 -- 2. a leading wildcard
 WHERE job LIKE '%inspection'   -- always a scan
-WHERE job LIKE 'belt%'         -- can search an index on job
+WHERE job LIKE 'belt%'         -- can use an index only if it was built for it (see note)
 ```
+
+**Note:** in SQLite a plain index on `job` is **not** used for `LIKE 'belt%'`, because `LIKE` ignores case but the index does not (tested on SQLite 3.37: the plan says `SCAN`). Two fixes: build the index as `CREATE INDEX idx_job ON t(job COLLATE NOCASE)`, or write the range yourself: `job >= 'belt' AND job < 'belu'`, which does `SEARCH` on a plain index. Other databases differ, so check your plan with `EXPLAIN`.
 
 ## Keyset pagination (why deep OFFSET is slow)
 
