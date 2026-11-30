@@ -222,7 +222,16 @@ WHERE iso_date IS NOT NULL AND iso_date NOT LIKE '____-__-__';
 0
 ```
 
-**Stage 5: dedupe and summarize.** After the DELETE from the duplicates section above, 15 rows remain. Now the data is trustworthy enough to answer questions:
+**Stage 5: dedupe and summarize.** The Stage 4 table above shows all 16 rows, including the duplicate (1005 and 1006). Remove the copy from `shipments_clean` the same way as in the duplicates section, now using the cleaned columns. This leaves 15 rows (1006 is gone):
+
+```sql
+DELETE FROM shipments_clean
+WHERE rowid NOT IN (
+  SELECT MIN(rowid) FROM shipments_clean GROUP BY site, qty, iso_date
+);
+```
+
+Now the data is trustworthy enough to answer questions:
 
 ```sql
 SELECT site, SUM(qty) AS total_qty
