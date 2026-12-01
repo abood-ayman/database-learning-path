@@ -8,6 +8,8 @@ title: T-SQL for SQL Server jobs
 
 Why this page exists: SQL Server speaks its own dialect, T-SQL, which differs from the SQLite used on the rest of this site. Everything in Levels 0-7 transfers; this page covers what is different or extra.
 
+**Want exercises?** There are 8 with answers on the [T-SQL practice page](tsql-practice.html).
+
 ## 1. Clustered vs nonclustered indexes
 
 Source: [Clustered and nonclustered indexes](https://learn.microsoft.com/en-us/sql/relational-databases/indexes/clustered-and-nonclustered-indexes-described).
