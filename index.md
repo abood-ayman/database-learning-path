@@ -37,7 +37,7 @@ Nine levels. Each one builds on the one before and ends with a quiz and a small 
 - **[Story lab](story.html)** — a made-up case to solve with SQL; answers are checked in your browser.
 - **[Interview mode](playground.html#interview)** — 5 random questions, 20 minutes, first-try passes counted. Practice, not a real interview.
 - **[Today's challenge](playground.html#daily)** — one challenge a day from the bank; your streak is on [My progress](progress.html), with badges and a printable progress card (not a certificate).
-- **[T-SQL for SQL Server](tsql.html)** — the SQL Server side (clustered indexes, stored procedures, TRY...CATCH), with an honest note on what was and was not run, and a free place to run it.
+- **[T-SQL for SQL Server](tsql.html)** — the SQL Server side (clustered indexes, stored procedures, TRY...CATCH), with an honest note on what was and was not run, and a free place to run it. Plus [8 T-SQL practice exercises](tsql-practice.html) with answers.
 - **[بالعربي: صفحة البداية](ar.html)** — a short Arabic start page (the lessons themselves are in English).
 - **[The problem bank](bank.html)** — every auto-checked challenge in one list, with difficulty, topic tags, filters and your solved count.
 - **[Free resources, verified](resources.html)** — every course and tool this path uses, with honest cost and certificate notes.
