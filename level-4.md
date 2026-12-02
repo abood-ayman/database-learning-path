@@ -24,12 +24,12 @@ CREATE TABLE reports_wide (
   worker_name TEXT, worker_role TEXT
 );
 INSERT INTO reports_wide VALUES
-  (1,'North Dock','Suez','2025-10-01',12,'Omar Hassan','welder'),
-  (2,'North Dock','Suez','2025-10-02',15,'Omar Hassan','welder'),
+  (1,'North Dock','Tanta','2025-10-01',12,'Omar Hassan','welder'),
+  (2,'North Dock','Tanta','2025-10-02',15,'Omar Hassan','welder'),
   (3,'Canal Yard','Ismailia','2025-10-01',20,'Karim Nabil','welder');
 ```
 
-"Suez" and "Omar Hassan, welder" are stored again on every row. Three problems follow:
+"Tanta" and "Omar Hassan, welder" are stored again on every row. Three problems follow:
 
 - **Update anomaly:** the site gets renamed → you must find and fix every row, and if you miss one the data disagrees with itself.
 - **Insert anomaly:** a new site with no reports yet has nowhere to live.
