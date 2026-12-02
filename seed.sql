@@ -44,9 +44,9 @@ CREATE TABLE welding_records (
 );
 
 INSERT INTO sites (id, name, city, opened_date) VALUES
-  (1, 'North Dock',      'Suez',     '2025-01-15'),
+  (1, 'North Dock',      'Tanta',    '2025-01-15'),
   (2, 'Canal Yard',      'Ismailia', '2025-03-02'),
-  (3, 'South Terminal',  'Suez',     '2025-06-20'),
+  (3, 'South Terminal',  'Tanta',    '2025-06-20'),
   (4, 'West Depot',      'Port Said','2025-09-10');
 
 INSERT INTO workers (id, name, role, site_id, hired_date) VALUES
