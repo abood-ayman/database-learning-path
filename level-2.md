@@ -69,13 +69,13 @@ ORDER BY w.id;
 
 ```
 name           city
-Omar Hassan    Suez
-Sara Adel      Suez
+Omar Hassan    Tanta
+Sara Adel      Tanta
 Karim Nabil    Ismailia
-Mona Fathy     Suez
-Hassan Ali     Suez
+Mona Fathy     Tanta
+Hassan Ali     Tanta
 Dina Samir     Ismailia
-Tarek Mostafa  Suez
+Tarek Mostafa  Tanta
 Laila Gamal    Port Said
 ```
 
