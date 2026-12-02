@@ -19,9 +19,9 @@ SELECT name, city FROM sites;
 ```
 name            city
 --------------  ---------
-North Dock      Suez
+North Dock      Tanta
 Canal Yard      Ismailia
-South Terminal  Suez
+South Terminal  Tanta
 West Depot      Port Said
 ```
 
