@@ -153,25 +153,25 @@
       expected: {
         cols: 4,
         rows: [
-          [1, 'North Dock', 'Suez', '2025-01-15'],
+          [1, 'North Dock', 'Tanta', '2025-01-15'],
           [2, 'Canal Yard', 'Ismailia', '2025-03-02'],
-          [3, 'South Terminal', 'Suez', '2025-06-20'],
+          [3, 'South Terminal', 'Tanta', '2025-06-20'],
           [4, 'West Depot', 'Port Said', '2025-09-10']
         ]
       } },
-    { id: 'c0-2', colnames: ["name", "city"], level: 0, title: 'L0-2: Only Suez',
-      prompt: 'Show just the name and city of the sites in Suez (two columns, in any order).',
+    { id: 'c0-2', colnames: ["name", "city"], level: 0, title: 'L0-2: Only Tanta',
+      prompt: 'Show just the name and city of the sites in Tanta (two columns, in any order).',
       hint: 'You only want some rows and only two columns. Which clause keeps rows that match a condition?',
-      hint2: 'The column list goes after SELECT; the filter is WHERE city = \'Suez\'.',
-      hint3: 'SELECT name, city FROM sites WHERE city = \'Suez\';',
-      explain: 'SELECT name, city FROM sites WHERE city = \'Suez\' - WHERE keeps only matching rows, and the column list picks what you see.',
-      starter: "SELECT name, city FROM sites WHERE city = 'Suez';",
+      hint2: 'The column list goes after SELECT; the filter is WHERE city = \'Tanta\'.',
+      hint3: 'SELECT name, city FROM sites WHERE city = \'Tanta\';',
+      explain: 'SELECT name, city FROM sites WHERE city = \'Tanta\' - WHERE keeps only matching rows, and the column list picks what you see.',
+      starter: "SELECT name, city FROM sites WHERE city = 'Tanta';",
       ordered: false,
       expected: {
         cols: 2,
         rows: [
-          ['North Dock', 'Suez'],
-          ['South Terminal', 'Suez']
+          ['North Dock', 'Tanta'],
+          ['South Terminal', 'Tanta']
         ]
       } },
     { id: 'c0-3', colnames: ["COUNT(*)"], level: 0, title: 'L0-3: Count the reports',
@@ -540,16 +540,16 @@
         rows: [[6, 1.08], [7, 1.38], [8, 1.63], [15, 1.76], [18, 1.5], [22, 1.43]]
       } },
     { id: "c1-9", colnames: ["name", "city"], level: 1, title: "L1-9: Two cities",
-      prompt: "Show name and city of sites located in Suez or Port Said, ordered by name.",
+      prompt: "Show name and city of sites located in Tanta or Port Said, ordered by name.",
       hint: "Instead of chaining two conditions, is there a shorter way to say 'one of these values'?",
       hint2: "IN takes a list of values in brackets.",
       hint3: "SELECT name, city FROM sites WHERE city IN (___) ORDER BY name;",
-      explain: "IN ('Suez','Port Said') is the same as city = 'Suez' OR city = 'Port Said', and easier to read.",
-      solution: "SELECT name, city FROM sites WHERE city IN ('Suez', 'Port Said') ORDER BY name;",
+      explain: "IN ('Tanta','Port Said') is the same as city = 'Tanta' OR city = 'Port Said', and easier to read.",
+      solution: "SELECT name, city FROM sites WHERE city IN ('Tanta', 'Port Said') ORDER BY name;",
       ordered: true,
       expected: {
         cols: 2,
-        rows: [["North Dock", "Suez"], ["South Terminal", "Suez"], ["West Depot", "Port Said"]]
+        rows: [["North Dock", "Tanta"], ["South Terminal", "Tanta"], ["West Depot", "Port Said"]]
       } },
     { id: "c1-10", colnames: ["id", "units"], level: 1, title: "L1-10: Five lightest days",
       prompt: "Show id and units of the 5 reports with the fewest units, fewest first (break ties by id).",
@@ -611,13 +611,13 @@
         cols: 3,
         rows: [["North Dock", "2025-10-03", 22], ["North Dock", "2025-10-07", 31], ["South Terminal", "2025-10-08", 27]]
       } },
-    { id: "c2-7", colnames: ["role"], level: 2, title: "L2-7: Roles at Suez sites",
-      prompt: "Which different roles exist among workers at sites in the city of Suez? One column role, each role once, A to Z.",
+    { id: "c2-7", colnames: ["role"], level: 2, title: "L2-7: Roles at Tanta sites",
+      prompt: "Which different roles exist among workers at sites in the city of Tanta? One column role, each role once, A to Z.",
       hint: "The city is stored on the site, not on the worker. And you want each role only once.",
       hint2: "JOIN workers to sites, filter on the site's city, then remove repeats.",
-      hint3: "SELECT DISTINCT w.role FROM workers w JOIN sites s ON ... WHERE s.city = 'Suez' ORDER BY w.role;",
+      hint3: "SELECT DISTINCT w.role FROM workers w JOIN sites s ON ... WHERE s.city = 'Tanta' ORDER BY w.role;",
       explain: "The join lets you filter workers by a site column. DISTINCT collapses repeated roles.",
-      solution: "SELECT DISTINCT w.role FROM workers w JOIN sites s ON s.id = w.site_id WHERE s.city = 'Suez' ORDER BY w.role;",
+      solution: "SELECT DISTINCT w.role FROM workers w JOIN sites s ON s.id = w.site_id WHERE s.city = 'Tanta' ORDER BY w.role;",
       ordered: true,
       expected: {
         cols: 1,
@@ -801,15 +801,15 @@
       ordered: true,
       expected: {
         cols: 1,
-        rows: [["Ismailia"], ["Port Said"], ["Suez"]]
+        rows: [["Ismailia"], ["Port Said"], ["Tanta"]]
       } },
-    { id: "c2-9", colnames: ["name", "site"], level: 2, title: "L2-9: Workers outside Suez",
-      prompt: "Show each worker's name and their site's name, only for sites NOT in the city of Suez, ordered by worker name. Columns: name, site.",
+    { id: "c2-9", colnames: ["name", "site"], level: 2, title: "L2-9: Workers outside Tanta",
+      prompt: "Show each worker's name and their site's name, only for sites NOT in the city of Tanta, ordered by worker name. Columns: name, site.",
       hint: "The city is on the site, so you need both tables, and a 'not equal' filter.",
       hint2: "JOIN workers to sites, then WHERE with <> on the city.",
       hint3: "SELECT w.name, s.name AS site FROM workers w JOIN sites s ON s.id = w.site_id WHERE s.city <> '___' ORDER BY w.name;",
       explain: "The join exposes the site's columns; <> keeps the rows that differ.",
-      solution: "SELECT w.name, s.name AS site FROM workers w JOIN sites s ON s.id = w.site_id WHERE s.city <> 'Suez' ORDER BY w.name;",
+      solution: "SELECT w.name, s.name AS site FROM workers w JOIN sites s ON s.id = w.site_id WHERE s.city <> 'Tanta' ORDER BY w.name;",
       ordered: true,
       expected: {
         cols: 2,
@@ -837,7 +837,7 @@
       ordered: true,
       expected: {
         cols: 2,
-        rows: [["Ismailia", 7], ["Port Said", 4], ["Suez", 14]]
+        rows: [["Ismailia", 7], ["Port Said", 4], ["Tanta", 14]]
       } },
     { id: "c4-4", colnames: ["COUNT(*)"], level: 4, title: "L4-4: Foreign key table",
       prompt: "Create my_workers (id INTEGER PRIMARY KEY, name TEXT NOT NULL, site_id INTEGER REFERENCES sites(id)) and insert one row. The checker counts rows.",
@@ -1750,4 +1750,4 @@
 })();
 </script>
 </body>
-</html>
+           </html>
