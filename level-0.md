@@ -74,21 +74,21 @@ SELECT * FROM sites ORDER BY id;
 ```
 id  name            city       opened_date
 --  --------------  ---------  -----------
-1   North Dock      Suez       2025-01-15
+1   North Dock      Tanta      2025-01-15
 2   Canal Yard      Ismailia   2025-03-02
-3   South Terminal  Suez       2025-06-20
+3   South Terminal  Tanta      2025-06-20
 4   West Depot      Port Said  2025-09-10
 ```
 
 ```sql
-SELECT name, city FROM sites WHERE city = 'Suez';
+SELECT name, city FROM sites WHERE city = 'Tanta';
 ```
 
 ```
 name            city
 --------------  ----
-North Dock      Suez
-South Terminal  Suez
+North Dock      Tanta
+South Terminal  Tanta
 ```
 
 ```sql
