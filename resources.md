@@ -24,7 +24,7 @@ Every resource this path uses. All links checked on **November 29, 2026**. All f
 ## Practice and tools
 
 - **This site's [playground](playground.html)** — SQLite in your browser with made-up data and auto-checked challenges.
-- **[sql-practice](https://github.com/abood-ayman/sql-practice)** — Abood's exercise log: 70+ SQL files, each run in SQLite with its real output, grouped into tracks. This path's practice lists point into it.
+- **[sql-practice](https://github.com/abood-ayman/sql-practice)** — Abood's exercise log: 85 exercise files, each run in SQLite with its real output, grouped into tracks. This path's practice lists point into it.
 - **SQLite** · <https://www.sqlite.org/> — the free database engine everything here runs on. Also available as a tiny download for offline practice (optional; the playground needs no install).
 
 ## Reference (when you forget syntax)
