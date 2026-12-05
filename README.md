@@ -31,11 +31,13 @@ Me — Abdullah Ayman — and anyone else starting databases from zero. Everythi
 
 The full map with resources, practice and checkpoints: **[roadmap.md](roadmap.md)**.
 
+**The interactive program (Arabic):** **[program.html](program.html)** — the eight units in one place, each with 3 lessons and 6 auto-checked exercises (48 in total), with progress saved on your device.
+
 ## How the chain works
 
 - Every level opens with **"Builds on"** and closes with **"Next"**, so you always know where you are.
 - Every level ends with a **quiz** and a **small project**. You only move on when the checklist is honest.
-- Practice exercises live in my other repo, **[sql-practice](https://github.com/abood-ayman/sql-practice)**: 70+ small SQL files, each one run in SQLite with its real output. Each level tells you exactly which exercises to do.
+- Practice exercises live in my other repo, **[sql-practice](https://github.com/abood-ayman/sql-practice)**: 85 small SQL files, each one run in SQLite with its real output. Each level tells you exactly which exercises to do.
 - The **[playground](playground.html)** runs SQL in your browser (SQLite via WebAssembly) with made-up practice data loaded. No install, no account.
 
 ## Start here
