@@ -75,8 +75,19 @@
       "ex": 6,
       "bytes_original": 972862,
       "md5_original": "c89d397289d3637d1e6e103e6d4787f0",
-      "bytes_published": 974313,
-      "md5_published": "42b42ad0186654ca0206fe9e062248f2"
+      "bytes_published": 974314,
+      "md5_published": "8a06c4caac4c3c22e0ee4b9669dff84b"
+    },
+    {
+      "n": 8,
+      "title": "اللهجات والتوظيف",
+      "file": "unit-8.html",
+      "lessons": 3,
+      "ex": 6,
+      "bytes_original": 984124,
+      "md5_original": "40dd16b4f13f9164f6be62bc7a1cfbd7",
+      "bytes_published": 985577,
+      "md5_published": "1df49b4563fc3e7dabdd5becd28f355f"
     }
   ]
 }
