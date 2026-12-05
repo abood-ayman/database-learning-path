@@ -92,6 +92,7 @@ This is the whole path on one page. Each level: goal, resources (all free), prac
 
 ## Extras along the way
 
+- [The interactive program (Arabic)](program.html): the eight units in one place, each with 3 lessons and 6 exercises checked in the browser, progress saved on your device.
 - [Micro-lessons](micro.html): eight 2-3 minute warm-ups.
 - [Story lab](story.html): a made-up case solved with SQL.
 - [Interview mode](playground.html#interview) and [today's challenge](playground.html#daily) in the playground.
