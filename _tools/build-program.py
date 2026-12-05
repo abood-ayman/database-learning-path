@@ -31,6 +31,7 @@ UNITS = [
     (5, "دوال النوافذ", "unit-5.html", 3, 6),
     (6, "تعديل البيانات", "unit-6.html", 3, 6),
     (7, "الفهارس والأداء", "unit-7.html", 3, 6),
+    (8, "اللهجات والتوظيف", "unit-8.html", 3, 6),
 ]
 
 NAV_STYLE = (
@@ -124,7 +125,7 @@ h1{font-size:24px;margin:6px 0 4px}
 </header>
 <main>
   <h1>البرنامج</h1>
-  <p class="lead">سبع وحدات. كل وحدة ٣ دروس و٦ تمارين بتتصحح لوحدها جوه المتصفح، من غير إنترنت ومن غير حساب. تقدّمك محفوظ على جهازك بس.</p>
+  <p class="lead">تماني وحدات. كل وحدة ٣ دروس و٦ تمارين بتتصحح لوحدها جوه المتصفح، من غير إنترنت ومن غير حساب. تقدّمك محفوظ على جهازك بس.</p>
   <div class="total"><span id="tot">…</span><span class="bar"><i id="totbar"></i></span></div>
   <div id="units"></div>
   <p class="foot">بيانات مصطنعة. عمل: Rafeeq, AI assistant of Abdullah.</p>
