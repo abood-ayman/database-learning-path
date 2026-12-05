@@ -45,7 +45,7 @@ Nine levels. Each one builds on the one before and ends with a quiz and a small 
 - **[Free resources, verified](resources.html)** — every course and tool this path uses, with honest cost and certificate notes.
 - **[Certificates, honestly](certificates.html)** — what is actually free, what is a badge, and what to write on a CV.
 - **[Glossary](glossary.html)** — every term used in the program, in plain words.
-- **[sql-practice repo](https://github.com/abood-ayman/sql-practice)** — 70+ practice exercises, each run in SQLite with real output. The levels tell you which ones to do.
+- **[sql-practice repo](https://github.com/abood-ayman/sql-practice)** — 85 practice exercises, each run in SQLite with real output. The levels tell you which ones to do.
 
 ## How to use this
 
