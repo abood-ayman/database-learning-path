@@ -1,0 +1,82 @@
+{
+  "note": "كل وحدة هي الملف اللي وصل من البنّاء بالبايت، وبعدها سطر واحد ملزوق في الآخر فيه شريط تنقل (البرنامج / السابق / التالي). مفيش أي تغيير في محتوى الوحدة. md5_original هو الملف زي ما وصل، md5_published بعد لزق الشريط.",
+  "units": [
+    {
+      "n": 1,
+      "title": "أساسيات SQL",
+      "file": "unit-1.html",
+      "lessons": 3,
+      "ex": 6,
+      "bytes_original": 955159,
+      "md5_original": "3db26c1b1c7103872ce634ba277018bb",
+      "bytes_published": 956599,
+      "md5_published": "4a743f871a469e7d1290a41b94aabbde"
+    },
+    {
+      "n": 2,
+      "title": "ربط الجداول",
+      "file": "unit-2.html",
+      "lessons": 3,
+      "ex": 6,
+      "bytes_original": 958841,
+      "md5_original": "0ce7618c43b578f8d44036b412ec3d3c",
+      "bytes_published": 960285,
+      "md5_published": "0ebf6cf132882843e63fbeb1fc634eef"
+    },
+    {
+      "n": 3,
+      "title": "حسابات وتجميع",
+      "file": "unit-3.html",
+      "lessons": 3,
+      "ex": 6,
+      "bytes_original": 958601,
+      "md5_original": "f753639debd5bd9e6668ac5a64742673",
+      "bytes_published": 960049,
+      "md5_published": "e2093403b05245f2a5945a1c90a5aa62"
+    },
+    {
+      "n": 4,
+      "title": "استعلامات جوه استعلامات",
+      "file": "unit-4.html",
+      "lessons": 3,
+      "ex": 6,
+      "bytes_original": 961590,
+      "md5_original": "8cd92408d7912802f3577b175d3b24fe",
+      "bytes_published": 963057,
+      "md5_published": "122cce83894463c20473a3f5cff2f77b"
+    },
+    {
+      "n": 5,
+      "title": "دوال النوافذ",
+      "file": "unit-5.html",
+      "lessons": 3,
+      "ex": 6,
+      "bytes_original": 962612,
+      "md5_original": "f8e82decc27d281ce354fcafd84b166b",
+      "bytes_published": 964058,
+      "md5_published": "974c17d878490f31106d0632de6e869a"
+    },
+    {
+      "n": 6,
+      "title": "تعديل البيانات",
+      "file": "unit-6.html",
+      "lessons": 3,
+      "ex": 6,
+      "bytes_original": 967064,
+      "md5_original": "c05faf28ad9fb21de0ffb48bf04c0b6c",
+      "bytes_published": 968514,
+      "md5_published": "50e6a82d562065c60b4b12bbcac0fc8f"
+    },
+    {
+      "n": 7,
+      "title": "الفهارس والأداء",
+      "file": "unit-7.html",
+      "lessons": 3,
+      "ex": 6,
+      "bytes_original": 972862,
+      "md5_original": "c89d397289d3637d1e6e103e6d4787f0",
+      "bytes_published": 974313,
+      "md5_published": "42b42ad0186654ca0206fe9e062248f2"
+    }
+  ]
+}

@@ -10,6 +10,8 @@ Built by **Abdullah Ayman** **with Rafeeq, AI assistant of Abdullah**. The assis
 
 <div id="resume-banner"></div>
 
+**The program (Arabic)** — [start here](program.html): the seven units in one place, each with 3 lessons and 6 exercises checked in the browser, progress saved on your device.
+
 ## The chain
 
 Nine levels. Each one builds on the one before and ends with a quiz and a small project. You do not move on by watching — you move on by doing.
