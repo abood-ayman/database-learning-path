@@ -217,7 +217,7 @@ Auto-checked challenges for this level: [Level 8 in the problem bank](bank.html#
 - [pgexercises.com](https://pgexercises.com/) - real PostgreSQL practice in the browser
 - [Mode SQL tutorial: advanced](https://mode.com/sql-tutorial/) - analytics-flavored SQL with a second engine's flavor
 - [SQL Server T-SQL path on Microsoft Learn](https://learn.microsoft.com/en-us/training/paths/get-started-querying-with-transact-sql) - free; remember these are completion badges, not certificates
-- [MaharaTech SQL Developer track](https://www.maharatech.gov.eg) - course pages for Database Fundamentals (740), Database Developer (2276) and Microsoft SQL Developer (2306). I confirmed these three pages exist by title; I did not verify the language, enrolment rules or certificate, so check each course page before relying on a certificate
+- [MaharaTech SQL Developer track](https://www.maharatech.gov.eg) - course pages for Database Fundamentals (740), Database Developer (2276) and Microsoft SQL Developer (2306). As the pages showed on November 29, 2026: each lists a completion certificate, and Database Developer and Microsoft SQL Developer list Arabic and English. I read the pages only, so enrolment rules, how the certificate is earned, and any accreditation are not verified; check each course page before relying on a certificate
 
 **Next:** [The Capstone](capstone.html)
 
