@@ -130,7 +130,7 @@ These are common patterns, not the result of a survey. Companies differ.
 What you can show, if you do the work yourself:
 
 - This learning path's own challenges and capstone: your passed challenges, your capstone repo with its schema, seed data, answered questions with real output, and a README with the ERD.
-- A practice repo of your own queries, like the [sql-practice repository](https://github.com/abood-ayman/sql-practice) this path was built from (73 exercises with notes on NULL handling, transactions, indexes and the optimization checklist).
+- A practice repo of your own queries, like the [sql-practice repository](https://github.com/abood-ayman/sql-practice) this path was built from (85 exercises with notes on NULL handling, transactions, indexes and the optimization checklist).
 - The capstone project (next page): one project that uses every level end to end.
 
 Be honest about how you built it. If you used an AI assistant or tutorials, say so. What matters is that you can run every query yourself, explain every design choice, and solve a new problem live. (This site was itself built with an AI assistant, and says so on the home page.) The program is built to make that skill real: the quizzes and challenges check that you did the work.
