@@ -10,7 +10,7 @@ Built by **Abdullah Ayman** **with Rafeeq, AI assistant of Abdullah**. The assis
 
 <div id="resume-banner"></div>
 
-**The program (Arabic)** — [start here](program.html): the seven units in one place, each with 3 lessons and 6 exercises checked in the browser, progress saved on your device.
+**The program (Arabic)** — [start here](program.html): the eight units in one place, each with 3 lessons and 6 exercises checked in the browser, progress saved on your device.
 
 ## The chain
 
