@@ -4,12 +4,12 @@ title: Certificates, Honestly
 
 # Certificates, honestly
 
-What each free option actually gives you, and the honest way to write it. Checked November 29, 2026.
+What each free option actually gives you, and the honest way to write it. Checked December 10, 2026.
 
 ## What is actually free
 
-- **Mahara-Tech (Database Fundamentals, Database Developer, Microsoft SQL Developer):** as stated on the course pages on November 29, 2026: the cost shows as free (the pages show an old price crossed out), each lists a **completion certificate**, and Database Developer and Microsoft SQL Developer list Arabic and English. Pages: [740](https://maharatech.gov.eg/course/view.php?id=740), [2276](https://maharatech.gov.eg/course/view.php?id=2276), [2306](https://maharatech.gov.eg/course/view.php?id=2306). I read the pages only, and did not enroll or finish a course, so enrolment rules, how the certificate is earned, what it looks like, and any accreditation are not verified. Check the rules inside the course before counting on it. If you finish one, a CV line such as "Completed Database Fundamentals, Mahara-Tech" is honest.
-- **CS50 SQL (Harvard):** as stated on its [course page](https://cs50.harvard.edu/sql/) on November 29, 2026, you can take the course free as OpenCourseWare, and you need an edX account to submit work for feedback. The page lists a **verified certificate** and a professional certificate through edX as separate options to enroll in, and I did not check their price. Whether the free route gives any certificate is not stated there, so assume it does not.
+- **Mahara-Tech (Database Fundamentals, Database Developer, Microsoft SQL Developer):** as stated on the course pages on December 10, 2026: the cost shows as free (the pages show an old price crossed out), each lists a **completion certificate**, and Database Developer and Microsoft SQL Developer list Arabic and English. Pages: [740](https://maharatech.gov.eg/course/view.php?id=740), [2276](https://maharatech.gov.eg/course/view.php?id=2276), [2306](https://maharatech.gov.eg/course/view.php?id=2306). I read the pages only, and did not enroll or finish a course, so enrolment rules, how the certificate is earned, what it looks like, and any accreditation are not verified. Check the rules inside the course before counting on it. If you finish one, a CV line such as "Completed Database Fundamentals, Mahara-Tech" is honest.
+- **CS50 SQL (Harvard):** as stated on its [course page](https://cs50.harvard.edu/sql/) on December 10, 2026, you can take the course free as OpenCourseWare, and you need an edX account to submit work for feedback. The page lists a **verified certificate** and a professional certificate through edX as separate options to enroll in, and I did not check their price. Whether the free route gives any certificate is not stated there, so assume it does not.
 - **Microsoft Learn:** free, but it gives **badges and trophies, not certificates**. On a CV, write "Completed Microsoft Learn path: Query and modify data with Transact-SQL" — never "certified".
 
 ## What not to say
