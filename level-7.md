@@ -6,7 +6,7 @@ title: Level 7 - Performance
 
 **Builds on:** [Level 6 - Real-world data](level-6.html)
 **Time:** about 6-8 hours total, split over days.
-**Next:** [Level 8 - Dialects and job-ready](level-8.html)
+**Next:** [Level 8 - Dialects and real database work](level-8.html)
 
 A query that is correct can still be slow. This level teaches you to see *why*: how SQLite (and every other database) actually finds your rows, how indexes change that, and the advanced time patterns interviews love: streaks, sessions, and overlaps.
 
@@ -304,7 +304,7 @@ Auto-checked challenges for this level: [Level 7 in the problem bank](bank.html#
 - [SQLite window function tutorial](https://sqlite.org/windowfunctions.html) - the official reference for the patterns above
 - [sql-practice exercises 12, 55, 62, 70, 71](https://github.com/abood-ayman/sql-practice) plus `notes/indexes_explain.md` and `notes/query_optimization_checklist.md`
 
-**Next:** [Level 8 - Dialects and Job-Ready](level-8.html)
+**Next:** [Level 8 - Dialects and real database work](level-8.html)
 
 <link rel="stylesheet" href="site.css">
 <script src="learn.js"></script>

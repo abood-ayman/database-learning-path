@@ -4,11 +4,11 @@ title: Capstone - The Final Project
 
 # Capstone: One Project, Every Level
 
-**Builds on:** [Level 8 - Dialects and job-ready](level-8.html)
+**Builds on:** [Level 8 - Dialects and real database work](level-8.html)
 **Time:** a weekend or two of real work.
 **Next:** this is the last stop - then go build your own.
 
-This is where the program stops feeding you steps. You get a brief, and you deliver a small database product on your own. Everything you need has been taught and practiced; nothing here is new. If you can finish the capstone, you have genuinely completed the path from beginner to job-ready SQL.
+This is where the program stops feeding you steps. You get a brief, and you deliver a small database product on your own. Everything you need has been taught and practiced; nothing here is new. If you can finish the capstone, you have genuinely completed the path from beginner to someone who can do real database work.
 
 ---
 

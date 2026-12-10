@@ -14,7 +14,7 @@ A complete, free program that takes you from **"what is a database?"** to **adva
 
 ## The chain
 
-Nine levels, plus a capstone. Each level builds on the one before and ends with a quiz and a small project. You do not move on by watching — you move on by doing.
+Nine levels plus a capstone. Most levels end with a quiz and a small project. You do not move on by watching, you move on by doing.
 
 | | Level | You learn | You prove it by |
 | --- | --- | --- | --- |
@@ -26,8 +26,8 @@ Nine levels, plus a capstone. Each level builds on the one before and ends with 
 | 5 | [Intermediate SQL](level-5.html) | subqueries, CTEs, window functions | top-N per group, running totals |
 | 6 | [Real-world data](level-6.html) | NULLs, duplicates, staged cleaning, transactions, upserts, CSV import | turning a messy feed into trustworthy totals |
 | 7 | [Performance](level-7.html) | EXPLAIN QUERY PLAN, indexes, keyset pagination, streaks/sessions/overlaps | turning a SCAN into a SEARCH |
-| 8 | [Dialects and job-ready](level-8.html) | SQLite vs PostgreSQL/MySQL/SQL Server, interviews, portfolio | translating one query into four dialects |
-| 9 | [Capstone](capstone.html) | every level in one project | your portfolio piece |
+| 8 | [Dialects and real database work](level-8.html) | SQLite vs PostgreSQL/MySQL/SQL Server, interviews, portfolio | translating one query into four dialects |
+| — | [Capstone](capstone.html) | every level in one project | your portfolio piece |
 
 
 ## The tools

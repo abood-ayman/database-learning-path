@@ -41,7 +41,7 @@
       checks: ['l7-done-1', 'l7-done-2', 'l7-done-3', 'l7-done-4', 'l7-done-5'],
       quizzes: ['l7q1', 'l7q2', 'l7q3', 'l7q4', 'l7q5', 'l7q6'],
       challenges: ['c7-1', 'c7-2', 'c7-3', 'c7-4', 'c7-5', 'c7-6', 'c7-7', 'c7-8', 'c7-9', 'c7-10'] },
-    { n: 8, title: 'Dialects + job-ready',   url: 'level-8.html',
+    { n: 8, title: 'Dialects + real work',   url: 'level-8.html',
       checks: ['l8-done-1', 'l8-done-2', 'l8-done-3', 'l8-done-4', 'l8-done-5'],
       quizzes: ['l8q1', 'l8q2', 'l8q3', 'l8q4', 'l8q5', 'l8q6', 'l8q7', 'l8q8', 'l8q9', 'l8q10', 'l8q11', 'l8q12'],
       challenges: ['c8-1', 'c8-2', 'c8-3', 'c8-4', 'c8-5', 'c8-6', 'c8-7', 'c8-8', 'c8-9', 'c8-10'] },

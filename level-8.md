@@ -1,8 +1,8 @@
 ---
-title: Level 8 - Dialects and Job-Ready
+title: Level 8 - Dialects and real database work
 ---
 
-# Level 8: Dialects and Getting Job-Ready
+# Level 8: Dialects and real database work
 
 **Builds on:** [Level 7 - Performance](level-7.html)
 **Time:** about 6-8 hours total, split over days.
@@ -114,7 +114,7 @@ Honest note: browser playgrounds cover querying. Installing and administering a 
 
 ---
 
-## Getting job-ready
+## From practice to real work
 
 ### What SQL interviews often test
 
@@ -210,7 +210,7 @@ Answers save on your device. Wrong answers let you retry.
 
 <label class="task"><input type="checkbox" class="save-check" data-key="l8-done-5"> Do a mock interview: c5-2, c7-2 and c7-3 from a blank editor, talking the whole time</label>
 
-Challenges **c8-1** to **c8-3** in the [playground](playground.html) check the SQLite side of your job-ready skills.
+Challenges **c8-1** to **c8-3** in the [playground](playground.html) check the SQLite side of these skills.
 
 ---
 

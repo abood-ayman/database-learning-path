@@ -27,7 +27,7 @@ Me — Abdullah Ayman — and anyone else starting databases from zero. Everythi
 | 5 | Intermediate SQL | Subqueries, CTEs and window functions |
 | 6 | Real-world data | Find and fix bad data, change data safely |
 | 7 | Speed and advanced patterns | Indexes, query plans, time patterns |
-| 8 | Dialects and job-ready | SQL Server and PostgreSQL, interviews, portfolio |
+| 8 | Dialects and real database work | SQL Server and PostgreSQL, interviews, portfolio |
 
 The full map with resources, practice and checkpoints: **[roadmap.md](roadmap.md)**.
 
