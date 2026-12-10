@@ -128,7 +128,7 @@ h1{font-size:24px;margin:6px 0 4px}
   <p class="lead">تماني وحدات. كل وحدة ٣ دروس و٦ تمارين بتتصحح لوحدها جوه المتصفح، من غير إنترنت بعد ما تفتح الصفحة، ومن غير حساب. تقدّمك محفوظ على جهازك بس.</p>
   <div class="total"><span id="tot">…</span><span class="bar"><i id="totbar"></i></span></div>
   <div id="units"></div>
-  <p class="foot">بيانات مصطنعة. عمل: Rafeeq, AI assistant of Abdullah.</p>
+  <p class="foot">بيانات مصطنعة. عمل: Rafeeq, my assistant.</p>
 </main>
 <script type="application/json" id="units-data">__DATA__</script>
 <script>
