@@ -6,7 +6,7 @@ title: Home
 
 A complete, free program that takes you from **"what is a database?"** to **advanced SQL and real database work** — in one connected chain, with nothing skipped.
 
-**إعداد Abdullah Ayman بمساعدة فريقه.** The assistant structures it, writes the drills with me, and checks every claim. Every SQL example on this site was **actually run in SQLite** before publishing, and all practice data is **made up**.
+**إعداد Abdullah Ayman بمساعدة رفيق، مساعدي.** The assistant structures it, writes the drills with me, and checks every claim. Every SQL example on this site was **actually run in SQLite** before publishing, and all practice data is **made up**.
 
 <div id="resume-banner"></div>
 

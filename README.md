@@ -10,7 +10,7 @@ Me — Abdullah Ayman — and anyone else starting databases from zero. Everythi
 
 ## Honesty note
 
-- This program was **curated and written by me with help from my team**. The assistant builds and checks the structure.
+- This program was **curated and written by me with help from Rafeeq, my assistant**. The assistant builds and checks the structure.
 - **Every SQL example was actually run in SQLite** before it was published, and the outputs shown are the real outputs.
 - **All practice data is made up.** No real people, companies or projects.
 - External courses and tools belong to their owners (Harvard CS50, SQLBolt, Microsoft, Mahara-Tech, and others). This site only links to them and says honestly what each one costs and gives.
