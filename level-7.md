@@ -222,19 +222,9 @@ Do not add indexes "just in case": every index is a table SQLite must update on 
 
 ---
 
-## Your turn
+## Quiz
 
-<label class="task"><input type="checkbox" class="save-check" data-key="l7-done-1"> Run EXPLAIN QUERY PLAN on a readings query, add the right index, and watch SCAN become SEARCH</label>
-
-<label class="task"><input type="checkbox" class="save-check" data-key="l7-done-2"> Show that a ts-only filter cannot search the (machine_id, ts) index, then fix it</label>
-
-<label class="task"><input type="checkbox" class="save-check" data-key="l7-done-3"> Rewrite date(ts) = '2025-10-03' as a range and confirm the plan improves</label>
-
-<label class="task"><input type="checkbox" class="save-check" data-key="l7-done-4"> Compute each site's longest reporting streak</label>
-
-<label class="task"><input type="checkbox" class="save-check" data-key="l7-done-5"> Build the sessions query and the overlap query, and explain both join/group tricks out loud</label>
-
-Challenges **c7-1** to **c7-3** in the [playground](playground.html) check you automatically.
+Answers save on your device. Wrong answers let you retry.
 
 <div class="mcq" data-key="l7q1" data-answer="a">
 <p class="mcq-q">1. In EXPLAIN QUERY PLAN output, the word that tells you every row will be read is...</p>
@@ -284,6 +274,22 @@ Challenges **c7-1** to **c7-3** in the [playground](playground.html) check you a
 <button class="mcq-opt" data-opt="d">each one starts before the other ends (a.start &lt; b.end AND b.start &lt; a.end)</button>
 <p class="mcq-why" hidden>If a starts before b ends, and b starts before a ends, neither can be entirely before or after the other. That single pair of comparisons covers every overlap shape.</p>
 </div>
+
+---
+
+## Level project: turn a SCAN into a SEARCH
+
+<label class="task"><input type="checkbox" class="save-check" data-key="l7-done-1"> Run EXPLAIN QUERY PLAN on a readings query, add the right index, and watch SCAN become SEARCH</label>
+
+<label class="task"><input type="checkbox" class="save-check" data-key="l7-done-2"> Show that a ts-only filter cannot search the (machine_id, ts) index, then fix it</label>
+
+<label class="task"><input type="checkbox" class="save-check" data-key="l7-done-3"> Rewrite date(ts) = '2025-10-03' as a range and confirm the plan improves</label>
+
+<label class="task"><input type="checkbox" class="save-check" data-key="l7-done-4"> Compute each site's longest reporting streak</label>
+
+<label class="task"><input type="checkbox" class="save-check" data-key="l7-done-5"> Build the sessions query and the overlap query, and explain both join/group tricks out loud</label>
+
+Challenges **c7-1** to **c7-3** in the [playground](playground.html) check you automatically.
 
 ---
 

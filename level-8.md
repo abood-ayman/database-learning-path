@@ -143,19 +143,9 @@ Be honest about how you built it. If you used an AI assistant or tutorials, say 
 
 ---
 
-## Your turn
+## Quiz
 
-<label class="task"><input type="checkbox" class="save-check" data-key="l8-done-1"> Rewrite the monthly rollup in PostgreSQL and MySQL syntax on db-fiddle and get the same 368 total</label>
-
-<label class="task"><input type="checkbox" class="save-check" data-key="l8-done-2"> Write the upsert in all four dialects from memory, then check against the table above</label>
-
-<label class="task"><input type="checkbox" class="save-check" data-key="l8-done-3"> Solve 10 pgexercises.com problems (joins + aggregates sections)</label>
-
-<label class="task"><input type="checkbox" class="save-check" data-key="l8-done-4"> Explain the Level 7 optimization checklist out loud in under two minutes</label>
-
-<label class="task"><input type="checkbox" class="save-check" data-key="l8-done-5"> Do a mock interview: c5-2, c7-2 and c7-3 from a blank editor, talking the whole time</label>
-
-Challenges **c8-1** to **c8-3** in the [playground](playground.html) check the SQLite side of your job-ready skills.
+Answers save on your device. Wrong answers let you retry.
 
 <div class="mcq" data-key="l8q1" data-answer="c">
 <p class="mcq-q">1. In SQL Server, the equivalent of LIMIT 10 is...</p>
@@ -207,6 +197,32 @@ Challenges **c8-1** to **c8-3** in the [playground](playground.html) check the S
 </div>
 
 ---
+
+## Your turn
+
+<label class="task"><input type="checkbox" class="save-check" data-key="l8-done-1"> Rewrite the monthly rollup in PostgreSQL and MySQL syntax on db-fiddle and get the same 368 total</label>
+
+<label class="task"><input type="checkbox" class="save-check" data-key="l8-done-2"> Write the upsert in all four dialects from memory, then check against the table above</label>
+
+<label class="task"><input type="checkbox" class="save-check" data-key="l8-done-3"> Solve 10 pgexercises.com problems (joins + aggregates sections)</label>
+
+<label class="task"><input type="checkbox" class="save-check" data-key="l8-done-4"> Explain the Level 7 optimization checklist out loud in under two minutes</label>
+
+<label class="task"><input type="checkbox" class="save-check" data-key="l8-done-5"> Do a mock interview: c5-2, c7-2 and c7-3 from a blank editor, talking the whole time</label>
+
+Challenges **c8-1** to **c8-3** in the [playground](playground.html) check the SQLite side of your job-ready skills.
+
+---
+
+## Level project: one query, four dialects
+
+The program table says you prove this level by translating one query into four dialects. This is the file that proves it.
+
+1. Take the monthly rollup from this level (the one that totals 368). Write it four times — SQLite, PostgreSQL, MySQL, SQL Server — in one file `four_dialects.sql`, with a one-line comment above each version naming the engine.
+2. Run the SQLite version in the [playground](playground.html) and paste the real output under it as a comment. If the output does not match the 368 total, fix the query, not the number.
+3. Run the PostgreSQL and MySQL versions on a free browser engine (db-fiddle, linked under Go deeper) and keep the links in the file.
+4. At the end, write five lines on what changed between engines and why: LIMIT vs TOP, identifier quoting, date functions, upsert syntax, string concatenation.
+5. Keep the file with your other level projects. It is the seed of the capstone.
 
 ## Practice challenges
 

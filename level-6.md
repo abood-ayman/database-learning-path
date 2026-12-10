@@ -317,21 +317,9 @@ Every column arrives as TEXT (that is normal — types come from *your* cleaning
 
 ---
 
-## Your turn: clean it yourself
+## Quiz
 
-Open the [playground](playground.html) and work the raw `supplier_feed` table until you can:
-
-<label class="task"><input type="checkbox" class="save-check" data-key="l6-done-1"> Find every NULL quantity and NULL date in <code>supplier_feed</code> with IS NULL</label>
-
-<label class="task"><input type="checkbox" class="save-check" data-key="l6-done-2"> Find the duplicated shipment with GROUP BY + HAVING</label>
-
-<label class="task"><input type="checkbox" class="save-check" data-key="l6-done-3"> Normalize the nine site spellings into the four official names with TRIM + CASE</label>
-
-<label class="task"><input type="checkbox" class="save-check" data-key="l6-done-4"> Convert all four date formats to ISO (run the staged UPDATEs on your own copy)</label>
-
-<label class="task"><input type="checkbox" class="save-check" data-key="l6-done-5"> Produce the per-site totals after deduping, and say exactly what changed vs. the raw feed</label>
-
-Challenges **c6-1** to **c6-3** in the playground check you automatically (cleaning in one query, without building the clean table first).
+Answers save on your device. Wrong answers let you retry.
 
 <div class="mcq" data-key="l6q1" data-answer="a">
 <p class="mcq-q">1. Why does COUNT(qty) return 14 on the 16-row supplier_feed?</p>
@@ -381,6 +369,24 @@ Challenges **c6-1** to **c6-3** in the playground check you automatically (clean
 <button class="mcq-opt" data-opt="d">Only true for small files</button>
 <p class="mcq-why" hidden>A CSV is just text; sqlite3 cannot guess your types. Declaring types and parsing values is part of your cleaning work.</p>
 </div>
+
+---
+
+## Level project: clean the supplier feed yourself
+
+Open the [playground](playground.html) and work the raw `supplier_feed` table until you can:
+
+<label class="task"><input type="checkbox" class="save-check" data-key="l6-done-1"> Find every NULL quantity and NULL date in <code>supplier_feed</code> with IS NULL</label>
+
+<label class="task"><input type="checkbox" class="save-check" data-key="l6-done-2"> Find the duplicated shipment with GROUP BY + HAVING</label>
+
+<label class="task"><input type="checkbox" class="save-check" data-key="l6-done-3"> Normalize the nine site spellings into the four official names with TRIM + CASE</label>
+
+<label class="task"><input type="checkbox" class="save-check" data-key="l6-done-4"> Convert all four date formats to ISO (run the staged UPDATEs on your own copy)</label>
+
+<label class="task"><input type="checkbox" class="save-check" data-key="l6-done-5"> Produce the per-site totals after deduping, and say exactly what changed vs. the raw feed</label>
+
+Challenges **c6-1** to **c6-3** in the playground check you automatically (cleaning in one query, without building the clean table first).
 
 ---
 

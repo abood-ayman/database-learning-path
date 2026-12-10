@@ -181,6 +181,30 @@ Take one real spreadsheet from your life (study log, expenses, anything). Write 
 
 This is the same thinking used in Level 4 (Design), so keep your answer.
 
+## Level project: your own two tables
+
+The paper task above is the thinking. This is the doing — about 20 minutes in the [playground](playground.html), nothing to install.
+
+1. Pick one thing you actually track: study sessions, spending, workouts. Copy this into the playground and rename the columns to fit:
+
+```sql
+DROP TABLE IF EXISTS entries;
+CREATE TABLE entries (
+  id INTEGER PRIMARY KEY,
+  day TEXT NOT NULL,
+  label TEXT NOT NULL,
+  amount REAL
+);
+INSERT INTO entries (day, label, amount) VALUES
+  ('2025-10-01', 'first', 30),
+  ('2025-10-02', 'second', 45),
+  ('2025-10-03', 'third', NULL);
+```
+
+2. Run `SELECT * FROM entries;` — three rows come back. Then run `SELECT label, amount FROM entries WHERE amount IS NOT NULL;` and check you get the two rows that have a number.
+3. Write your answers next to the result: which column is the primary key, what exactly is one row, and if `label` moved to its own table, which column here would point at it?
+4. Save everything as one file `my_first_tables.sql` that runs top to bottom without errors, and keep it. Level 1 builds on it.
+
 ## Done when
 
 <label class="task"><input type="checkbox" class="save-check" data-key="l0-done-1"> I can say what a table, row, column, type, primary key and foreign key are, without looking</label>

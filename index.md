@@ -14,7 +14,7 @@ A complete, free program that takes you from **"what is a database?"** to **adva
 
 ## The chain
 
-Nine levels. Each one builds on the one before and ends with a quiz and a small project. You do not move on by watching — you move on by doing.
+Nine levels, plus a capstone. Each level builds on the one before and ends with a quiz and a small project. You do not move on by watching — you move on by doing.
 
 | | Level | You learn | You prove it by |
 | --- | --- | --- | --- |
