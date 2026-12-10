@@ -185,7 +185,7 @@ This is the same thinking used in Level 4 (Design), so keep your answer.
 
 The paper task above is the thinking. This is the doing — about 20 minutes in the [playground](playground.html), nothing to install.
 
-1. Pick one thing you actually track: study sessions, spending, workouts. Copy this into the playground and rename the columns to fit:
+Pick one thing you actually track: study sessions, spending, workouts. Copy this into the playground and rename the columns to fit:
 
 ```sql
 DROP TABLE IF EXISTS entries;
@@ -199,19 +199,16 @@ INSERT INTO entries (day, label, amount) VALUES
   ('2025-10-01', 'first', 30),
   ('2025-10-02', 'second', 45),
   ('2025-10-03', 'third', NULL);
-```
-
-This one only builds the table, so **Run this** answers "Done. No result rows" — that is the correct answer here.
-
-2. Now read it back. Run this and check you get three rows:
-
-```sql
 SELECT * FROM entries;
 ```
 
-3. Run `SELECT label, amount FROM entries WHERE amount IS NOT NULL;` — two rows come back, because the third amount is NULL and NULL never passes a comparison.
-4. Write your answers next to the result: which column is the primary key, what exactly is one row, and if `label` moved to its own table, which column here would point at it?
-5. Save everything as one file `my_first_tables.sql` that runs top to bottom without errors, and keep it. Level 1 builds on it.
+Press **Run this**. The first three statements build the table and the last line reads it back, so the output under the block should be your three rows.
+
+Now press **Edit**, change the last line to `SELECT label, amount FROM entries WHERE amount IS NOT NULL;` and run again. Two rows come back, because the third amount is NULL and NULL never passes a comparison.
+
+Then write your answers next to the output: which column is the primary key, what exactly is one row, and if `label` moved to its own table, which column here would point at it?
+
+Last step: save the whole thing as one file `my_first_tables.sql` that runs top to bottom without errors, and keep it. Level 1 builds on it.
 
 ## Done when
 
