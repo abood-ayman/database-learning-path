@@ -202,7 +202,7 @@ function hint(res,q,ex){
  return res}
 
 /* ---------------- views ---------------- */
-function home(){var p=prog(),h='<h1>الوحدة 3: حسابات وتجميع</h1>'+(window.SINGLE_FILE?'<p class="note">نسخة محلية: كل حاجة جوه الملف ده، وبتشتغل من غير إنترنت.</p>':'')+'<p>3 دروس و6 تمارين. الدروس بـT-SQL (SQL Server)، والتمارين بتتصحح تلقائيًا على SQLite جوه المتصفح. الفروق بينهم في <a href="#/diff">صفحة الفروقات</a>.</p>',n=0;
+function home(){var p=prog(),h='<h1>الوحدة 3: حسابات وتجميع</h1>'+(window.SINGLE_FILE?'<p class="note">نسخة الموقع: محرك SQL بيتحمّل من مجلد engine اللي جنب الصفحة. لو نزّلت الملفات على جهازك، افتحها من سيرفر محلي.</p>':'')+'<p>3 دروس و6 تمارين. الدروس بـT-SQL (SQL Server)، والتمارين بتتصحح تلقائيًا على SQLite جوه المتصفح. الفروق بينهم في <a href="#/diff">صفحة الفروقات</a>.</p>',n=0;
  L.forEach(function(l){var d=l.ex.every(function(e){return p[e.id]});if(d)n++;
   h+='<div class="card'+(d?' done':'')+'"><b>درس '+l.id+': '+tt(l.title)+'</b> '+(d?'<span class="badge">خلصان</span>':'')+'<br><a class="btn" href="#/l/'+l.id+'">افتح الدرس</a></div>'});
  h+='<p>خلّصت '+n+' من 3 دروس. '+(n==3?'<a class="btn" href="#/cert">شهادة الإنجاز</a>':'')+'</p>';app.innerHTML=h}
