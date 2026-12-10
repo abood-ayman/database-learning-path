@@ -201,9 +201,17 @@ INSERT INTO entries (day, label, amount) VALUES
   ('2025-10-03', 'third', NULL);
 ```
 
-2. Run `SELECT * FROM entries;` — three rows come back. Then run `SELECT label, amount FROM entries WHERE amount IS NOT NULL;` and check you get the two rows that have a number.
-3. Write your answers next to the result: which column is the primary key, what exactly is one row, and if `label` moved to its own table, which column here would point at it?
-4. Save everything as one file `my_first_tables.sql` that runs top to bottom without errors, and keep it. Level 1 builds on it.
+This one only builds the table, so **Run this** answers "Done. No result rows" — that is the correct answer here.
+
+2. Now read it back. Run this and check you get three rows:
+
+```sql
+SELECT * FROM entries;
+```
+
+3. Run `SELECT label, amount FROM entries WHERE amount IS NOT NULL;` — two rows come back, because the third amount is NULL and NULL never passes a comparison.
+4. Write your answers next to the result: which column is the primary key, what exactly is one row, and if `label` moved to its own table, which column here would point at it?
+5. Save everything as one file `my_first_tables.sql` that runs top to bottom without errors, and keep it. Level 1 builds on it.
 
 ## Done when
 
