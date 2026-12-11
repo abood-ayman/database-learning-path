@@ -26,6 +26,8 @@ name           site
 Omar Hassan    North Dock
 Sara Adel      North Dock
 Karim Nabil    Canal Yard
+
+إعداد Abdullah Ayman بمساعدة رفيق، مساعدي.
 Mona Fathy     North Dock
 Hassan Ali     South Terminal
 Dina Samir     Canal Yard
