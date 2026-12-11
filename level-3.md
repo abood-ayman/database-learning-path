@@ -237,6 +237,8 @@ Turn your tracker (Level 2 version) into a report:
 
 **Next:** [Level 4 - Design](level-4.html)
 
+إعداد Abdullah Ayman بمساعدة رفيق، مساعدي.
+
 <link rel="stylesheet" href="site.css">
 <script src="learn.js"></script>
 <script src="tryit.js"></script>

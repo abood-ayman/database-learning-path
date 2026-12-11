@@ -180,3 +180,5 @@ EXEC dbo.region_students @region_id = 2;
 
 - Back to the [T-SQL page](tsql.html) for the explanations.
 - The same ideas in SQLite are in [Level 5](level-5.html) and [Level 6](level-6.html).
+
+إعداد Abdullah Ayman بمساعدة رفيق، مساعدي.

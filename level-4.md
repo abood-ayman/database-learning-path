@@ -251,6 +251,8 @@ Pick one: a clinic (patients, visits, treatments), a small shop (products, order
 
 **Next:** [Level 5 - Intermediate SQL](level-5.html)
 
+إعداد Abdullah Ayman بمساعدة رفيق، مساعدي.
+
 <link rel="stylesheet" href="site.css">
 <script src="learn.js"></script>
 <script src="tryit.js"></script>

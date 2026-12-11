@@ -144,6 +144,8 @@ Stuck is part of the work. In order: re-read the level page for the pattern you 
 
 *This capstone has no auto-checker by design. Real work is not multiple choice: you show it works by running it and writing it up honestly.*
 
+إعداد Abdullah Ayman بمساعدة رفيق، مساعدي.
+
 <link rel="stylesheet" href="site.css">
 <script src="learn.js"></script>
 <script src="tryit.js"></script>

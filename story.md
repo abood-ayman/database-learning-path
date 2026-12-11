@@ -91,6 +91,8 @@ Type each answer and press Check. Answers are not case sensitive. Dates look lik
 })();
 </script>
 
+إعداد Abdullah Ayman بمساعدة رفيق، مساعدي.
+
 <link rel="stylesheet" href="site.css">
 <script src="learn.js"></script>
 <script src="tryit.js"></script>

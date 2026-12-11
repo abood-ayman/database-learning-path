@@ -403,6 +403,8 @@ Auto-checked challenges for this level: [Level 6 in the problem bank](bank.html#
 
 **Next:** [Level 7 - Performance](level-7.html)
 
+إعداد Abdullah Ayman بمساعدة رفيق، مساعدي.
+
 <link rel="stylesheet" href="site.css">
 <script src="learn.js"></script>
 <script src="tryit.js"></script>

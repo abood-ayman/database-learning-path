@@ -109,5 +109,7 @@ This is the whole path on one page. Each level: goal, resources (all free), prac
 
 Practice by level: the [problem bank](bank.html) lists every auto-checked challenge.
 
+إعداد Abdullah Ayman بمساعدة رفيق، مساعدي.
+
 <link rel="stylesheet" href="site.css">
 <script src="learn.js"></script>

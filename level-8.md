@@ -237,6 +237,8 @@ Auto-checked challenges for this level: [Level 8 in the problem bank](bank.html#
 
 **Next:** [The Capstone](capstone.html)
 
+إعداد Abdullah Ayman بمساعدة رفيق، مساعدي.
+
 <link rel="stylesheet" href="site.css">
 <script src="learn.js"></script>
 <script src="tryit.js"></script>

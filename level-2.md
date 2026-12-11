@@ -26,8 +26,6 @@ name           site
 Omar Hassan    North Dock
 Sara Adel      North Dock
 Karim Nabil    Canal Yard
-
-إعداد Abdullah Ayman بمساعدة رفيق، مساعدي.
 Mona Fathy     North Dock
 Hassan Ali     South Terminal
 Dina Samir     Canal Yard
@@ -376,6 +374,8 @@ The third query is the interview favorite: "show everything, even what has no ma
 <label class="task"><input type="checkbox" class="save-check" data-key="l2-done-5"> I finished the tracker v2 project and the 9 practice files</label>
 
 **Next:** [Level 3 - Reports](level-3.html)
+
+إعداد Abdullah Ayman بمساعدة رفيق، مساعدي.
 
 <link rel="stylesheet" href="site.css">
 <script src="learn.js"></script>

@@ -185,5 +185,7 @@ Source: [Table hints](https://learn.microsoft.com/en-us/sql/t-sql/queries/hints-
 
 **Next:** back to [Level 8](level-8.html) or the [capstone](capstone.html).
 
+إعداد Abdullah Ayman بمساعدة رفيق، مساعدي.
+
 <link rel="stylesheet" href="site.css">
 <script src="learn.js"></script>

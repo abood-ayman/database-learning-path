@@ -224,10 +224,10 @@ Last step: save the whole thing as one file `my_first_tables.sql` that runs top 
 
 **Next:** [Level 1 - SQL basics](level-1.html)
 
+إعداد Abdullah Ayman بمساعدة رفيق، مساعدي.
+
 <link rel="stylesheet" href="site.css">
 <script src="learn.js"></script>
 <script src="tryit.js"></script>
-
-إعداد Abdullah Ayman بمساعدة رفيق، مساعدي.
 
 

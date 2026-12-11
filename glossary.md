@@ -100,5 +100,7 @@ Every term used in this program, in plain words, with the level where it is taug
 
 [Back to the path](index.html) · [Progress](progress.html)
 
+إعداد Abdullah Ayman بمساعدة رفيق، مساعدي.
+
 <link rel="stylesheet" href="site.css">
 <script src="learn.js"></script>

@@ -429,6 +429,8 @@ Back to your tracker (Level 3 version):
 
 **Next:** [Level 6 - Real-world data](level-6.html)
 
+إعداد Abdullah Ayman بمساعدة رفيق، مساعدي.
+
 <link rel="stylesheet" href="site.css">
 <script src="learn.js"></script>
 <script src="tryit.js"></script>

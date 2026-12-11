@@ -306,6 +306,8 @@ Auto-checked challenges for this level: [Level 7 in the problem bank](bank.html#
 
 **Next:** [Level 8 - Dialects and real database work](level-8.html)
 
+إعداد Abdullah Ayman بمساعدة رفيق، مساعدي.
+
 <link rel="stylesheet" href="site.css">
 <script src="learn.js"></script>
 <script src="tryit.js"></script>

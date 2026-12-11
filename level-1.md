@@ -44,8 +44,6 @@ SELECT name, role FROM workers WHERE site_id = 1 ORDER BY name;
 name         role
 -----------  ---------
 Mona Fathy   clerk
-
-إعداد Abdullah Ayman بمساعدة رفيق، مساعدي.
 Omar Hassan  welder
 Sara Adel    inspector
 ```
@@ -321,6 +319,8 @@ You just did the full Level 1 loop: build, fill, read, fix, clean up. Keep the f
 <label class="task"><input type="checkbox" class="save-check" data-key="l1-done-5"> I finished the tracker project and the 9 practice files</label>
 
 **Next:** [Level 2 - Many tables](level-2.html)
+
+إعداد Abdullah Ayman بمساعدة رفيق، مساعدي.
 
 <link rel="stylesheet" href="site.css">
 <script src="learn.js"></script>
