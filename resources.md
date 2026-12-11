@@ -39,7 +39,7 @@ I opened these pages and confirmed what is written here. I did not watch them en
 - **SQL Tutorial - Full Database Course for Beginners** on YouTube, from the freeCodeCamp channel, taught by Mike Dane: [watch](https://www.youtube.com/watch?v=HXV3zeQKqGY). It is a multi-hour course (per its listing on [Class Central](https://www.classcentral.com/course/freecodecamp-sql-tutorial-full-database-course-for-beginners-104803), which marks it free; I did not re-check the exact length) and it installs and uses **MySQL**, while this site's playground is SQLite. The basics carry over; Level 8 lists the differences. Good for Levels 0 to 3.
 - **Learn PostgreSQL Tutorial - Full Course for Beginners** on YouTube, from the freeCodeCamp channel, taught by Amigoscode: [watch](https://www.youtube.com/watch?v=qw--VYLpxG4). freeCodeCamp's own [announcement page](https://www.freecodecamp.org/news/postgresql-full-course) describes it as a free 4-hour course covering constraints, joins, filtering, dates and CRUD (the page is from 2019, so some install steps may have changed). It uses PostgreSQL, so a few details differ from this site's SQLite.
 
-إعداد Abdullah Ayman بمساعدة رفيق، مساعدي.
+
 - **Database Design Course - Learn how to design and plan a database for beginners** on YouTube, from the freeCodeCamp channel, taught by Caleb Curry: [watch](https://www.youtube.com/watch?v=ztHopE5Wnpc). About 8 hours per its YouTube listing (not re-checked). The instructor says in the video it is general database design, not tied to MySQL, Oracle or SQL Server, and starts with concepts on a chalkboard. It is from 2018. Good alongside Level 3 (design, keys, relationships).
 - **SQL Tutorial for Beginners with SQL Server | Full Course | 2024** on YouTube by Frank Liu: [watch](https://www.youtube.com/watch?v=voTZUMw23pg). About 2 hours per its listing (not re-checked). It uses SQL Server, so it fits Level 8 (T-SQL). The description advertises the author's paid courses; the video itself is free to watch and you do not need to buy anything.
 - **CS50's Introduction to Databases with SQL** (Harvard): [course page](https://cs50.harvard.edu/sql/). Its page says anyone can take the course free as OpenCourseWare, over seven weeks of material, with a final project. Submitting problem sets for feedback needs an edX account, and a verified certificate through edX is a separate, paid option, so you can skip it. Lecture videos are linked from the course page.
@@ -51,5 +51,9 @@ Not listed: Khan Academy's SQL course, because its page would not load for me (a
 
 Abood prefers established free providers over ad-hoc teaching, and cares whether a course gives a certificate. This list keeps to official or widely used sources, all free, and labels certificates and badges exactly as they are.
 
+إعداد Abdullah Ayman بمساعدة رفيق، مساعدي.
+
 <link rel="stylesheet" href="site.css">
 <script src="learn.js"></script>
+
+
