@@ -1,0 +1,40 @@
+name: credit2
+on: workflow_dispatch
+permissions:
+  contents: write
+jobs:
+  run:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - run: |
+          python3 - <<'PY'
+          import pathlib, os
+          CR = 'إعداد Abdullah Ayman بمساعدة رفيق، مساعدي.'
+          targets = ['level-0.md','level-1.md','level-2.md','level-3.md','level-4.md','level-5.md','level-6.md','level-7.md','level-8.md','capstone.md','story.md','roadmap.md','glossary.md','tsql.md','tsql-practice.md']
+          for f in targets:
+              p = pathlib.Path(f)
+              t = p.read_text(encoding='utf-8')
+              out = []
+              for ln in t.split('\n'):
+                  if ln.strip() == CR:
+                      if out and out[-1].strip() == '':
+                          out.pop()
+                      continue
+                  out.append(ln)
+              t = '\n'.join(out)
+              idx = t.find('<link rel="stylesheet"')
+              if idx != -1:
+                  t = t[:idx] + CR + '\n\n' + t[idx:]
+              else:
+                  t = t.rstrip('\n') + '\n\n' + CR + '\n'
+              p.write_text(t, encoding='utf-8')
+              print('done', f)
+          os.remove('.github/workflows/credit2.yml')
+          PY
+      - run: |
+          git config user.name "abood-ayman"
+          git config user.email "abood-ayman@users.noreply.github.com"
+          git add -A
+          git commit -m "Add the credit line to the content pages" || echo "nothing to commit"
+          git push
