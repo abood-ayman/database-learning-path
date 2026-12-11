@@ -30,7 +30,7 @@ Before writing any SQL, understand what a database actually is. After this level
 
 **Why not just Excel?** Excel is one person's grid. A database adds: rules that reject bad data (for example a report for a site that does not exist, once the database is set up to enforce it), many tables connected without copy-paste, many users at once, and questions answered in one query instead of an afternoon of filtering. Many people (the author included) start from Excel. This program's practice data is a made-up records tracker, the kind of thing people keep in a spreadsheet, done the database way.
 
-إعداد Abdullah Ayman بمساعدة رفيق، مساعدي.
+
 
 ## If you know Excel: the same ideas, new names
 
@@ -227,3 +227,7 @@ Last step: save the whole thing as one file `my_first_tables.sql` that runs top 
 <link rel="stylesheet" href="site.css">
 <script src="learn.js"></script>
 <script src="tryit.js"></script>
+
+إعداد Abdullah Ayman بمساعدة رفيق، مساعدي.
+
+
