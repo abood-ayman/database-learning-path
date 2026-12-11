@@ -27,5 +27,9 @@ For entry-level data and records roles, visible proof of work weighs more than c
 
 A certificate says you watched. A repo shows you can do it.
 
+إعداد Abdullah Ayman بمساعدة رفيق، مساعدي.
+
 <link rel="stylesheet" href="site.css">
 <script src="learn.js"></script>
+
+
