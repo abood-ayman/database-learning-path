@@ -44,6 +44,8 @@ SELECT name, role FROM workers WHERE site_id = 1 ORDER BY name;
 name         role
 -----------  ---------
 Mona Fathy   clerk
+
+إعداد Abdullah Ayman بمساعدة رفيق، مساعدي.
 Omar Hassan  welder
 Sara Adel    inspector
 ```
